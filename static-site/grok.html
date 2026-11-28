@@ -6,8 +6,8 @@
   <title>Your team's new crew. | Peak Signal</title>
   <meta name="description" content="Peak Signal sets up Grok Bot for your team. Book a setup call.">
   <meta name="robots" content="noindex,nofollow">
-  <!-- LinkedIn conversion ID: paste the numeric ID from Campaign Manager (ad account 560853365) to send a conversion on each booking click; empty sends none. The Insight Tag itself is site-wide, before </body>. -->
-  <meta name="peak-linkedin-conversion-id" content="">
+  <!-- LinkedIn conversion ID 30849396 ("Peak Grok - Book setup call", ad account 560853365). Empty content sends no conversion. The Insight Tag itself is site-wide, before </body>. -->
+  <meta name="peak-linkedin-conversion-id" content="30849396">
   <link rel="canonical" href="https://getpeaksignal.com/grok">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Your team's new crew. | Peak Signal">
@@ -150,7 +150,7 @@
     if (liConversion) {
       ctas.forEach(function (a) {
         a.addEventListener("click", function () {
-          if (window.lintrk) window.lintrk("track", { conversion_id: Number(liConversion) });
+          if (typeof window.lintrk === "function") window.lintrk("track", { conversion_id: Number(liConversion) });
         });
       });
     }
