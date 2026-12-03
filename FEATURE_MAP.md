@@ -410,7 +410,6 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
   - Idaho Springs call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
 - In-page links:
   - AI services in Silverthorne → /ai-automation-silverthorne-colorado
-  - AI services in Glenwood Springs → /ai-automation-glenwood-springs-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
 - Forms: none
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
@@ -454,7 +453,6 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
   - Silverthorne call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
 - In-page links:
   - AI services in Idaho Springs → /ai-automation-idaho-springs-colorado
-  - AI services in Glenwood Springs → /ai-automation-glenwood-springs-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
 - Forms: none
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
@@ -498,8 +496,6 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
   - Glenwood Springs call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
 - In-page links:
   - AI services in Rifle → /ai-automation-rifle-colorado
-  - AI services in Silverthorne → /ai-automation-silverthorne-colorado
-  - AI services in Idaho Springs → /ai-automation-idaho-springs-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
 - Forms: none
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
@@ -543,7 +539,6 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
   - Rifle call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
 - In-page links:
   - AI services in Glenwood Springs → /ai-automation-glenwood-springs-colorado
-  - AI services in Grand Junction → /ai-automation-grand-junction-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
 - Forms: none
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
@@ -586,9 +581,7 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
   - See what's included → #package
   - Grand Junction call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
 - In-page links:
-  - AI services in Rifle → /ai-automation-rifle-colorado
   - AI services in Delta → /ai-automation-delta-colorado
-  - AI services in Glenwood Springs → /ai-automation-glenwood-springs-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
 - Forms: none
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
@@ -632,7 +625,6 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
   - Delta call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
 - In-page links:
   - AI services in Grand Junction → /ai-automation-grand-junction-colorado
-  - AI services in Rifle → /ai-automation-rifle-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
 - Forms: none
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList

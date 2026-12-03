@@ -36,7 +36,7 @@ const styles = [...head.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]
 const noscript = (home.match(/<noscript><style>[\s\S]*?<\/style><\/noscript>/) || [""])[0];
 const gtag = cut(home, "<!-- Google tag (gtag.js) -->", "<!-- End Google tag -->", "gtag");
 const nav = cut(home, '<nav class="border-b border-zinc-800', "</nav>", "nav").replace(/href="#(system|offers|how)"/g, 'href="/#$1"');
-const footer = cut(home, "<footer", "</footer>", "footer");
+const footer = cut(home, "<footer", "</footer>", "footer").replace(/text-zinc-500/g, "text-zinc-400"); // zinc-500 on zinc-950 is 4.1:1, under the AA 4.5:1 floor
 const navScript = (home.match(/<script>\s*\(function \(\) \{\s*var btn = document\.querySelector\("\.ps-nav-toggle"\)[\s\S]*?<\/script>/) || [])[0];
 if (!navScript) throw new Error("nav script missing");
 const carousel = cut(home, '<div class="cht-carousel"', "</script>", "carousel");
