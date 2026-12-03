@@ -100,7 +100,6 @@ const nameOf = (t) => t.name;
 const PACKAGE = [
   ["Forward-deployed engineer", "up", "Works with your team inside the tools you already use."],
   ["AI operating system setup", "up", "One harness connecting your email, drive, CRM and phone."],
-  ["Grok Bot setup for your team", "up", "Accounts and tools connected, ready to use on day one."],
   ["Live onboarding + role playbooks", "up", "A live session plus a playbook of prompts for each role."],
   ["Monthly support", "mo", "We stay on to tune your bots and add workflows as you grow."],
 ];
