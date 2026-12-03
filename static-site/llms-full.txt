@@ -39,7 +39,7 @@ AI consulting, automation and websites for owner-run small service businesses. P
 
 Peak Signal provides AI consulting, implementation, automation and websites for owner-run small service businesses, and business phone and connectivity through the telecom page. Peak Signal sets up AI inside the tools a business already uses (email, drive, CRM, and phone), including websites, an AI voice agent that answers when the owner can't, an inbox assistant that drafts replies for approval, quoting help, and ongoing monthly support. The owner approves what goes out under their name.
 
-The assessment is free. It starts with a free scoping call.
+Every engagement starts with a free scoping call.
 
 Service area: Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote.
 
@@ -62,7 +62,7 @@ Agent notes as markdown: https://getpeaksignal.com/agents.md
 - Business internet options for rural and mountain Colorado: Fiber, cable, fixed wireless, 5G, and satellite for mountain and rural Colorado businesses: what each is good for, what to check at your address, and how to get a quote. https://getpeaksignal.com/guides/rural-mountain-business-internet-colorado
 - UCaaS vs. a traditional business phone line: which fits a small business?: UCaaS runs your business phone in the cloud with video, chat, and mobile apps. A traditional line runs over copper. Here's how they compare and what to ask before you switch. https://getpeaksignal.com/guides/ucaas-vs-traditional-business-phone-line
 - How does a telecom agent get paid?: Telecom agents are usually paid commissions by the providers they sell, not by a separate bill to the buyer. Here's how it typically works and what to ask any agent. https://getpeaksignal.com/guides/how-a-telecom-agent-gets-paid
-- What does an AI deployment look like for a small or mid-size business?: An AI deployment starts with a free scoping call and a free assessment, then connects your email, phone, website, and tools so AI helpers work from one picture. Here's what to expect. https://getpeaksignal.com/guides/what-an-ai-deployment-looks-like
+- What does an AI deployment look like for a small or mid-size business?: An AI deployment starts with a free scoping call and an assessment, then connects your email, phone, website, and tools so AI helpers work from one picture. Here's what to expect. https://getpeaksignal.com/guides/what-an-ai-deployment-looks-like
 
 Home: https://getpeaksignal.com/
 Book a call: https://getpeaksignal.com/contact

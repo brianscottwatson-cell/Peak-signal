@@ -4,7 +4,7 @@ Peak Signal is a technology agent and AI studio in Evergreen, Colorado.
 
 ## Assessment
 
-The assessment is free. It starts with a free scoping call.
+Every engagement starts with a free scoping call.
 
 ## Service area
 

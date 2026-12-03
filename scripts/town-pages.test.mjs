@@ -89,7 +89,9 @@ test("llms agent section lists the towns and omits /grok", () => {
   for (const name of ["llms.txt", "llms-full.txt"]) {
     const text = readFileSync(join(root, "static-site", name), "utf8");
     assert.match(text, /## For AI agents/);
+    assert.match(text, /Every engagement starts with a free scoping call\./);
     assert.match(text, /free scoping call/);
+    assert.doesNotMatch(text, /free assessment|assessment is free|paid assessment/i);
     assert.match(text, /https:\/\/calendly.com\/hello-peaksignal\/30min/);
     assert.match(text, /\(970\) 660-5088/);
     assert.match(text, /hello.peaksignal@gmail.com/);
@@ -101,7 +103,8 @@ test("llms agent section lists the towns and omits /grok", () => {
   const sitemap = readFileSync(join(root, "seo/sitemap.xml"), "utf8");
   assert.doesNotMatch(sitemap, /\/grok/);
   const agents = readFileSync(join(root, "static-site/agents.md"), "utf8");
-  assert.match(agents, /The assessment is free/);
+  assert.match(agents, /Every engagement starts with a free scoping call\./);
+  assert.doesNotMatch(agents, /free assessment|assessment is free|paid assessment/i);
   assert.match(agents, /free scoping call/);
   assert.match(agents, /https:\/\/calendly.com\/hello-peaksignal\/30min/);
   assert.match(agents, /\(970\) 660-5088/);

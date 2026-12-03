@@ -430,6 +430,38 @@ test("the from-line allowlist is one exact string in privacy and terms", () => {
   }
 });
 
+test("public copy fails if it calls the assessment free or paid", () => {
+  const seeds = [
+    ["free assessment", "We offer a free assessment."],
+    ["assessment is free", "The assessment is free."],
+    ["paid assessment", "It starts with a paid assessment."],
+    ["assessment is paid", "The deep-dive assessment is paid."],
+  ];
+  for (const [label, sentence] of seeds) {
+    const root = writeFixture({
+      files: { "static-site/index.html": page({ body: `<p>${sentence}</p>` }) },
+    });
+    try {
+      const guard = run("check-guardrails.mjs", root);
+      assert.notEqual(guard.status, 0, label);
+      assert.match(guard.output, /\[assessment-claim\]/, label);
+      assert.match(guard.output, new RegExp(label.replaceAll(" ", "\\s")), label);
+    } finally {
+      cleanup(root);
+    }
+  }
+  const allowed = writeFixture({
+    files: { "static-site/index.html": page({ body: "<p>Every engagement starts with a free scoping call.</p>" }) },
+  });
+  try {
+    const pass = run("check-guardrails.mjs", allowed);
+    assert.equal(pass.status, 0, pass.output);
+    assert.doesNotMatch(pass.output, /\[assessment-claim\]/);
+  } finally {
+    cleanup(allowed);
+  }
+});
+
 test("the public site has no Brian outside the texting from-line", () => {
   const guard = run("check-guardrails.mjs", join(scriptsDir, ".."));
   assert.equal(guard.status, 0, guard.output);

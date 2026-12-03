@@ -13,6 +13,9 @@
  * static-site/llms-full.txt. The same string outside that section, a last
  * name, a following word, a different file (including llms.txt), or any
  * other wording still fails.
+ * Public copy also fails if it calls the assessment free or paid
+ * ("free assessment", "assessment is free", "paid assessment",
+ * "assessment is paid"). "Free scoping call" is allowed.
  * llms files, catalog.json, the sitemap, and static-site HTML also fail
  * when they name /openapi.json, /telecom/quote, or /api/telecom/quote-request
  * before that exact route is served, or when they contain "may not be live yet"
@@ -103,6 +106,13 @@ const WRITER_NOTES = [
   { phrase: "separate change", re: /separate change/gi },
 ];
 
+const ASSESSMENT_CLAIMS = [
+  { phrase: "free assessment", re: /free assessment/gi },
+  { phrase: "assessment is free", re: /assessment is free/gi },
+  { phrase: "paid assessment", re: /paid assessment/gi },
+  { phrase: "assessment is paid", re: /assessment is paid/gi },
+];
+
 function main() {
   const allow = new Set(loadPriceAllowlist(root));
   const pageAllow = loadPagePriceAllowlist(root);
@@ -114,10 +124,13 @@ function main() {
     const html = readFileSync(join(root, file), "utf8");
     checkFile(file, html, new Set([...allow, ...(pageAllow[file] ?? [])]), failures);
     checkBrian(file, html, brianAllow, failures);
+    checkAssessmentClaims(file, html, failures);
   }
 
   for (const file of extraPublicFiles(root)) {
-    checkBrian(file, readFileSync(join(root, file), "utf8"), brianAllow, failures);
+    const text = readFileSync(join(root, file), "utf8");
+    checkBrian(file, text, brianAllow, failures);
+    checkAssessmentClaims(file, text, failures);
   }
 
   const served = servedRoutes(root);
@@ -326,7 +339,21 @@ function checkAbsentCopy(file, text, served, failures) {
   }
 }
 
+function checkAssessmentClaims(file, text, failures) {
+  for (const claim of ASSESSMENT_CLAIMS) {
+    for (const hit of findAll(text, claim.re)) {
+      failures.push({
+        file,
+        line: lineAt(text, hit.index),
+        rule: "assessment-claim",
+        message: `'${claim.phrase}' is not public copy; the scoping call is free, and the assessment is neither free nor paid`,
+      });
+    }
+  }
+}
+
 function extraPublicFiles(dir) {
+
   const extras = [
     "static-site/llms.txt",
     "static-site/llms-full.txt",
