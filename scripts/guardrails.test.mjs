@@ -116,6 +116,11 @@ test("each new public ban fails on its own seeded phrase", () => {
     ["writer-note-education", "<p>AI Education session.</p>", "writer-note phrase"],
     ["writer-note-phone", "<p>They never answer the phone.</p>", "writer-note phrase"],
     ["vendor-name", "<p>Pax8</p>", "banned vendor name"],
+    ["vendor-loc8", "<p>loc8</p>", "banned vendor name"],
+    ["vendor-locate", "<p>Locate</p>", "banned vendor name"],
+    ["vendor-avant", "<p>Avant</p>", "banned vendor name"],
+    ["vendor-spacex", "<p>SpaceX</p>", "banned vendor name"],
+    ["vendor-spacexsi", "<p>SpaceXSI</p>", "banned vendor name"],
   ];
   for (const [label, body, message] of seeds) {
     const root = writeFixture({ files: { "static-site/index.html": page({ body }) } });
@@ -483,7 +488,9 @@ test("Brian Watson, Pax8, and loc8 are allowed only in the About the owner secti
 
 ## About the owner
 
-Brian Watson owns Peak Signal LLC. At Pax8 since May 2022, he has been Director of loc8 since October 2024.
+Brian Watson owns Peak Signal LLC and helped start an AI agent company as an equal partner.
+
+At Pax8 since May 2022, he has been Director of loc8 since October 2024.
 
 ## What we offer
 
@@ -576,6 +583,30 @@ Core services and other offerings.
       file: "static-site/llms-full.txt",
       rule: "banned-term",
     },
+    {
+      label: "pax8-certified",
+      files: { "static-site/agents.md": `## About the owner\n\nBrian Watson is a certified Pax8 engineer.\n` },
+      file: "static-site/agents.md",
+      rule: "banned-term",
+    },
+    {
+      label: "pax8-partner",
+      files: { "static-site/llms-full.txt": `## About the owner\n\nBrian Watson is a Pax8 partner.\n` },
+      file: "static-site/llms-full.txt",
+      rule: "banned-term",
+    },
+    {
+      label: "pax8-endorsed",
+      files: { "static-site/agents.md": `## About the owner\n\nBrian Watson is endorsed by Pax8.\n` },
+      file: "static-site/agents.md",
+      rule: "banned-term",
+    },
+    {
+      label: "pax8-official",
+      files: { "static-site/llms-full.txt": `## About the owner\n\nBrian Watson is an official Pax8 representative.\n` },
+      file: "static-site/llms-full.txt",
+      rule: "banned-term",
+    },
   ];
 
   const roots = cases.map((item) => ({ ...item, root: seeded(item.files) }));
@@ -599,6 +630,85 @@ Core services and other offerings.
   }
 });
 
+
+test("HTML pages fail on loc8, Locate, Avant, SpaceX, SpaceXSI, and the retired phone number", () => {
+  const phoneSeeds = [
+    ["hyphen", "<p>Call 970-201-1236.</p>"],
+    ["parens", "<p>Call (970) 201-1236.</p>"],
+    ["dots", "<p>Call 970.201.1236.</p>"],
+    ["digits", "<p>Call 9702011236.</p>"],
+    ["tel-href", `<p><a href="tel:+1-970-201-1236">Call</a></p>`],
+  ];
+  for (const [label, body] of phoneSeeds) {
+    const root = writeFixture({ files: { "static-site/index.html": page({ body }) } });
+    try {
+      const guard = run("check-guardrails.mjs", root);
+      assert.notEqual(guard.status, 0, label);
+      assert.match(
+        guard.output,
+        /static-site\/index\.html:\d+ \[banned-term\] retired phone number '970-201-1236'/,
+        `${label}: ${guard.output}`,
+      );
+    } finally {
+      cleanup(root);
+    }
+  }
+
+  const currentOk = writeFixture({
+    files: { "static-site/index.html": page({ body: "<p>Call (970) 660-5088.</p>" }) },
+  });
+  try {
+    const guard = run("check-guardrails.mjs", currentOk);
+    assert.equal(guard.status, 0, guard.output);
+    assert.doesNotMatch(guard.output, /retired phone number/);
+  } finally {
+    cleanup(currentOk);
+  }
+});
+
+test("SpaceX and SpaceXSI are exempted only on grok.html", () => {
+  const allowed = writeFixture({
+    files: {
+      "static-site/index.html": page(),
+      "static-site/grok.html": page({
+        title: "Your team's new crew. | Peak Signal",
+        h1: "Your team's new crew.",
+        body: "<p>We map your work and connect you with SpaceXSI</p><p>Services provided by Peak Signal, not SpaceXSI. Grok is purchased directly from SpaceXSI.</p><p>SpaceX</p>",
+      }),
+    },
+  });
+  const onHome = writeFixture({
+    files: { "static-site/index.html": page({ body: "<p>SpaceXSI</p>" }) },
+  });
+  const grokStillBans = writeFixture({
+    files: {
+      "static-site/index.html": page(),
+      "static-site/grok.html": page({
+        title: "Your team's new crew. | Peak Signal",
+        h1: "Your team's new crew.",
+        body: "<p>Avant and loc8 and Locate and 970-201-1236</p>",
+      }),
+    },
+  });
+  try {
+    const pass = run("check-guardrails.mjs", allowed);
+    assert.equal(pass.status, 0, pass.output);
+    assert.doesNotMatch(pass.output, /\[banned-term\]/);
+
+    const home = run("check-guardrails.mjs", onHome);
+    assert.notEqual(home.status, 0, home.output);
+    assert.match(home.output, /static-site\/index\.html:\d+ \[banned-term\] banned vendor name/);
+
+    const other = run("check-guardrails.mjs", grokStillBans);
+    assert.notEqual(other.status, 0, other.output);
+    assert.match(other.output, /static-site\/grok\.html:\d+ \[banned-term\] banned vendor name/);
+    assert.match(other.output, /static-site\/grok\.html:\d+ \[banned-term\] retired phone number '970-201-1236'/);
+  } finally {
+    cleanup(allowed);
+    cleanup(onHome);
+    cleanup(grokStillBans);
+  }
+});
 
 test("absent agent URLs and unpublished notes fail in public copy", () => {
   const seeds = [

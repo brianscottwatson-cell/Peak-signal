@@ -13,7 +13,12 @@
  * "## About the owner" section of static-site/agents.md and
  * static-site/llms-full.txt. Those words in any other section or file
  * (including llms.txt), "Locate" anywhere, or any other Brian wording
- * still fail.
+ * still fail. In that owner section, "certified", "partner", "endorsed",
+ * or "official" in the same sentence as Pax8 also fails, and Locate
+ * still fails. Public HTML also fails on loc8, Locate, Avant,
+ * SpaceX, SpaceXSI, and the retired number 970-201-1236 (including
+ * common punctuated forms). SpaceX and SpaceXSI are exempted only on
+ * static-site/grok.html, where existing body copy names SpaceXSI.
  * Public copy also fails if it calls the assessment free or paid, or
  * calls an engagement paid ("free assessment", "assessment is free",
  * "assessment itself is free", "paid assessment", "assessment is paid",
@@ -68,6 +73,11 @@ const CONTENT_RULES = {
     { term: "Voice Signal", message: "'Voice Signal' is a retired product name" },
     { term: "Loop Signal", message: "'Loop Signal' is a retired product name" },
     { term: "Pax8", message: "banned vendor name" },
+    { term: "loc8", message: "banned vendor name" },
+    { term: "Locate", message: "banned vendor name" },
+    { term: "Avant", message: "banned vendor name" },
+    { term: "SpaceX", message: "banned vendor name" },
+    { term: "SpaceXSI", message: "banned vendor name" },
     { term: "No invented", message: "writer-note phrase" },
     { term: "No fake", message: "writer-note phrase" },
     { term: "Realistic flows only", message: "writer-note phrase" },
@@ -92,7 +102,11 @@ const FROM_LINE_FILES = new Set([
 ]);
 // Narrow exception, Brian-approved: "Brian Watson", "Pax8", and "loc8"
 // only in this section of these two public files. See isAllowedBrian()
-// and checkBioTerms(). Locate is never allowed.
+// and checkBioTerms(). Locate is never allowed. Claim words next to
+// Pax8 (certified, partner, endorsed, official) also fail.
+const SPACEX_EXEMPT_FILES = new Set(["static-site/grok.html"]);
+const RETIRED_PHONE = /(?:\+1[\s.-]*)?(?:\(?970\)?[\s.-]*)201[\s.-]*1236/g;
+const PAX8_CLAIM_WORDS = /\b(certified|partner|endorsed|official)\b/gi;
 const OWNER_SECTION_HEADING = "About the owner";
 const OWNER_SECTION_FILES = new Set([
   "static-site/agents.md",
@@ -132,6 +146,8 @@ function main() {
     const text = readFileSync(join(root, file), "utf8");
     checkBrian(file, text, brianAllow, failures);
     checkBioTerms(file, text, failures);
+    checkOwnerPax8Claims(file, text, failures);
+    checkRetiredPhone(file, text, failures);
     checkAssessmentClaims(file, text, failures);
   }
 
@@ -175,6 +191,7 @@ function checkFile(file, html, allow, failures) {
   for (const region of doc.regions) {
     const haystack = region.kind === "jsonld" ? maskFaqSchema(region.text) : region.text;
     for (const rule of CONTENT_RULES.bannedTerms) {
+      if (isExemptSpaceXTerm(file, rule.term)) continue;
       for (const hit of findAll(region.text, phrasePattern(rule.term, true))) {
         fail(doc.lineOf(region.index + hit.index), "banned-term", rule.message);
       }
@@ -187,6 +204,58 @@ function checkFile(file, html, allow, failures) {
     for (const hit of findAll(region.text, PRICE)) {
       if (allow.has(hit.match)) continue;
       fail(doc.lineOf(region.index + hit.index), "price", `'${hit.match}' is not on the price allowlist`);
+    }
+  }
+
+  checkRetiredPhone(file, html, failures);
+}
+
+function isExemptSpaceXTerm(file, term) {
+  return SPACEX_EXEMPT_FILES.has(file) && /^spacex(?:si)?$/i.test(term);
+}
+
+function checkRetiredPhone(file, text, failures) {
+  for (const hit of findAll(text, RETIRED_PHONE)) {
+    failures.push({
+      file,
+      line: lineAt(text, hit.index),
+      rule: "banned-term",
+      message: "retired phone number '970-201-1236'",
+    });
+  }
+}
+
+function sentenceContaining(text, index) {
+  let start = 0;
+  for (let i = index - 1; i >= 0; i--) {
+    if (/[.!?]/.test(text[i]) && (text[i + 1] == null || /\s/.test(text[i + 1]))) {
+      start = i + 1;
+      break;
+    }
+  }
+  while (start < text.length && /\s/.test(text[start])) start += 1;
+  let end = text.length;
+  for (let i = index; i < text.length; i++) {
+    if (/[.!?]/.test(text[i]) && (i + 1 >= text.length || /\s/.test(text[i + 1]))) {
+      end = i + 1;
+      break;
+    }
+  }
+  return { start, text: text.slice(start, end) };
+}
+
+function checkOwnerPax8Claims(file, text, failures) {
+  if (!OWNER_SECTION_FILES.has(file)) return;
+  for (const hit of findAll(text, /Pax8/gi)) {
+    if (!inAboutTheOwnerSection(text, hit.index)) continue;
+    const sentence = sentenceContaining(text, hit.index);
+    for (const claim of findAll(sentence.text, PAX8_CLAIM_WORDS)) {
+      failures.push({
+        file,
+        line: lineAt(text, sentence.start + claim.index),
+        rule: "banned-term",
+        message: `'${claim.match}' next to Pax8 is not allowed in the owner section`,
+      });
     }
   }
 }
@@ -480,6 +549,9 @@ function checkBioTerms(file, text, failures) {
     { re: /Pax8/gi, allow: (i) => OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, i), message: "banned vendor name" },
     { re: /loc8/gi, allow: (i) => OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, i), message: "banned vendor name" },
     { re: /\bLocate\b/g, allow: () => false, message: "banned vendor name" },
+    { re: /\bAvant\b/gi, allow: () => false, message: "banned vendor name" },
+    { re: /\bSpaceXSI\b/gi, allow: () => false, message: "banned vendor name" },
+    { re: /\bSpaceX\b/gi, allow: () => false, message: "banned vendor name" },
   ];
   for (const rule of rules) {
     for (const hit of findAll(text, rule.re)) {
