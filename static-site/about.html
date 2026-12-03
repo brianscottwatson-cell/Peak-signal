@@ -49,8 +49,10 @@
     .ps-nav-toggle{display:inline-flex}
     #ps-desktop-nav{display:none !important}
     .ps-nav-panel:not([hidden]){display:block}
-    .ps-nav-book{flex:1 0 100%}
-    .ps-nav-book > a{display:block;width:100%;box-sizing:border-box;text-align:center}
+    .ps-nav-book{flex:0 0 auto;width:auto;margin-left:auto;order:2}
+    .ps-nav-book > a{display:inline-flex;width:auto;padding:8px 14px;font-size:13px}
+    .ps-nav-toggle{margin-left:8px;order:3}
+    .ps-nav-panel{position:absolute;left:0;right:0;top:100%;flex-basis:auto;width:100%;margin:0;padding:8px 16px 16px;background:#09090B;border-bottom:1px solid #27272A;box-shadow:0 16px 40px rgba(0,0,0,.45);z-index:60}
   }
   @media (min-width:768px){
     .ps-nav-toggle,.ps-nav-panel{display:none !important}
@@ -130,7 +132,8 @@
   (function () {
     var btn = document.querySelector(".ps-nav-toggle");
     var panel = document.getElementById("ps-mobile-nav");
-    if (!btn || !panel) return;
+    var nav = btn && btn.closest("nav");
+    if (!btn || !panel || !nav) return;
     function open() { return btn.getAttribute("aria-expanded") === "true"; }
     function setOpen(next) {
       btn.setAttribute("aria-expanded", next ? "true" : "false");
@@ -150,6 +153,13 @@
       if (event.key !== "Escape" || !open()) return;
       setOpen(false);
       btn.focus();
+    });
+    panel.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("pointerdown", function (event) {
+      if (!open() || nav.contains(event.target)) return;
+      setOpen(false);
     });
   })();
 </script>

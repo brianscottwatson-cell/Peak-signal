@@ -94,7 +94,7 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
 
 - Route: /grok
 - Source file: static-site/grok.html
-- Purpose: Launch-hold landing page for Grok Bot setup. noindex,nofollow; not in the sitemap, llms.txt or any nav until SpaceXSI approves in writing. The partner line and the SpaceXSI Transformation Partner badge are removed and get added back after that written approval. A small inline script copies utm_source, utm_medium, utm_campaign, utm_content and utm_term from the page URL onto every booking link. GA4 and the LinkedIn Insight Tag load site-wide (see above). peak-linkedin-conversion-id is empty, so booking clicks send no LinkedIn conversion; when it is set, each click sends lintrk track with that conversion ID. Each booking click sends GA4 event book_setup_call_click (cta_position hero/pricing/closing, utm_source, utm_campaign, utm_content). /privacy discloses Google Analytics and the Insight Tag.
+- Purpose: Launch-hold landing page for Grok Bot setup. noindex,nofollow; not in the sitemap, llms.txt or any nav until SpaceXSI approves in writing. The partner line and the SpaceXSI Transformation Partner badge are removed and get added back after that written approval. A small inline script copies utm_source, utm_medium, utm_campaign, utm_content and utm_term from the page URL onto every booking link. GA4 and the LinkedIn Insight Tag load site-wide (see above). Each booking click sends GA4 event book_setup_call_click (town grok, cta_position hero/pricing/closing, utm_source, utm_campaign, utm_content). A short Formspree form above the closing CTA sends generate_lead with town grok. peak-linkedin-conversion-id is 30849396. /privacy discloses Google Analytics and the Insight Tag.
 - H1: Your team's new crew.
 - Key sections:
   - Hero
@@ -112,8 +112,8 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
   - Send us a note → /contact
   - Privacy → /privacy
   - Terms → /terms
-- Forms: none
-- JSON-LD @types: none
+- Forms: https://formspree.io/f/mgobgrlr
+- JSON-LD @types: ProfessionalService, LocalBusiness
 
 ## /about
 
@@ -411,7 +411,7 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
 - In-page links:
   - AI services in Silverthorne → /ai-automation-silverthorne-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: none
+- Forms: https://formspree.io/f/mgobgrlr
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
 - Nav links:
   - The System → /#system
@@ -454,7 +454,7 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
 - In-page links:
   - AI services in Idaho Springs → /ai-automation-idaho-springs-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: none
+- Forms: https://formspree.io/f/mgobgrlr
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
 - Nav links:
   - The System → /#system
@@ -497,7 +497,7 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
 - In-page links:
   - AI services in Rifle → /ai-automation-rifle-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: none
+- Forms: https://formspree.io/f/mgobgrlr
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
 - Nav links:
   - The System → /#system
@@ -540,7 +540,7 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
 - In-page links:
   - AI services in Glenwood Springs → /ai-automation-glenwood-springs-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: none
+- Forms: https://formspree.io/f/mgobgrlr
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
 - Nav links:
   - The System → /#system
@@ -583,7 +583,7 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
 - In-page links:
   - AI services in Delta → /ai-automation-delta-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: none
+- Forms: https://formspree.io/f/mgobgrlr
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
 - Nav links:
   - The System → /#system
@@ -626,7 +626,7 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
 - In-page links:
   - AI services in Grand Junction → /ai-automation-grand-junction-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: none
+- Forms: https://formspree.io/f/mgobgrlr
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
 - Nav links:
   - The System → /#system

@@ -47,6 +47,7 @@
     { "source": "/guides/what-an-ai-deployment-looks-like", "destination": "/static-site/guides/what-an-ai-deployment-looks-like.html" },
     { "source": "/llms.txt", "destination": "/static-site/llms.txt" },
     { "source": "/llms-full.txt", "destination": "/static-site/llms-full.txt" },
+    { "source": "/agents.md", "destination": "/static-site/agents.md" },
     { "source": "/telecom/catalog.json", "destination": "/static-site/telecom/catalog.json" },
     { "source": "/images/peak-signal-logo.svg", "destination": "/static-site/images/peak-signal-logo.svg" },
     { "source": "/robots.txt", "destination": "/static-site/robots.txt" },
@@ -74,6 +75,10 @@
     {
       "source": "/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/agents.md",
+      "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }]
     },
     {
       "source": "/telecom-visitor-copy.mjs",

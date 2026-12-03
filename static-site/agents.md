@@ -1,0 +1,27 @@
+# Peak Signal
+
+Peak Signal provides AI consulting, implementation, automation and websites for owner-run small service businesses, and business phone and connectivity through the telecom page. Peak Signal sets up AI inside the tools a business already uses (email, drive, CRM, and phone), including websites, an AI voice agent that answers when the owner can't, an inbox assistant that drafts replies for approval, quoting help, and ongoing monthly support. The owner approves what goes out under their name.
+
+## Assessment
+
+The assessment is free. It starts with a free scoping call.
+
+## Service area
+
+Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote.
+
+## Town pages
+
+- https://getpeaksignal.com/ai-automation-idaho-springs-colorado
+- https://getpeaksignal.com/ai-automation-silverthorne-colorado
+- https://getpeaksignal.com/ai-automation-glenwood-springs-colorado
+- https://getpeaksignal.com/ai-automation-rifle-colorado
+- https://getpeaksignal.com/ai-automation-grand-junction-colorado
+- https://getpeaksignal.com/ai-automation-delta-colorado
+
+## How to contact Peak Signal
+
+- Short inquiry form on each town page, and the contact form at https://getpeaksignal.com/contact
+- Book a free scoping call: https://calendly.com/hello-peaksignal/30min
+- Phone: (970) 660-5088
+- Email: hello.peaksignal@gmail.com

@@ -32,7 +32,30 @@ AI consulting, automation and websites for small service businesses, by town:
 - [AI consulting, automation and websites in Grand Junction, CO](https://getpeaksignal.com/ai-automation-grand-junction-colorado)
 - [AI consulting, automation and websites in Delta, CO](https://getpeaksignal.com/ai-automation-delta-colorado)
 
+## For AI agents
+
+Peak Signal provides AI consulting, implementation, automation and websites for owner-run small service businesses, and business phone and connectivity through the telecom page. Peak Signal sets up AI inside the tools a business already uses (email, drive, CRM, and phone), including websites, an AI voice agent that answers when the owner can't, an inbox assistant that drafts replies for approval, quoting help, and ongoing monthly support. The owner approves what goes out under their name.
+
+The assessment is free. It starts with a free scoping call.
+
+Service area: Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote.
+
+Town pages:
+
+- https://getpeaksignal.com/ai-automation-idaho-springs-colorado
+- https://getpeaksignal.com/ai-automation-silverthorne-colorado
+- https://getpeaksignal.com/ai-automation-glenwood-springs-colorado
+- https://getpeaksignal.com/ai-automation-rifle-colorado
+- https://getpeaksignal.com/ai-automation-grand-junction-colorado
+- https://getpeaksignal.com/ai-automation-delta-colorado
+
+How to contact Peak Signal: short inquiry form on each town page, and the contact form at https://getpeaksignal.com/contact; book a free scoping call at https://calendly.com/hello-peaksignal/30min; call (970) 660-5088; or email hello.peaksignal@gmail.com.
+
+Agent notes as markdown: https://getpeaksignal.com/agents.md
+
+
 ## Index
 
 - Full detail: https://getpeaksignal.com/llms-full.txt
 - This file: https://getpeaksignal.com/llms.txt
+- Agent notes: https://getpeaksignal.com/agents.md

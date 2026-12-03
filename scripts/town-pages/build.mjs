@@ -93,6 +93,147 @@ const inline = (s) =>
   esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) => `<a href="${u}" class="text-zinc-200 underline underline-offset-4 hover:text-white">${t}</a>`);
 const jsonld = (obj) => `  <script type="application/ld+json">\n${JSON.stringify(obj, null, 2).replace(/<\//g, "<\\/")}\n  </script>`;
 
+
+const FORMSPREE = "https://formspree.io/f/mgobgrlr";
+
+function enrichBusiness(t, url, service) {
+  const business = { ...t.jsonld.business };
+  const svc = { ...service, "@id": `${url}#service`, url };
+  business.contactPoint = {
+    "@type": "ContactPoint",
+    telephone: "+1-970-660-5088",
+    email: EMAIL,
+    contactType: "customer service",
+    areaServed: business.areaServed,
+    availableLanguage: "English",
+  };
+  business.makesOffer = {
+    "@type": "Offer",
+    itemOffered: {
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name: svc.name,
+      serviceType: svc.serviceType,
+      areaServed: svc.areaServed,
+    },
+  };
+  const bookTarget = { "@type": "EntryPoint", url: BOOK, urlTemplate: BOOK };
+  const formTarget = { "@type": "EntryPoint", url: `${url}#lead-form`, urlTemplate: `${url}#lead-form` };
+  business.potentialAction = [
+    { "@type": "ReserveAction", name: "Book a call", target: bookTarget },
+    { "@type": "CommunicateAction", name: "Send a message", target: formTarget },
+    { "@type": "ContactAction", name: "Contact Peak Signal", target: formTarget },
+  ];
+  return { business, service: svc };
+}
+
+function leadForm(t) {
+  const prefix = `lead-${t.key}`;
+  return `<section id="lead-form" class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="lead-heading">
+      <h2 id="lead-heading" class="font-display text-3xl sm:text-4xl font-semibold tracking-tighter mb-4">Tell us what you need</h2>
+      <p class="text-zinc-400 max-w-2xl mb-8">Leave a short note and Peak Signal will get back to you. A free scoping call is the usual next step. You can also book a call, phone, or email below.</p>
+      <form id="town-lead-form" action="${FORMSPREE}" method="POST" class="max-w-2xl space-y-6" novalidate>
+        <input type="hidden" name="_subject" value="Peak Signal — ${esc(t.name)} inquiry">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <input type="hidden" name="town" value="${attr(t.name)}">
+        <input type="hidden" name="page" value="${attr(t.slug)}">
+        <input type="hidden" name="source" value="town-page">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="${prefix}-name" class="block text-sm font-medium mb-2">Your name</label>
+            <input id="${prefix}-name" type="text" name="name" required autocomplete="name" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3">
+          </div>
+          <div>
+            <label for="${prefix}-business" class="block text-sm font-medium mb-2">Business name</label>
+            <input id="${prefix}-business" type="text" name="business_name" required autocomplete="organization" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="${prefix}-email" class="block text-sm font-medium mb-2">Email</label>
+            <input id="${prefix}-email" type="email" name="email" autocomplete="email" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3">
+          </div>
+          <div>
+            <label for="${prefix}-phone" class="block text-sm font-medium mb-2">Phone</label>
+            <input id="${prefix}-phone" type="tel" name="phone" autocomplete="tel" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3">
+          </div>
+        </div>
+        <p class="text-sm text-zinc-400 -mt-2" id="${prefix}-contact-hint">Email or phone — at least one.</p>
+        <p class="text-sm text-red-400" id="${prefix}-contact-error" hidden></p>
+        <div>
+          <label for="${prefix}-help" class="block text-sm font-medium mb-2">What do you want help with</label>
+          <textarea id="${prefix}-help" name="help" required rows="4" class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-4 py-3"></textarea>
+        </div>
+        <button type="submit" class="inline-flex items-center justify-center px-8 py-4 bg-white text-zinc-950 font-medium rounded-2xl hover:bg-zinc-100 transition-colors text-lg">Send</button>
+      </form>
+      <p id="town-lead-success" class="max-w-2xl text-lg text-zinc-200" hidden role="status">Thanks. Peak Signal has your note and will be in touch. You can still book a call below if you would rather talk now.</p>
+      <p id="town-lead-error" class="max-w-2xl text-sm text-red-400 mt-4" hidden role="alert">We could not send that just now. Call (970) 660-5088 or email hello.peaksignal@gmail.com, or try again.</p>
+    </section>`;
+}
+
+function trackingScript(t) {
+  const town = JSON.stringify(t.key);
+  return `<script>
+  (function () {
+    var town = ${town};
+    function track(name, params) {
+      if (typeof gtag === "function") gtag("event", name, params);
+    }
+    document.addEventListener("click", function (event) {
+      var a = event.target && event.target.closest ? event.target.closest("a") : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("calendly.com") !== -1) track("book_setup_call_click", { town: town });
+      else if (href.indexOf("tel:") === 0) track("phone_click", { town: town });
+      else if (href.indexOf("mailto:") === 0) track("email_click", { town: town });
+    });
+    var form = document.getElementById("town-lead-form");
+    if (!form) return;
+    var success = document.getElementById("town-lead-success");
+    var fail = document.getElementById("town-lead-error");
+    var contactError = document.getElementById("lead-${t.key}-contact-error");
+    function show(el, on) { if (el) el.hidden = !on; }
+    function hasEmail(value) { return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(String(value || "").trim()); }
+    function hasPhone(value) { return String(value || "").replace(/\\D/g, "").length >= 10; }
+    function contactOk() {
+      var email = form.elements.namedItem("email");
+      var phone = form.elements.namedItem("phone");
+      var ok = hasEmail(email && email.value) || hasPhone(phone && phone.value);
+      if (contactError) {
+        contactError.hidden = ok;
+        contactError.textContent = ok ? "" : "Enter an email address or a phone number.";
+      }
+      return ok;
+    }
+    function thanks() {
+      form.hidden = true;
+      show(success, true);
+      show(fail, false);
+    }
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      show(fail, false);
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (!contactOk()) return;
+      if (form.elements.namedItem("_gotcha") && form.elements.namedItem("_gotcha").value) { thanks(); return; }
+      var button = form.querySelector("[type=submit]");
+      if (button) button.disabled = true;
+      fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then(function (res) {
+          if (!res.ok) throw new Error("form");
+          track("generate_lead", { town: town });
+          thanks();
+        })
+        .catch(function () {
+          show(fail, true);
+          if (button) button.disabled = false;
+        });
+    });
+  })();
+</script>`;
+}
+
+
 const towns = readdirSync(dataDir).filter((f) => f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(join(dataDir, f), "utf8")));
 const byKey = new Map(towns.map((t) => [t.key, t]));
 const nameOf = (t) => t.name;
@@ -119,6 +260,7 @@ function render(t) {
   const title = `${h1} | Peak Signal`;
   const near = t.near.map((k) => byKey.get(k)).filter(Boolean);
   const others = towns.filter((x) => x.key !== t.key);
+  const { business, service } = enrichBusiness(t, url, t.jsonld.service);
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -208,8 +350,8 @@ ${styles.join("\n  </style>\n  <style>\n")}
     }
   </style>
 ${noscript}
-${jsonld(t.jsonld.business)}
-${jsonld(t.jsonld.service)}
+${jsonld(business)}
+${jsonld(service)}
 ${jsonld(faqLd)}
 ${jsonld(crumbLd)}
 ${gtag}
@@ -307,6 +449,8 @@ ${gtag}
       </div>
     </section>
 
+    ${leadForm(t)}
+
     <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="book-heading">
       <div class="tp-grad border border-zinc-800 rounded-3xl p-8 sm:p-14 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
         <div class="max-w-2xl">
@@ -337,6 +481,7 @@ ${gtag}
 
   ${footer}
 ${navScript}
+${trackingScript(t)}
 ${linkedin}
 ${cloudflare}
 </body>

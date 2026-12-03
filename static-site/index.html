@@ -83,7 +83,52 @@
     "telephone": "+1-970-660-5088",
     "email": "hello.peaksignal@gmail.com",
     "areaServed": ["Evergreen, CO", "the Colorado foothills", "the I-70 mountain towns", "the Western Slope", "Colorado"],
-    "description": "AI-first solutions for small businesses. Websites, voice and email agents, quoting and integrations from Peak Signal in Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote."
+    "description": "AI-first solutions for small businesses. Websites, voice and email agents, quoting and integrations from Peak Signal in Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote.",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1-970-660-5088",
+      "email": "hello.peaksignal@gmail.com",
+      "contactType": "customer service",
+      "areaServed": ["Evergreen, CO", "the Colorado foothills", "the I-70 mountain towns", "the Western Slope", "Colorado"],
+      "availableLanguage": "English"
+    },
+    "makesOffer": {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "AI-first solutions for small businesses",
+        "serviceType": ["AI-first website", "voice agents", "email agents", "quoting", "integrations"]
+      }
+    },
+    "potentialAction": [
+      {
+        "@type": "ReserveAction",
+        "name": "Book a call",
+        "target": {
+          "@type": "EntryPoint",
+          "url": "https://calendly.com/hello-peaksignal/30min",
+          "urlTemplate": "https://calendly.com/hello-peaksignal/30min"
+        }
+      },
+      {
+        "@type": "CommunicateAction",
+        "name": "Send a message",
+        "target": {
+          "@type": "EntryPoint",
+          "url": "https://getpeaksignal.com/contact",
+          "urlTemplate": "https://getpeaksignal.com/contact"
+        }
+      },
+      {
+        "@type": "ContactAction",
+        "name": "Contact Peak Signal",
+        "target": {
+          "@type": "EntryPoint",
+          "url": "https://getpeaksignal.com/contact",
+          "urlTemplate": "https://getpeaksignal.com/contact"
+        }
+      }
+    ]
   }
   </script>
   <script type="application/ld+json">
@@ -93,10 +138,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What is an assessment, and what does it cost?",
+        "name": "What is an assessment?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "An assessment is a paid engagement where we learn your business, goals, systems, current technology, and bottlenecks, then design a solution that gets you to the outcomes you want. Cost depends on the size of your business. Book a call and we'll scope it with you."
+          "text": "An assessment is a free engagement where we learn your business, goals, systems, current technology, and bottlenecks, then design a solution that gets you to the outcomes you want. Book a call and we'll scope it with you."
         }
       },
       {
@@ -165,8 +210,10 @@
     .ps-nav-toggle{display:inline-flex}
     #ps-desktop-nav{display:none !important}
     .ps-nav-panel:not([hidden]){display:block}
-    .ps-nav-book{flex:1 0 100%}
-    .ps-nav-book > a{display:block;width:100%;box-sizing:border-box;text-align:center}
+    .ps-nav-book{flex:0 0 auto;width:auto;margin-left:auto;order:2}
+    .ps-nav-book > a{display:inline-flex;width:auto;padding:8px 14px;font-size:13px}
+    .ps-nav-toggle{margin-left:8px;order:3}
+    .ps-nav-panel{position:absolute;left:0;right:0;top:100%;flex-basis:auto;width:100%;margin:0;padding:8px 16px 16px;background:#09090B;border-bottom:1px solid #27272A;box-shadow:0 16px 40px rgba(0,0,0,.45);z-index:60}
   }
   @media (min-width:768px){
     .ps-nav-toggle,.ps-nav-panel{display:none !important}
@@ -628,8 +675,8 @@
       <p class="text-base sm:text-lg text-[#3B82F6] mt-3 mb-8 max-w-2xl">Straight answers before you book.</p>
       <div class="max-w-3xl space-y-4">
         <article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8">
-          <h3 class="font-display text-xl font-semibold mb-3">What is an assessment, and what does it cost?</h3>
-          <p class="text-zinc-400">An assessment is a paid engagement where we learn your business, goals, systems, current technology, and bottlenecks, then design a solution that gets you to the outcomes you want. Cost depends on the size of your business. Book a call and we'll scope it with you.</p>
+          <h3 class="font-display text-xl font-semibold mb-3">What is an assessment?</h3>
+          <p class="text-zinc-400">An assessment is a free engagement where we learn your business, goals, systems, current technology, and bottlenecks, then design a solution that gets you to the outcomes you want. Book a call and we'll scope it with you.</p>
         </article>
         <article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8">
           <h3 class="font-display text-xl font-semibold mb-3">Does this replace my software?</h3>
@@ -702,7 +749,8 @@
   (function () {
     var btn = document.querySelector(".ps-nav-toggle");
     var panel = document.getElementById("ps-mobile-nav");
-    if (!btn || !panel) return;
+    var nav = btn && btn.closest("nav");
+    if (!btn || !panel || !nav) return;
     function open() { return btn.getAttribute("aria-expanded") === "true"; }
     function setOpen(next) {
       btn.setAttribute("aria-expanded", next ? "true" : "false");
@@ -722,6 +770,13 @@
       if (event.key !== "Escape" || !open()) return;
       setOpen(false);
       btn.focus();
+    });
+    panel.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("pointerdown", function (event) {
+      if (!open() || nav.contains(event.target)) return;
+      setOpen(false);
     });
   })();
 </script>

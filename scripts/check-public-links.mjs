@@ -38,6 +38,7 @@ const routes = {
   "/telecom": "static-site/telecom.html",
   "/llms.txt": "static-site/llms.txt",
   "/llms-full.txt": "static-site/llms-full.txt",
+  "/agents.md": "static-site/agents.md",
   "/telecom/catalog.json": "static-site/telecom/catalog.json",
   "/images/peak-signal-logo.svg": "static-site/images/peak-signal-logo.svg",
   "/robots.txt": "static-site/robots.txt",
