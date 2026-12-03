@@ -94,14 +94,13 @@ const WRITER_NOTES = [
 function main() {
   const allow = new Set(loadPriceAllowlist(root));
   const pageAllow = loadPagePriceAllowlist(root);
-  const phraseAllow = loadPagePhraseAllowlist(root);
   const brianAllow = loadBrianAllowlist(root);
   const files = contentFiles(listPublicRoutes(root));
   const failures = [];
 
   for (const file of files) {
     const html = readFileSync(join(root, file), "utf8");
-    checkFile(file, html, new Set([...allow, ...(pageAllow[file] ?? [])]), failures, phraseAllow[file] ?? []);
+    checkFile(file, html, new Set([...allow, ...(pageAllow[file] ?? [])]), failures);
     checkBrian(file, html, brianAllow, failures);
   }
 
@@ -123,7 +122,7 @@ function main() {
   console.log(`OK: ${files.length} public HTML files, price allowlist ${allow.size}.`);
 }
 
-function checkFile(file, html, allow, failures, phrases = []) {
+function checkFile(file, html, allow, failures) {
   const doc = inspectHtml(html);
   const fail = (line, rule, message) => failures.push({ file, line, rule, message });
 
@@ -155,7 +154,6 @@ function checkFile(file, html, allow, failures, phrases = []) {
     }
     for (const rule of CONTENT_RULES.retiredOffers) {
       for (const hit of findAll(haystack, phrasePattern(rule.term, false))) {
-        if (phrases.some((phrase) => haystack.startsWith(phrase, hit.index))) continue;
         fail(doc.lineOf(region.index + hit.index), "banned-term", rule.message);
       }
     }
@@ -337,22 +335,6 @@ function loadPagePriceAllowlist(dir) {
     Object.values(map).every((list) => Array.isArray(list) && list.every((item) => typeof item === "string"));
   if (!ok) {
     const error = new Error(`${rel} pagePriceAllowlist must map a page file to an array of strings`);
-    error.rule = "config";
-    throw error;
-  }
-  return map;
-}
-
-/** Maps one page file to exact phrases whose leading retired-offer word is ordinary English there. */
-function loadPagePhraseAllowlist(dir) {
-  const rel = "scripts/guardrails.config.json";
-  const path = join(dir, rel);
-  if (!existsSync(path)) return {};
-  const map = JSON.parse(readFileSync(path, "utf8")).pagePhraseAllowlist ?? {};
-  const ok = map && typeof map === "object" && !Array.isArray(map) &&
-    Object.values(map).every((list) => Array.isArray(list) && list.every((item) => typeof item === "string"));
-  if (!ok) {
-    const error = new Error(`${rel} pagePhraseAllowlist must map a page file to an array of strings`);
     error.rule = "config";
     throw error;
   }
