@@ -3,7 +3,7 @@ const { join } = require("node:path");
 /** Tailwind 3.4.17, the same version as https://cdn.tailwindcss.com. */
 module.exports = {
   content: {
-    files: [join(__dirname, "../static-site/**/*.html")],
+    files: [join(__dirname, "../static-site/**/*.html"), join(__dirname, "../seo/landers/ai-automation-*-colorado.html")],
     extract: {
       html(content) {
         const found = [];

@@ -281,3 +281,8 @@ test("a sitemap URL that does not map to a file fails", () => {
     cleanup(root);
   }
 });
+
+test("committed town pages match the shared town template and data", () => {
+  const res = spawnSync(process.execPath, [join(scriptsDir, "town-pages", "build.mjs"), "--check"], { encoding: "utf8" });
+  assert.equal(res.status, 0, res.stderr + res.stdout);
+});

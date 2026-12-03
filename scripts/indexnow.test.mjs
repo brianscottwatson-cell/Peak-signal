@@ -28,7 +28,8 @@ test("the payload is the sitemap and is not sent unless --publish is passed", as
   assert.ok(body.urlList.includes("https://getpeaksignal.com/"));
   assert.ok(body.urlList.includes("https://getpeaksignal.com/telecom"));
   assert.ok(body.urlList.includes("https://getpeaksignal.com/guides/how-a-telecom-agent-gets-paid"));
-  assert.equal(body.urlList.length, 14);
+  assert.ok(body.urlList.includes("https://getpeaksignal.com/ai-automation-delta-colorado"));
+  assert.equal(body.urlList.length, 20);
 
   let called = false;
   const dry = await main(["node", "indexnow-ping.mjs"], {

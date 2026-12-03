@@ -7,7 +7,7 @@ Copy the router files into the Replit app when you publish. The HTML files are n
 - `GET /about` reads `about.html` and returns 200. `GET /about.html` 301s to `/about` and keeps the query string. The same split applies to `/`, `/ai-deployments`, `/telecom`, `/contact`, `/privacy`, `/terms`, and the three SEO landers.
 - `GET /images/cht-before-after.webp` reads `images/cht-before-after.webp` and sends `image/webp`
 - `GET /images/telecom/<file>.png` reads `images/telecom/<file>.png` and sends `image/png`. Do not copy `loc8.png`.
-- `GET /llms.txt` and `GET /llms-full.txt` read those files and send `text/plain`.
+- `GET /llms.txt` and `GET /llms-full.txt` read those files and send `text/plain`. `GET /agents.md` reads `agents.md` and sends `text/markdown`.
 - `GET /telecom/catalog.json` reads `telecom/catalog.json` and sends `application/json`.
 - `GET /images/peak-signal-logo.svg` reads `images/peak-signal-logo.svg` and sends `image/svg+xml`.
 
@@ -31,7 +31,7 @@ for (const name of readdirSync(join(srcStatic, "guides"))) {
 }
 ```
 
-Add `readdirSync` to the `node:fs` import if it is not already there. Publish the updated `static-site/static-site-router.ts`, `seo/sitemap.xml`, `static-site/llms.txt`, and `static-site/llms-full.txt` with them. After publish, each of these should print `200`:
+Add `readdirSync` to the `node:fs` import if it is not already there. Publish the updated `static-site/static-site-router.ts`, `seo/sitemap.xml`, `static-site/llms.txt`, `static-site/llms-full.txt`, and `static-site/agents.md` with them. After publish, each of these should print `200`:
 
 ```
 curl -sS -o /dev/null -w "%{http_code}\n" https://getpeaksignal.com/guides/rural-mountain-business-internet-colorado
@@ -87,6 +87,7 @@ The block below is the copy this repo's router expects, around the existing copi
 +    "robots.txt",
 +    "llms.txt",
 +    "llms-full.txt",
++    "agents.md",
 +    "561e3578a4683d5290c4773ae1de5a76.txt",
 +    "google166e848c42566a74.html",
 +    "tailwind.css",
@@ -109,6 +110,27 @@ The block below is the copy this repo's router expects, around the existing copi
 
 If that build script copies with a glob such as `src/static-site/*.html` instead of a filename list, keep the glob (it already picks up `telecom.html`) and still add `llms.txt`, `llms-full.txt`, the `telecom/catalog.json` copy, and the `cpSync` line. A `*.html` glob does not copy `.txt`, `.json`, or `images/`.
 
+## Town landers (Wave 1, `seo/landers/`)
+
+Six new pages ship through the same lander router as the three Evergreen pages: `seo/seo-landers-router.ts` now lists them in `PAGES`, and each `.html` alias 301s to the clean path. Copy these six files wherever the build copies the existing three `seo/landers/*.html` files (add them by name if it uses a list; a `*.html` glob already picks them up):
+
+```
+seo/landers/ai-automation-idaho-springs-colorado.html
+seo/landers/ai-automation-silverthorne-colorado.html
+seo/landers/ai-automation-glenwood-springs-colorado.html
+seo/landers/ai-automation-rifle-colorado.html
+seo/landers/ai-automation-grand-junction-colorado.html
+seo/landers/ai-automation-delta-colorado.html
+```
+
+The six pages are generated: edit `scripts/town-pages/data/<town>.json` or `scripts/town-pages/build.mjs`, run `node scripts/town-pages/build.mjs`, and commit the output (CI runs `--check`). No new images or CSS files ship with them: they use `/tailwind.css` (rebuilt, so publish the updated copy), `/images/cht-before-after.webp` (already in the `images/` copy) and `/images/peak-signal-logo.svg`.
+
+Publish the updated `static-site/about.html`, `static-site/contact.html`, `static-site/privacy.html`, `static-site/terms.html`, and `static-site/guides/what-an-ai-deployment-looks-like.html` (service-area wording), the footer and meta/JSON-LD changes in `static-site/index.html`, `static-site/tailwind.css`, `seo/seo-landers-router.ts`, `seo/sitemap.xml`, `static-site/robots.txt` (and the `seo/robots.txt` fallback), `static-site/llms.txt`, `static-site/llms-full.txt`, `static-site/agents.md`, `static-site/index.html`, and the three existing landers (they gained an Areas we serve block). Every page now links `/images/peak-signal-logo.svg` as its favicon, which is already in the `images/` copy. The IndexNow key file is unchanged; `node scripts/indexnow-ping.mjs --publish` reads the sitemap, so it picks up the six new URLs. After publish each should print `200`:
+
+```
+for s in idaho-springs silverthorne glenwood-springs rifle grand-junction delta; do curl -sS -o /dev/null -w "%{http_code} $s\n" https://getpeaksignal.com/ai-automation-$s-colorado; done
+```
+
 ## Check after publish
 
 ```
@@ -122,11 +144,12 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://getpeaksignal.com/tailwind.css
 curl -sS -o /dev/null -w "%{http_code}\n" https://getpeaksignal.com/561e3578a4683d5290c4773ae1de5a76.txt
 curl -sS -o /dev/null -w "%{http_code}\n" https://getpeaksignal.com/llms.txt
 curl -sS -o /dev/null -w "%{http_code}\n" https://getpeaksignal.com/llms-full.txt
+curl -sS -o /dev/null -w "%{http_code}\n" https://getpeaksignal.com/agents.md
 curl -sS -o /dev/null -w "%{http_code}\n" https://getpeaksignal.com/telecom/catalog.json
 curl -sS -o /dev/null -w "%{http_code}\n" https://getpeaksignal.com/images/peak-signal-logo.svg
 ```
 
-Each should print `200`. `telecom.html`, `tailwind.css`, `llms.txt`, `llms-full.txt`, and `561e3578a4683d5290c4773ae1de5a76.txt` have to be in that filename list. A `*.html` glob would pick up `telecom.html`, but it will not pick up the text files, the stylesheet, or `telecom/catalog.json`. The router file `static-site/static-site-router.ts` also has to be the copy that serves `GET /telecom`, 301s `GET /telecom.html`, serves `GET /images/telecom/:file` for png and webp, and serves `GET /llms.txt`, `GET /llms-full.txt`, `GET /telecom/catalog.json`, `GET /tailwind.css`, `GET /561e3578a4683d5290c4773ae1de5a76.txt`, and `GET /images/peak-signal-logo.svg`. `seo/sitemap.xml` has to be the copy that lists `/telecom`. Homepage `index.html` is already on the list; publish the copy that links the telecom page.
+Each should print `200`. `telecom.html`, `tailwind.css`, `llms.txt`, `llms-full.txt`, and `561e3578a4683d5290c4773ae1de5a76.txt` have to be in that filename list. A `*.html` glob would pick up `telecom.html`, but it will not pick up the text files, the stylesheet, or `telecom/catalog.json`. The router file `static-site/static-site-router.ts` also has to be the copy that serves `GET /telecom`, 301s `GET /telecom.html`, serves `GET /images/telecom/:file` for png and webp, and serves `GET /llms.txt`, `GET /llms-full.txt`, `GET /agents.md`, `GET /telecom/catalog.json`, `GET /tailwind.css`, `GET /561e3578a4683d5290c4773ae1de5a76.txt`, and `GET /images/peak-signal-logo.svg`. `seo/sitemap.xml` has to be the copy that lists `/telecom`. Homepage `index.html` is already on the list; publish the copy that links the telecom page.
 
 Do not publish `data/telecom-vendor-knowledge.json`. It is the generator input and is not a public route. The public file is `static-site/telecom/catalog.json`.
 

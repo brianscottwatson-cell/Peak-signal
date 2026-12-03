@@ -94,7 +94,7 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
 
 - Route: /grok
 - Source file: static-site/grok.html
-- Purpose: Launch-hold landing page for Grok Bot setup. noindex,nofollow; not in the sitemap, llms.txt or any nav until SpaceXSI approves in writing. The partner line and the SpaceXSI Transformation Partner badge are removed and get added back after that written approval. A small inline script copies utm_source, utm_medium, utm_campaign, utm_content and utm_term from the page URL onto every booking link. GA4 and the LinkedIn Insight Tag load site-wide (see above). peak-linkedin-conversion-id is empty, so booking clicks send no LinkedIn conversion; when it is set, each click sends lintrk track with that conversion ID. Each booking click sends GA4 event book_setup_call_click (cta_position hero/pricing/closing, utm_source, utm_campaign, utm_content). /privacy discloses Google Analytics and the Insight Tag.
+- Purpose: Launch-hold landing page for Grok Bot setup. noindex,nofollow; not in the sitemap, llms.txt or any nav until SpaceXSI approves in writing. The partner line and the SpaceXSI Transformation Partner badge are removed and get added back after that written approval. A small inline script copies utm_source, utm_medium, utm_campaign, utm_content and utm_term from the page URL onto every booking link. GA4 and the LinkedIn Insight Tag load site-wide (see above). Each booking click sends GA4 event book_setup_call_click (town grok, cta_position hero/pricing/closing, utm_source, utm_campaign, utm_content). A short Formspree form above the closing CTA sends generate_lead with town grok. peak-linkedin-conversion-id is 30849396. /privacy discloses Google Analytics and the Insight Tag.
 - H1: Your team's new crew.
 - Key sections:
   - Hero
@@ -112,8 +112,8 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
   - Send us a note → /contact
   - Privacy → /privacy
   - Terms → /terms
-- Forms: none
-- JSON-LD @types: none
+- Forms: https://formspree.io/f/mgobgrlr
+- JSON-LD @types: ProfessionalService, LocalBusiness
 
 ## /about
 
@@ -386,6 +386,264 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
 - Footer links:
   - getpeaksignal.com → /
   - Telecom → /telecom
+
+## /ai-automation-idaho-springs-colorado
+
+- Route: /ai-automation-idaho-springs-colorado
+- Source file: seo/landers/ai-automation-idaho-springs-colorado.html
+- Purpose: Town landing page for AI services for small businesses in Idaho Springs. Built by scripts/town-pages/build.mjs from scripts/town-pages/data/idaho-springs.json.
+- H1: AI Services for Small Businesses in Idaho Springs, CO
+- Key sections:
+  - Breadcrumb
+  - Hero and town intro
+  - The package
+  - Case study
+  - What Peak Signal does for Idaho Springs businesses
+  - How we would start
+  - Questions Idaho Springs owners ask
+  - Book a call
+  - Nearby towns
+  - Areas we serve
+- CTAs:
+  - Book a call → https://calendly.com/hello-peaksignal/30min
+  - See what's included → #package
+  - Idaho Springs call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
+- In-page links:
+  - AI services in Silverthorne → /ai-automation-silverthorne-colorado
+  - Areas we serve → each town page and /ai-automation-evergreen-colorado
+- Forms: https://formspree.io/f/mgobgrlr
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
+- Nav links:
+  - The System → /#system
+  - Offers → /#offers
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - How it Works → /#how
+  - About → /about
+  - Contact → /contact
+- Footer links:
+  - Evergreen → /ai-websites-evergreen-co
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - About → /about
+  - Contact → /contact
+  - Privacy → /privacy
+  - Terms → /terms
+
+## /ai-automation-silverthorne-colorado
+
+- Route: /ai-automation-silverthorne-colorado
+- Source file: seo/landers/ai-automation-silverthorne-colorado.html
+- Purpose: Town landing page for AI services for small businesses in Silverthorne. Built by scripts/town-pages/build.mjs from scripts/town-pages/data/silverthorne.json.
+- H1: AI Services for Small Businesses in Silverthorne, CO
+- Key sections:
+  - Breadcrumb
+  - Hero and town intro
+  - The package
+  - Case study
+  - What Peak Signal does for Silverthorne businesses
+  - How we would start
+  - Questions Silverthorne owners ask
+  - Book a call
+  - Nearby towns
+  - Areas we serve
+- CTAs:
+  - Book a call → https://calendly.com/hello-peaksignal/30min
+  - See what's included → #package
+  - Silverthorne call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
+- In-page links:
+  - AI services in Idaho Springs → /ai-automation-idaho-springs-colorado
+  - Areas we serve → each town page and /ai-automation-evergreen-colorado
+- Forms: https://formspree.io/f/mgobgrlr
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
+- Nav links:
+  - The System → /#system
+  - Offers → /#offers
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - How it Works → /#how
+  - About → /about
+  - Contact → /contact
+- Footer links:
+  - Evergreen → /ai-websites-evergreen-co
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - About → /about
+  - Contact → /contact
+  - Privacy → /privacy
+  - Terms → /terms
+
+## /ai-automation-glenwood-springs-colorado
+
+- Route: /ai-automation-glenwood-springs-colorado
+- Source file: seo/landers/ai-automation-glenwood-springs-colorado.html
+- Purpose: Town landing page for AI services for small businesses in Glenwood Springs. Built by scripts/town-pages/build.mjs from scripts/town-pages/data/glenwood-springs.json.
+- H1: AI Services for Small Businesses in Glenwood Springs, CO
+- Key sections:
+  - Breadcrumb
+  - Hero and town intro
+  - The package
+  - Case study
+  - What Peak Signal does for Glenwood Springs businesses
+  - How we would start
+  - Questions Glenwood Springs owners ask
+  - Book a call
+  - Nearby towns
+  - Areas we serve
+- CTAs:
+  - Book a call → https://calendly.com/hello-peaksignal/30min
+  - See what's included → #package
+  - Glenwood Springs call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
+- In-page links:
+  - AI services in Rifle → /ai-automation-rifle-colorado
+  - Areas we serve → each town page and /ai-automation-evergreen-colorado
+- Forms: https://formspree.io/f/mgobgrlr
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
+- Nav links:
+  - The System → /#system
+  - Offers → /#offers
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - How it Works → /#how
+  - About → /about
+  - Contact → /contact
+- Footer links:
+  - Evergreen → /ai-websites-evergreen-co
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - About → /about
+  - Contact → /contact
+  - Privacy → /privacy
+  - Terms → /terms
+
+## /ai-automation-rifle-colorado
+
+- Route: /ai-automation-rifle-colorado
+- Source file: seo/landers/ai-automation-rifle-colorado.html
+- Purpose: Town landing page for AI services for small businesses in Rifle. Built by scripts/town-pages/build.mjs from scripts/town-pages/data/rifle.json.
+- H1: AI Services for Small Businesses in Rifle, CO
+- Key sections:
+  - Breadcrumb
+  - Hero and town intro
+  - The package
+  - Case study
+  - What Peak Signal does for Rifle businesses
+  - How we would start
+  - Questions Rifle owners ask
+  - Book a call
+  - Nearby towns
+  - Areas we serve
+- CTAs:
+  - Book a call → https://calendly.com/hello-peaksignal/30min
+  - See what's included → #package
+  - Rifle call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
+- In-page links:
+  - AI services in Glenwood Springs → /ai-automation-glenwood-springs-colorado
+  - Areas we serve → each town page and /ai-automation-evergreen-colorado
+- Forms: https://formspree.io/f/mgobgrlr
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
+- Nav links:
+  - The System → /#system
+  - Offers → /#offers
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - How it Works → /#how
+  - About → /about
+  - Contact → /contact
+- Footer links:
+  - Evergreen → /ai-websites-evergreen-co
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - About → /about
+  - Contact → /contact
+  - Privacy → /privacy
+  - Terms → /terms
+
+## /ai-automation-grand-junction-colorado
+
+- Route: /ai-automation-grand-junction-colorado
+- Source file: seo/landers/ai-automation-grand-junction-colorado.html
+- Purpose: Town landing page for AI services for small businesses in Grand Junction. Built by scripts/town-pages/build.mjs from scripts/town-pages/data/grand-junction.json.
+- H1: AI Services for Small Businesses in Grand Junction, CO
+- Key sections:
+  - Breadcrumb
+  - Hero and town intro
+  - The package
+  - Case study
+  - What Peak Signal does for Grand Junction businesses
+  - How we would start
+  - Questions Grand Junction owners ask
+  - Book a call
+  - Nearby towns
+  - Areas we serve
+- CTAs:
+  - Book a call → https://calendly.com/hello-peaksignal/30min
+  - See what's included → #package
+  - Grand Junction call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
+- In-page links:
+  - AI services in Delta → /ai-automation-delta-colorado
+  - Areas we serve → each town page and /ai-automation-evergreen-colorado
+- Forms: https://formspree.io/f/mgobgrlr
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
+- Nav links:
+  - The System → /#system
+  - Offers → /#offers
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - How it Works → /#how
+  - About → /about
+  - Contact → /contact
+- Footer links:
+  - Evergreen → /ai-websites-evergreen-co
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - About → /about
+  - Contact → /contact
+  - Privacy → /privacy
+  - Terms → /terms
+
+## /ai-automation-delta-colorado
+
+- Route: /ai-automation-delta-colorado
+- Source file: seo/landers/ai-automation-delta-colorado.html
+- Purpose: Town landing page for AI services for small businesses in Delta. Built by scripts/town-pages/build.mjs from scripts/town-pages/data/delta.json.
+- H1: AI Services for Small Businesses in Delta, CO
+- Key sections:
+  - Breadcrumb
+  - Hero and town intro
+  - The package
+  - Case study
+  - What Peak Signal does for Delta businesses
+  - How we would start
+  - Questions Delta owners ask
+  - Book a call
+  - Nearby towns
+  - Areas we serve
+- CTAs:
+  - Book a call → https://calendly.com/hello-peaksignal/30min
+  - See what's included → #package
+  - Delta call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
+- In-page links:
+  - AI services in Grand Junction → /ai-automation-grand-junction-colorado
+  - Areas we serve → each town page and /ai-automation-evergreen-colorado
+- Forms: https://formspree.io/f/mgobgrlr
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
+- Nav links:
+  - The System → /#system
+  - Offers → /#offers
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - How it Works → /#how
+  - About → /about
+  - Contact → /contact
+- Footer links:
+  - Evergreen → /ai-websites-evergreen-co
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - About → /about
+  - Contact → /contact
+  - Privacy → /privacy
+  - Terms → /terms
 
 ## /ai-agents-small-business-evergreen
 

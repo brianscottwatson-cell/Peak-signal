@@ -13,6 +13,12 @@
     { "source": "/terms.html", "destination": "/terms", "statusCode": 301 },
     { "source": "/ai-websites-evergreen-co.html", "destination": "/ai-websites-evergreen-co", "statusCode": 301 },
     { "source": "/ai-automation-evergreen-colorado.html", "destination": "/ai-automation-evergreen-colorado", "statusCode": 301 },
+    { "source": "/ai-automation-idaho-springs-colorado.html", "destination": "/ai-automation-idaho-springs-colorado", "statusCode": 301 },
+    { "source": "/ai-automation-silverthorne-colorado.html", "destination": "/ai-automation-silverthorne-colorado", "statusCode": 301 },
+    { "source": "/ai-automation-glenwood-springs-colorado.html", "destination": "/ai-automation-glenwood-springs-colorado", "statusCode": 301 },
+    { "source": "/ai-automation-rifle-colorado.html", "destination": "/ai-automation-rifle-colorado", "statusCode": 301 },
+    { "source": "/ai-automation-grand-junction-colorado.html", "destination": "/ai-automation-grand-junction-colorado", "statusCode": 301 },
+    { "source": "/ai-automation-delta-colorado.html", "destination": "/ai-automation-delta-colorado", "statusCode": 301 },
     { "source": "/ai-agents-small-business-evergreen.html", "destination": "/ai-agents-small-business-evergreen", "statusCode": 301 },
     { "source": "/guides/rural-mountain-business-internet-colorado.html", "destination": "/guides/rural-mountain-business-internet-colorado", "statusCode": 301 },
     { "source": "/guides/ucaas-vs-traditional-business-phone-line.html", "destination": "/guides/ucaas-vs-traditional-business-phone-line", "statusCode": 301 },
@@ -41,6 +47,7 @@
     { "source": "/guides/what-an-ai-deployment-looks-like", "destination": "/static-site/guides/what-an-ai-deployment-looks-like.html" },
     { "source": "/llms.txt", "destination": "/static-site/llms.txt" },
     { "source": "/llms-full.txt", "destination": "/static-site/llms-full.txt" },
+    { "source": "/agents.md", "destination": "/static-site/agents.md" },
     { "source": "/telecom/catalog.json", "destination": "/static-site/telecom/catalog.json" },
     { "source": "/images/peak-signal-logo.svg", "destination": "/static-site/images/peak-signal-logo.svg" },
     { "source": "/robots.txt", "destination": "/static-site/robots.txt" },
@@ -56,12 +63,22 @@
     { "source": "/ai-websites-evergreen-co", "destination": "/seo/landers/ai-websites-evergreen-co.html" },
     { "source": "/ai-automation-evergreen-colorado", "destination": "/seo/landers/ai-automation-evergreen-colorado.html" },
     { "source": "/ai-agents-small-business-evergreen", "destination": "/seo/landers/ai-agents-small-business-evergreen.html" },
+    { "source": "/ai-automation-idaho-springs-colorado", "destination": "/seo/landers/ai-automation-idaho-springs-colorado.html" },
+    { "source": "/ai-automation-silverthorne-colorado", "destination": "/seo/landers/ai-automation-silverthorne-colorado.html" },
+    { "source": "/ai-automation-glenwood-springs-colorado", "destination": "/seo/landers/ai-automation-glenwood-springs-colorado.html" },
+    { "source": "/ai-automation-rifle-colorado", "destination": "/seo/landers/ai-automation-rifle-colorado.html" },
+    { "source": "/ai-automation-grand-junction-colorado", "destination": "/seo/landers/ai-automation-grand-junction-colorado.html" },
+    { "source": "/ai-automation-delta-colorado", "destination": "/seo/landers/ai-automation-delta-colorado.html" },
     { "source": "/api/(.*)", "destination": "https://peak-signal.replit.app/api/$1" }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/agents.md",
+      "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }]
     },
     {
       "source": "/telecom-visitor-copy.mjs",

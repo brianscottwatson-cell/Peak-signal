@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Peak Signal • Evergreen, Colorado</title>
-  <meta name="description" content="Peak Signal is a small AI studio in Evergreen, Colorado, serving Golden, Evergreen, and the foothills.">
+  <meta name="description" content="Peak Signal is a small AI studio in Evergreen, Colorado, serving Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://getpeaksignal.com/about">
   <meta property="og:type" content="website">
   <meta property="og:title" content="About Peak Signal • Evergreen, Colorado">
-  <meta property="og:description" content="Peak Signal is a small AI studio in Evergreen, Colorado, serving Golden, Evergreen, and the foothills.">
+  <meta property="og:description" content="Peak Signal is a small AI studio in Evergreen, Colorado, serving Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote.">
   <meta property="og:url" content="https://getpeaksignal.com/about">
   <meta property="og:site_name" content="Peak Signal">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="About Peak Signal • Evergreen, Colorado">
-  <meta name="twitter:description" content="Peak Signal is a small AI studio in Evergreen, Colorado, serving Golden, Evergreen, and the foothills.">
+  <meta name="twitter:description" content="Peak Signal is a small AI studio in Evergreen, Colorado, serving Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote.">
   <link rel="stylesheet" href="/tailwind.css">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
@@ -30,8 +30,8 @@
     "url": "https://getpeaksignal.com/about",
     "telephone": "+1-970-660-5088",
     "email": "hello.peaksignal@gmail.com",
-    "areaServed": ["Golden, CO", "Evergreen, CO", "the foothills", "Colorado"],
-    "description": "Peak Signal is a small AI studio in Evergreen, Colorado, serving Golden, Evergreen, and the foothills."
+    "areaServed": ["Evergreen, CO", "the Colorado foothills", "the I-70 mountain towns", "the Western Slope", "Colorado"],
+    "description": "Peak Signal is a small AI studio in Evergreen, Colorado, serving Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote."
   }
   </script>
 <style>
@@ -49,8 +49,10 @@
     .ps-nav-toggle{display:inline-flex}
     #ps-desktop-nav{display:none !important}
     .ps-nav-panel:not([hidden]){display:block}
-    .ps-nav-book{flex:1 0 100%}
-    .ps-nav-book > a{display:block;width:100%;box-sizing:border-box;text-align:center}
+    .ps-nav-book{flex:0 0 auto;width:auto;margin-left:auto;order:2}
+    .ps-nav-book > a{display:inline-flex;width:auto;padding:8px 14px;font-size:13px}
+    .ps-nav-toggle{margin-left:8px;order:3}
+    .ps-nav-panel{position:absolute;left:0;right:0;top:100%;flex-basis:auto;width:100%;margin:0;padding:8px 16px 16px;background:#09090B;border-bottom:1px solid #27272A;box-shadow:0 16px 40px rgba(0,0,0,.45);z-index:60}
   }
   @media (min-width:768px){
     .ps-nav-toggle,.ps-nav-panel{display:none !important}
@@ -58,6 +60,7 @@
 </style>
 <noscript><style>@media (max-width:767px){#ps-mobile-nav[hidden]{display:block !important}}</style></noscript>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-KKCMQKGMM3"></script><script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-KKCMQKGMM3');</script><!-- End Google tag -->
+<link rel="icon" href="/images/peak-signal-logo.svg" type="image/svg+xml" />
 </head>
 <body class="bg-zinc-950 text-zinc-200">
   <nav class="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-lg sticky top-0 z-50">
@@ -105,14 +108,14 @@
   <main class="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
     <p class="text-sm font-medium tracking-[3px] text-[#3B82F6] mb-4">ABOUT</p>
     <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter leading-none mb-6">About Peak Signal</h1>
-    <p class="text-lg sm:text-xl text-zinc-300 leading-relaxed">Peak Signal is a small AI studio in Evergreen, Colorado, serving Golden, Evergreen, and the foothills. We help modernize your business with AI-first solutions.</p>
+    <p class="text-lg sm:text-xl text-zinc-300 leading-relaxed">Peak Signal is a small AI studio in Evergreen, Colorado, serving Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote. We help modernize your business with AI-first solutions.</p>
     <p class="mt-8"><a href="/#case-study" class="text-zinc-200 underline underline-offset-4">See the Colorado Hot Tub case study</a></p>
   </main>
 
   <footer class="border-t border-zinc-800 py-8">
     <div class="max-w-screen-xl mx-auto px-4 sm:px-6 text-sm text-zinc-500 flex flex-col md:flex-row justify-between items-center gap-y-4 text-center md:text-left">
       <div>
-        © Peak Signal · Golden, <a href="/ai-websites-evergreen-co" class="hover:text-zinc-300">Evergreen</a>, and the Colorado foothills
+        © Peak Signal · <a href="/ai-websites-evergreen-co" class="hover:text-zinc-300">Evergreen</a> and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote
         · <a href="tel:+19706605088" class="hover:text-zinc-300">970-660-5088</a>
         · <a href="mailto:hello.peaksignal@gmail.com" class="hover:text-zinc-300">hello.peaksignal@gmail.com</a>
       </div>
@@ -129,7 +132,8 @@
   (function () {
     var btn = document.querySelector(".ps-nav-toggle");
     var panel = document.getElementById("ps-mobile-nav");
-    if (!btn || !panel) return;
+    var nav = btn && btn.closest("nav");
+    if (!btn || !panel || !nav) return;
     function open() { return btn.getAttribute("aria-expanded") === "true"; }
     function setOpen(next) {
       btn.setAttribute("aria-expanded", next ? "true" : "false");
@@ -149,6 +153,13 @@
       if (event.key !== "Escape" || !open()) return;
       setOpen(false);
       btn.focus();
+    });
+    panel.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("pointerdown", function (event) {
+      if (!open() || nav.contains(event.target)) return;
+      setOpen(false);
     });
   })();
 </script>

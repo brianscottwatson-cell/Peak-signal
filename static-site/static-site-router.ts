@@ -220,6 +220,12 @@ staticSiteRouter.get("/llms-full.txt", (_req: Request, res: Response) => {
   res.type("text/plain; charset=utf-8").send(body);
 });
 
+staticSiteRouter.get("/agents.md", (_req: Request, res: Response) => {
+  const body = load("agents.md");
+  if (!body) return res.status(404).type("text").send("agents missing");
+  res.type("text/markdown; charset=utf-8").send(body);
+});
+
 // Public vendor list. Replit build.mjs must also copy
 // src/static-site/telecom/catalog.json to dist/static-site/telecom/catalog.json.
 staticSiteRouter.get("/telecom/catalog.json", (_req: Request, res: Response) => {
