@@ -78,7 +78,7 @@ test("grok keeps a single book_setup_call_click handler tagged town grok, plus t
   assert.match(html, /town: "grok"/);
   assert.match(html, /lintrk\("track", \{ conversion_id: Number\(liConversion\) \}/);
   assert.match(html, /content="30849396"/);
-  assert.match(html, /content="noindex,nofollow"/);
+  assert.match(html, /<meta name="robots" content="noindex,nofollow">/);
   assert.match(html, new RegExp(`action="${FORM}"`));
   assert.match(html, /name="page" value="grok"/);
   assert.match(html, /track\("generate_lead", \{ town: "grok" \}/);
