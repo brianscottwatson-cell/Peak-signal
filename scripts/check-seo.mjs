@@ -1,27 +1,11 @@
 #!/usr/bin/env node
 /**
- * SEO consistency for indexed static pages and landers.
+ * SEO consistency for indexed static pages, guides, and landers.
  *
- * Pages:
- *   static-site/index.html, about.html, ai-deployments.html, telecom.html, contact.html, privacy.html, terms.html
- *   static-site/guides/*.html
- *   seo/landers/*.html
- *
- * Fails when:
- *   (a) [title] <title> is missing or empty, or is not "<h1> | Peak Signal"
- *       after HTML entities and whitespace are normalized. A different title
- *       is allowed only by a commented entry in scripts/seo.config.json.
- *   (b) [h1-count] the page has zero <h1> elements or more than one.
- *   (c) [meta-description] the meta description is missing or empty.
- *       [canonical] the canonical link is missing or its href is empty.
- *   (d) [social-title] og:title or twitter:title is missing or differs from <title>.
- *   (e) [sitemap] a <loc> in seo/sitemap.xml does not map to a file in the repo.
- *
- * Each failure is one line:
- *   <file>:<line> [rule-id] message
- *
- * Usage:
  *   node scripts/check-seo.mjs [root]
+ *
+ * Prints "<file>:<line> [rule-id] message" per failure. scripts/seo.test.mjs
+ * is the spec; title exceptions live in scripts/seo.config.json.
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
