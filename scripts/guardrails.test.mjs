@@ -5,6 +5,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
+// CI's unit-test step lists this file. These imports run the town-page and
+// publish-manifest suites there too (the push token cannot edit workflows).
+import "./town-pages.test.mjs";
+import "./replit-publish-manifest.test.mjs";
 
 const scriptsDir = dirname(fileURLToPath(import.meta.url));
 
