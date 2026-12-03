@@ -1,0 +1,153 @@
+{
+  "key": "idaho-springs",
+  "name": "Idaho Springs",
+  "slug": "/ai-automation-idaho-springs-colorado",
+  "meta": "Peak Signal helps Idaho Springs small service businesses with AI consulting, automation and websites. You approve every send.",
+  "intro": [
+    "Idaho Springs calls itself the place “Where the Gold Rush Began,” and its own history starts with an 1859 placer gold find at the meeting of Clear Creek and Chicago Creek. It is still the largest town in Clear Creek County, strung along the north side of I-70 about 30 miles west of Denver. That mix of history, canyon traffic and year-round neighbors means a small business here hears from people passing through and people down the street, often on the same afternoon.",
+    "Peak Signal helps owner-run service businesses in Idaho Springs handle that flow without adding another desk job. We work with Idaho Springs businesses remotely, from Evergreen. The work is hands-on: we learn how your business runs, set things up in the tools you already use, and you approve what goes out under your name."
+  ],
+  "services": {
+    "h2": "What Peak Signal does for Idaho Springs businesses",
+    "blocks": [
+      {
+        "h3": "AI consulting"
+      },
+      {
+        "p": "An assessment looks at your calls, email, quotes and website and finds the repeat work that costs you the most time. In Idaho Springs that often means mapping what changes between seasons, since the city points to summer rafting, hiking and biking and winter skiing at nearby areas such as Loveland."
+      },
+      {
+        "h3": "AI implementation"
+      },
+      {
+        "p": "We set the system up with you. Your email, drive, CRM, phone and other tools get connected so each helper works from the full picture, and your accounts stay yours."
+      },
+      {
+        "h3": "AI automation"
+      },
+      {
+        "p": "Lead follow-up, reminders, status updates and first-draft quotes can run in the background. An AI voice agent can answer when you can't, handle common questions, and send you a summary of every call. Drafts wait for your approval."
+      },
+      {
+        "h3": "Websites"
+      },
+      {
+        "p": "Peak Signal builds AI-first websites with your information and branding built in, so changes take seconds. A town with a mining-heritage identity gives you a story worth telling, such as your building, your trade or your family history, while hours, services and a clear way to call stay at the front."
+      }
+    ]
+  },
+  "proof": "Colorado Hot Tub saw +633% calls from Google and +272% website visits in one month (Aug vs. Jul 2026) after Peak Signal rebuilt its site and tuned its search presence and Google Business Profile. That was a site, search, phone and email build for one business, and results vary by business. Source: Google Business Profile performance report, August 2026 vs. July 2026.",
+  "start": {
+    "h2": "How we would start",
+    "blocks": [
+      {
+        "p": "Most work begins with an assessment: a paid engagement where Peak Signal learns your business, your systems and your bottlenecks, then designs the fix. Book a call and it gets scoped with you. No timeline is promised on this page, because it depends on the business."
+      }
+    ]
+  },
+  "faqHeading": "Questions Idaho Springs owners ask",
+  "faq": [
+    {
+      "q": "What does Peak Signal actually do?",
+      "a": "Peak Signal does hands-on AI consulting, implementation and automation, plus websites, for small service businesses. We start by learning how your business runs, then connect the tools you already use into one system."
+    },
+    {
+      "q": "What is an assessment?",
+      "a": "An assessment is a paid engagement where we learn your business, goals, systems, current technology and bottlenecks, then design a solution that gets you to the outcomes you want. Book a call and we'll scope it with you."
+    },
+    {
+      "q": "Does AI send emails without my OK?",
+      "a": "No. Drafts are for your approval. It sends on your behalf only if you turn that on."
+    },
+    {
+      "q": "Does this replace my software?",
+      "a": "In most cases, it doesn't replace your software, but helps connect all your existing software."
+    },
+    {
+      "q": "Idaho Springs sits on I-70 and is the largest town in Clear Creek County. How can a small business keep up with calls and web inquiries?",
+      "a": "Start by making one set of answers feed both your website and your phone. An AI voice agent can answer when you can't, handle common questions and send you a summary, while the website FAQ keeps callers and web visitors hearing the same thing. You decide what it says and what it hands back to you."
+    },
+    {
+      "q": "Idaho Springs has a mining-heritage identity. Can my website tell my story and still bring in calls?",
+      "a": "Yes. Peak Signal builds the site around your own details and story, then keeps hours, services and a clear way to call or request a quote at the front. Because your information is built in, updates take seconds. No ranking is promised; the goal is a clear, current site that matches what you tell callers."
+    },
+    {
+      "q": "Customers here come for summer rafting, hiking and biking and for winter skiing nearby. Can automation help a business with two very different seasons?",
+      "a": "It can take over the repeat work in both seasons: follow-up, reminders and common questions. You review the drafts, and you can change what the system says when the season changes."
+    }
+  ],
+  "book": {
+    "h2": "Book a call",
+    "blocks": [
+      {
+        "p": "Tell Peak Signal what keeps eating your week. Call (970) 660-5088 or email hello.peaksignal@gmail.com, and we will talk through the work."
+      },
+      {
+        "p": "Already know Peak Signal from the foothills? See how the same approach works in Evergreen: [AI automation in Evergreen](/ai-automation-evergreen-colorado), [AI agents for small business in Evergreen](/ai-agents-small-business-evergreen) and [AI websites in Evergreen](/ai-websites-evergreen-co)."
+      }
+    ]
+  },
+  "near": [
+    "silverthorne",
+    "glenwood-springs"
+  ],
+  "jsonld": {
+    "business": {
+      "@context": "https://schema.org",
+      "@type": [
+        "ProfessionalService",
+        "LocalBusiness"
+      ],
+      "@id": "https://getpeaksignal.com/#business",
+      "name": "Peak Signal",
+      "url": "https://getpeaksignal.com/",
+      "telephone": "+1-970-660-5088",
+      "email": "hello.peaksignal@gmail.com",
+      "description": "AI consulting, implementation, automation and websites for small service businesses from Peak Signal in Evergreen, Colorado.",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Idaho Springs",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Colorado"
+          }
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Clear Creek County, Colorado"
+        }
+      ]
+    },
+    "service": {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "AI consulting, automation and websites in Idaho Springs, CO",
+      "serviceType": [
+        "AI consulting",
+        "AI implementation",
+        "AI automation",
+        "Website design"
+      ],
+      "url": "https://getpeaksignal.com/ai-automation-idaho-springs-colorado",
+      "provider": {
+        "@id": "https://getpeaksignal.com/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Idaho Springs",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Colorado"
+          }
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Clear Creek County, Colorado"
+        }
+      ],
+      "description": "Peak Signal helps Idaho Springs small service businesses with AI consulting, automation and websites. You approve every send."
+    }
+  }
+}

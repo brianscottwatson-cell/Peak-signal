@@ -1,0 +1,154 @@
+{
+  "key": "grand-junction",
+  "name": "Grand Junction",
+  "slug": "/ai-automation-grand-junction-colorado",
+  "meta": "Peak Signal helps Grand Junction small service businesses with AI consulting, automation and websites. You approve every send.",
+  "intro": [
+    "Grand Junction is the largest city on Colorado's Western Slope: 65,560 people in the 2020 census, and a metro area of more than 162,000 residents as of 2025. It is the Mesa County seat, takes its name from the meeting of the Colorado and Gunnison rivers, and sits where I-70, U.S. 50 and U.S. 6 come together. Its largest employers are the school district, hospitals, Mesa County and Colorado Mesa University, while tourism and agriculture, from orchards and wineries to Colorado National Monument and Grand Mesa, round out the economy.",
+    "Around those big institutions sit thousands of small service businesses that run on the owner's time. Peak Signal helps them put AI to work on follow-up, scheduling, quotes and their website. We work with Grand Junction businesses remotely, from Evergreen, and you approve everything that goes out under your name."
+  ],
+  "services": {
+    "h2": "What Peak Signal does for Grand Junction businesses",
+    "blocks": [
+      {
+        "h3": "AI consulting"
+      },
+      {
+        "p": "An assessment maps your calls, email, quotes and website and finds the repeat work worth handing off first. We will also tell you when something is not worth automating, which matters in a city large enough that every owner has been pitched a dozen tools."
+      },
+      {
+        "h3": "AI implementation"
+      },
+      {
+        "p": "We set up the connections with you: email, drive, CRM, phone and the software you already use, tied into one shared layer. Your accounts stay yours."
+      },
+      {
+        "h3": "AI automation"
+      },
+      {
+        "p": "Lead follow-up, reminders, status updates and drafted quotes run in the background. For seasonal businesses, such as a farm stand, tasting room or outdoor outfit, repeat questions about hours, directions and availability can be answered the same way every time."
+      },
+      {
+        "h3": "Websites"
+      },
+      {
+        "p": "Peak Signal builds AI-first websites where your information is built in, so updates take seconds. Peak can also manage your Google Business Profile and track results against Google's own reporting. No ranking is promised."
+      }
+    ]
+  },
+  "proof": "Colorado Hot Tub saw +633% calls from Google and +272% website visits in one month (Aug vs. Jul 2026) after Peak Signal rebuilt its site and tuned its search presence and Google Business Profile. That was a site, search, phone and email build for one business, and results vary by business. Source: Google Business Profile performance report, August 2026 vs. July 2026.",
+  "start": {
+    "h2": "How we would start",
+    "blocks": [
+      {
+        "p": "Most work begins with an assessment: a paid engagement where Peak Signal learns your business, your systems and your bottlenecks, then designs the fix. Book a call and it gets scoped with you. No timeline is promised on this page, because it depends on the business."
+      }
+    ]
+  },
+  "faqHeading": "Questions Grand Junction owners ask",
+  "faq": [
+    {
+      "q": "What does Peak Signal actually do?",
+      "a": "Peak Signal does hands-on AI consulting, implementation and automation, plus websites, for small service businesses. We start by learning how your business runs, then connect the tools you already use into one system."
+    },
+    {
+      "q": "What is an assessment?",
+      "a": "An assessment is a paid engagement where we learn your business, goals, systems, current technology and bottlenecks, then design a solution that gets you to the outcomes you want. Book a call and we'll scope it with you."
+    },
+    {
+      "q": "Does AI send emails without my OK?",
+      "a": "No. Drafts are for your approval. It sends on your behalf only if you turn that on."
+    },
+    {
+      "q": "Does this replace my software?",
+      "a": "In most cases, it doesn't replace your software, but helps connect all your existing software."
+    },
+    {
+      "q": "Grand Junction's biggest employers are schools, hospitals, government and a university. Is Peak Signal's work only for small service businesses?",
+      "a": "Peak Signal's focus here is small service businesses. For larger organizations, the AI Deployments page describes how a forward deployed engineer sets up an AI operating system for mid-size and enterprise companies."
+    },
+    {
+      "q": "Tourism and agriculture drive Grand Junction's economy, from orchards and wineries to Colorado National Monument and Grand Mesa. How can a farm, tasting room or outdoor business use AI?",
+      "a": "Seasonal questions repeat: hours, directions, availability and orders. One FAQ can feed both your website and your phone line, so every channel gives the same answer. You approve what is drafted and can change it as the seasons turn."
+    },
+    {
+      "q": "Peak Signal is based in Evergreen. Does Peak Signal work with businesses in Grand Junction?",
+      "a": "Yes, remotely. Peak Signal works in Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote, and we work with Grand Junction businesses remotely."
+    }
+  ],
+  "book": {
+    "h2": "Book a call",
+    "blocks": [
+      {
+        "p": "Tell Peak Signal what keeps eating your week. Call (970) 660-5088 or email hello.peaksignal@gmail.com, and we will talk through the work."
+      },
+      {
+        "p": "See where Peak Signal started: [AI automation in Evergreen](/ai-automation-evergreen-colorado), [AI agents for small business in Evergreen](/ai-agents-small-business-evergreen) and [AI websites in Evergreen](/ai-websites-evergreen-co). For larger organizations, see [AI Deployments](/ai-deployments)."
+      }
+    ]
+  },
+  "near": [
+    "rifle",
+    "delta",
+    "glenwood-springs"
+  ],
+  "jsonld": {
+    "business": {
+      "@context": "https://schema.org",
+      "@type": [
+        "ProfessionalService",
+        "LocalBusiness"
+      ],
+      "@id": "https://getpeaksignal.com/#business",
+      "name": "Peak Signal",
+      "url": "https://getpeaksignal.com/",
+      "telephone": "+1-970-660-5088",
+      "email": "hello.peaksignal@gmail.com",
+      "description": "AI consulting, implementation, automation and websites for small service businesses from Peak Signal in Evergreen, Colorado.",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Grand Junction",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Colorado"
+          }
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Mesa County, Colorado"
+        }
+      ]
+    },
+    "service": {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "AI consulting, automation and websites in Grand Junction, CO",
+      "serviceType": [
+        "AI consulting",
+        "AI implementation",
+        "AI automation",
+        "Website design"
+      ],
+      "url": "https://getpeaksignal.com/ai-automation-grand-junction-colorado",
+      "provider": {
+        "@id": "https://getpeaksignal.com/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Grand Junction",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Colorado"
+          }
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Mesa County, Colorado"
+        }
+      ],
+      "description": "Peak Signal helps Grand Junction small service businesses with AI consulting, automation and websites. You approve every send."
+    }
+  }
+}

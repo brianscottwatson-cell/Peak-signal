@@ -1,0 +1,153 @@
+{
+  "key": "silverthorne",
+  "name": "Silverthorne",
+  "slug": "/ai-automation-silverthorne-colorado",
+  "meta": "Peak Signal helps Silverthorne small service businesses with AI consulting, automation and websites. You approve every send.",
+  "intro": [
+    "Silverthorne calls itself the “year-round heart of Summit County.” The town sits between the Gore Range and the Continental Divide, and it began as a makeshift camp for workers building Dillon Reservoir in the early 1960s before settling in as a stop along I-70. It was incorporated in 1967 and counted 4,402 residents in 2020. Today the Outlets at Silverthorne sit just off the interstate, about an hour from Denver, with three villages along the Blue River.",
+    "That history shapes how a Silverthorne business gets its customers. Some are neighbors who call again and again; others are one-time travelers who need an answer fast. Peak Signal helps small service businesses here sort out which is which and build the follow-up that fits. We work with Silverthorne businesses remotely, from Evergreen, and you approve what goes out."
+  ],
+  "services": {
+    "h2": "What Peak Signal does for Silverthorne businesses",
+    "blocks": [
+      {
+        "h3": "AI consulting"
+      },
+      {
+        "p": "The assessment starts with a plain question: how do your customers actually find you and reach you? A shop that lives on highway traffic needs different answers than a trade that lives on local referrals, and we design around yours instead of handing you a generic plan."
+      },
+      {
+        "h3": "AI implementation"
+      },
+      {
+        "p": "We connect the tools you already pay for, including email, drive, CRM and phone, into one shared layer. Nothing gets entered twice, and your accounts stay in your name."
+      },
+      {
+        "h3": "AI automation"
+      },
+      {
+        "p": "Missed-call follow-up, appointment reminders, quote follow-up and first-draft replies handle the repeat work. A voice agent can answer when you can't and book meetings, and you review drafts before anything is sent."
+      },
+      {
+        "h3": "Websites"
+      },
+      {
+        "p": "Peak Signal builds the site, then treats search as its own job: a managed Google Business Profile, pages tuned over time and results tracked against Google's own reporting. No ranking is promised, but you can see what moved."
+      }
+    ]
+  },
+  "proof": "Colorado Hot Tub saw +633% calls from Google and +272% website visits in one month (Aug vs. Jul 2026) after Peak Signal rebuilt its site and tuned its search presence and Google Business Profile. That was a site, search, phone and email build for one business, and results vary by business. Source: Google Business Profile performance report, August 2026 vs. July 2026.",
+  "start": {
+    "h2": "How we would start",
+    "blocks": [
+      {
+        "p": "Most work begins with an assessment: a paid engagement where Peak Signal learns your business, your systems and your bottlenecks, then designs the fix. Book a call and it gets scoped with you. No timeline is promised on this page, because it depends on the business."
+      }
+    ]
+  },
+  "faqHeading": "Questions Silverthorne owners ask",
+  "faq": [
+    {
+      "q": "What does Peak Signal actually do?",
+      "a": "Peak Signal does hands-on AI consulting, implementation and automation, plus websites, for small service businesses. We start by learning how your business runs, then connect the tools you already use into one system."
+    },
+    {
+      "q": "What is an assessment?",
+      "a": "An assessment is a paid engagement where we learn your business, goals, systems, current technology and bottlenecks, then design a solution that gets you to the outcomes you want. Book a call and we'll scope it with you."
+    },
+    {
+      "q": "Does AI send emails without my OK?",
+      "a": "No. Drafts are for your approval. It sends on your behalf only if you turn that on."
+    },
+    {
+      "q": "Does this replace my software?",
+      "a": "In most cases, it doesn't replace your software, but helps connect all your existing software."
+    },
+    {
+      "q": "Silverthorne began as a camp for Dillon Reservoir workers and later became a stop along I-70. Does a business with mostly one-time customers need different follow-up than one with regulars?",
+      "a": "Often, yes. A business serving drive-by customers cares most about being found and answering quickly, while a trade serving local homes cares about quotes and repeat work. Peak Signal begins with an assessment of how your customers actually find and reach you, then builds only what fits."
+    },
+    {
+      "q": "The Outlets at Silverthorne sit just off I-70, about an hour from Denver. How can a small service business near that traffic stand out online?",
+      "a": "Start with the basics people search for: a clear website, a complete Google Business Profile and consistent answers by phone. Peak Signal manages the profile and tracks results against Google's own reporting. No ranking is promised, and results depend on your business and your competition."
+    },
+    {
+      "q": "Silverthorne calls itself the year-round heart of Summit County. What repeat tasks can AI take off a year-round business?",
+      "a": "Lead follow-up, appointment reminders, status updates and first drafts of quotes and replies. You approve drafts before anything is sent unless you choose to turn sending on."
+    }
+  ],
+  "book": {
+    "h2": "Book a call",
+    "blocks": [
+      {
+        "p": "Tell Peak Signal what keeps eating your week. Call (970) 660-5088 or email hello.peaksignal@gmail.com, and we will talk through the work."
+      },
+      {
+        "p": "New to Peak Signal? Start with the foothills work in Evergreen: [AI automation in Evergreen](/ai-automation-evergreen-colorado) and [AI websites in Evergreen](/ai-websites-evergreen-co)."
+      }
+    ]
+  },
+  "near": [
+    "idaho-springs",
+    "glenwood-springs"
+  ],
+  "jsonld": {
+    "business": {
+      "@context": "https://schema.org",
+      "@type": [
+        "ProfessionalService",
+        "LocalBusiness"
+      ],
+      "@id": "https://getpeaksignal.com/#business",
+      "name": "Peak Signal",
+      "url": "https://getpeaksignal.com/",
+      "telephone": "+1-970-660-5088",
+      "email": "hello.peaksignal@gmail.com",
+      "description": "AI consulting, implementation, automation and websites for small service businesses from Peak Signal in Evergreen, Colorado.",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Silverthorne",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Colorado"
+          }
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Summit County, Colorado"
+        }
+      ]
+    },
+    "service": {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "AI consulting, automation and websites in Silverthorne, CO",
+      "serviceType": [
+        "AI consulting",
+        "AI implementation",
+        "AI automation",
+        "Website design"
+      ],
+      "url": "https://getpeaksignal.com/ai-automation-silverthorne-colorado",
+      "provider": {
+        "@id": "https://getpeaksignal.com/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Silverthorne",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Colorado"
+          }
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Summit County, Colorado"
+        }
+      ],
+      "description": "Peak Signal helps Silverthorne small service businesses with AI consulting, automation and websites. You approve every send."
+    }
+  }
+}

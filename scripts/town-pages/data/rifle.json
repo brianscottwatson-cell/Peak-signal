@@ -1,0 +1,153 @@
+{
+  "key": "rifle",
+  "name": "Rifle",
+  "slug": "/ai-automation-rifle-colorado",
+  "meta": "Peak Signal helps Rifle small service businesses with AI consulting, automation and websites. You approve every send.",
+  "intro": [
+    "Rifle is the most populous community in Garfield County, with 10,437 residents in the 2020 census. It sits along Interstate 70 and the Colorado River as a regional center of the cattle-ranching industry, was founded in 1882 and incorporated in 1905. Oil and gas remains part of the local economy in western Garfield County, and Rifle Falls and Rifle Gap State Parks bring visitors through town on top of the neighbors and highway traffic a local business already serves.",
+    "That mix of ranch work, energy work and interstate traffic means a contractor, a ranch supplier or a field-service shop in Rifle often juggles job details, quotes and follow-up from the truck as much as from a desk. Peak Signal helps those small service businesses turn that repeat paperwork into less of a second job. We work with Rifle businesses remotely, from Evergreen, and you approve what goes out under your name."
+  ],
+  "services": {
+    "h2": "What Peak Signal does for Rifle businesses",
+    "blocks": [
+      {
+        "h3": "AI consulting"
+      },
+      {
+        "p": "An assessment looks at how jobs actually move through your business: the call, the quote, the paperwork in the field and the follow-up after. In a town that serves ranching, energy work and I-70 traffic, those steps are rarely the same from one customer to the next, so we design around yours instead of handing you a generic plan."
+      },
+      {
+        "h3": "AI implementation"
+      },
+      {
+        "p": "We connect the tools you already use, including email, drive, CRM and phone, into one shared layer. Job details don't have to be entered twice, and your accounts stay in your name."
+      },
+      {
+        "h3": "AI automation"
+      },
+      {
+        "p": "For a field-service or trade business, quoting can turn job details and vendor pricing into a clean, branded quote that you review before it goes out. Missed-call follow-up, reminders and status updates can run in the background, and pricing exceptions stay with you."
+      },
+      {
+        "h3": "Websites"
+      },
+      {
+        "p": "Peak Signal builds AI-first websites with your information and branding built in, so hours, services and a clear way to call stay at the front and updates take seconds. Peak can also manage your Google Business Profile and track results against Google's own reporting. No ranking is promised."
+      }
+    ]
+  },
+  "proof": "Colorado Hot Tub saw +633% calls from Google and +272% website visits in one month (Aug vs. Jul 2026) after Peak Signal rebuilt its site and tuned its search presence and Google Business Profile. That was a site, search, phone and email build for one business, and results vary by business. Source: Google Business Profile performance report, August 2026 vs. July 2026.",
+  "start": {
+    "h2": "How we would start",
+    "blocks": [
+      {
+        "p": "Most work begins with an assessment: a paid engagement where Peak Signal learns your business, your systems and your bottlenecks, then designs the fix. Book a call and it gets scoped with you. No timeline is promised on this page, because it depends on the business."
+      }
+    ]
+  },
+  "faqHeading": "Questions Rifle owners ask",
+  "faq": [
+    {
+      "q": "What does Peak Signal actually do?",
+      "a": "Peak Signal does hands-on AI consulting, implementation and automation, plus websites, for small service businesses. We start by learning how your business runs, then connect the tools you already use into one system."
+    },
+    {
+      "q": "What is an assessment?",
+      "a": "An assessment is a paid engagement where we learn your business, goals, systems, current technology and bottlenecks, then design a solution that gets you to the outcomes you want. Book a call and we'll scope it with you."
+    },
+    {
+      "q": "Does AI send emails without my OK?",
+      "a": "No. Drafts are for your approval. It sends on your behalf only if you turn that on."
+    },
+    {
+      "q": "Does this replace my software?",
+      "a": "In most cases, it doesn't replace your software, but helps connect all your existing software."
+    },
+    {
+      "q": "In an energy-and-ranching town, can AI help a small field-service company with quotes and job paperwork while the owner still controls the pricing?",
+      "a": "Yes. Quoting can turn job details and vendor pricing into a clean, branded quote that you review before it goes out. Follow-up on missed calls and open quotes can run automatically, and pricing exceptions stay with you."
+    },
+    {
+      "q": "Rifle is the most populous community in Garfield County and sits on I-70 and the Colorado River. How can a small business keep up with calls from both locals and people passing through?",
+      "a": "Start by making one set of answers feed both your website and your phone. An AI voice agent can answer when you can't, handle common questions and send you a summary, while the website FAQ keeps callers and web visitors hearing the same thing. You decide what it says and what it hands back to you."
+    },
+    {
+      "q": "Rifle Falls and Rifle Gap State Parks bring visitors through town. How can a lodging, guide or shop keep hours and booking answers consistent?",
+      "a": "Keep one source of truth. Because your information is built into the site, a change to hours or availability takes seconds to update, and the phone agent draws on the same answers as the website FAQ. You approve what it says."
+    }
+  ],
+  "book": {
+    "h2": "Book a call",
+    "blocks": [
+      {
+        "p": "Tell Peak Signal what keeps eating your week. Call (970) 660-5088 or email hello.peaksignal@gmail.com, and we will talk through the work."
+      },
+      {
+        "p": "New to Peak Signal? Start with the foothills work in Evergreen: [AI automation in Evergreen](/ai-automation-evergreen-colorado) and [AI websites in Evergreen](/ai-websites-evergreen-co)."
+      }
+    ]
+  },
+  "near": [
+    "glenwood-springs",
+    "grand-junction"
+  ],
+  "jsonld": {
+    "business": {
+      "@context": "https://schema.org",
+      "@type": [
+        "ProfessionalService",
+        "LocalBusiness"
+      ],
+      "@id": "https://getpeaksignal.com/#business",
+      "name": "Peak Signal",
+      "url": "https://getpeaksignal.com/",
+      "telephone": "+1-970-660-5088",
+      "email": "hello.peaksignal@gmail.com",
+      "description": "AI consulting, implementation, automation and websites for small service businesses from Peak Signal in Evergreen, Colorado.",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Rifle",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Colorado"
+          }
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Garfield County, Colorado"
+        }
+      ]
+    },
+    "service": {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "AI consulting, automation and websites in Rifle, CO",
+      "serviceType": [
+        "AI consulting",
+        "AI implementation",
+        "AI automation",
+        "Website design"
+      ],
+      "url": "https://getpeaksignal.com/ai-automation-rifle-colorado",
+      "provider": {
+        "@id": "https://getpeaksignal.com/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Rifle",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Colorado"
+          }
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Garfield County, Colorado"
+        }
+      ],
+      "description": "Peak Signal helps Rifle small service businesses with AI consulting, automation and websites. You approve every send."
+    }
+  }
+}

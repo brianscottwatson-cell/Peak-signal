@@ -122,7 +122,9 @@ seo/landers/ai-automation-grand-junction-colorado.html
 seo/landers/ai-automation-delta-colorado.html
 ```
 
-Publish the updated `seo/seo-landers-router.ts`, `seo/sitemap.xml`, `static-site/robots.txt` (and the `seo/robots.txt` fallback), `static-site/llms.txt`, `static-site/llms-full.txt`, `static-site/index.html`, and the three existing landers (they gained an Areas we serve block). Every page now links `/images/peak-signal-logo.svg` as its favicon, which is already in the `images/` copy. The IndexNow key file is unchanged; `node scripts/indexnow-ping.mjs --publish` reads the sitemap, so it picks up the six new URLs. After publish each should print `200`:
+The six pages are generated: edit `scripts/town-pages/data/<town>.json` or `scripts/town-pages/build.mjs`, run `node scripts/town-pages/build.mjs`, and commit the output (CI runs `--check`). No new images or CSS files ship with them: they use `/tailwind.css` (rebuilt, so publish the updated copy), `/images/cht-before-after.webp` (already in the `images/` copy) and `/images/peak-signal-logo.svg`.
+
+Publish the updated `static-site/tailwind.css`, `seo/seo-landers-router.ts`, `seo/sitemap.xml`, `static-site/robots.txt` (and the `seo/robots.txt` fallback), `static-site/llms.txt`, `static-site/llms-full.txt`, `static-site/index.html`, and the three existing landers (they gained an Areas we serve block). Every page now links `/images/peak-signal-logo.svg` as its favicon, which is already in the `images/` copy. The IndexNow key file is unchanged; `node scripts/indexnow-ping.mjs --publish` reads the sitemap, so it picks up the six new URLs. After publish each should print `200`:
 
 ```
 for s in idaho-springs silverthorne glenwood-springs rifle grand-junction delta; do curl -sS -o /dev/null -w "%{http_code} $s\n" https://getpeaksignal.com/ai-automation-$s-colorado; done

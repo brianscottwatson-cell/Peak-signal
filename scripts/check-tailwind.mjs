@@ -42,6 +42,12 @@ const guideDir = join(root, "static-site", "guides");
 if (existsSync(guideDir)) {
   for (const name of readdirSync(guideDir).sort()) if (name.endsWith(".html")) pages.push(`guides/${name}`);
 }
+const landerDir = join(root, "seo", "landers");
+if (existsSync(landerDir)) {
+  for (const name of readdirSync(landerDir).sort()) {
+    if (/^ai-automation-.+-colorado\.html$/.test(name) && readFileSync(join(landerDir, name), "utf8").includes("/tailwind.css")) pages.push(`../seo/landers/${name}`);
+  }
+}
 for (const name of pages) {
   const html = readFileSync(join(root, "static-site", name), "utf8");
   if (html.includes("cdn.tailwindcss.com")) failures.push(`${name} still loads the Tailwind CDN`);
