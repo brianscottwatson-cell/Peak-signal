@@ -29,7 +29,7 @@ function filesUnder(dir, suffixes) {
 
 function publicFiles() {
   return [
-    ...filesUnder(join(root, "static-site"), [".html", ".txt", ".json", ".js", ".mjs"]),
+    ...filesUnder(join(root, "static-site"), [".html", ".txt", ".md", ".json", ".js", ".mjs"]),
     ...filesUnder(join(root, "seo"), [".html", ".txt", ".xml"]),
     join(root, "telecom/quote.html"),
     join(root, "telecom/openapi.json"),
@@ -39,19 +39,54 @@ function publicFiles() {
   ];
 }
 
+const OWNER_FILES = new Set(["static-site/agents.md", "static-site/llms-full.txt"]);
+
 function withoutFromLine(text) {
   let rest = text;
   for (const phrase of ALLOWED_BRIAN) rest = rest.split(phrase).join("");
   return rest;
 }
 
-test("public pages and chat strings do not name Brian, except the texting from-line", () => {
+function withoutOwnerBrian(text) {
+  const start = text.indexOf("## About the owner");
+  if (start < 0) return text;
+  const next = text.indexOf("\n## ", start + 1);
+  const end = next < 0 ? text.length : next;
+  const section = text.slice(start, end).replaceAll("Brian at Peak Signal.", "");
+  return text.slice(0, start) + section + text.slice(end);
+}
+
+function withoutAllowedBrian(rel, text) {
+  let rest = withoutFromLine(text);
+  if (OWNER_FILES.has(rel)) rest = withoutOwnerBrian(rest);
+  return rest;
+}
+
+test("public pages and chat strings do not name Brian, except the texting from-line and the About the owner line", () => {
   const hits = [];
-  for (const file of publicFiles()) {
+  const files = publicFiles();
+  assert.equal(files.some((file) => file.endsWith("static-site/agents.md")), true);
+  assert.equal(files.some((file) => file.endsWith("static-site/llms-full.txt")), true);
+  for (const file of files) {
+    const rel = file.slice(root.length + 1);
     const text = readFileSync(file, "utf8");
-    if (/\bBrian\b/.test(withoutFromLine(text))) hits.push(file.slice(root.length + 1));
+    if (/\bBrian\b/.test(withoutAllowedBrian(rel, text))) hits.push(rel);
   }
   assert.deepEqual(hits, []);
+
+  const llms = readFileSync(join(root, "static-site/llms.txt"), "utf8");
+  assert.equal(/\bBrian\b/.test(llms), false);
+
+  for (const rel of OWNER_FILES) {
+    const text = readFileSync(join(root, rel), "utf8");
+    const start = text.indexOf("## About the owner");
+    const end = text.indexOf("\n## ", start + 1);
+    const about = text.slice(start, end < 0 ? text.length : end);
+    const offer = end < 0 ? "" : text.slice(end);
+    assert.match(about, /Brian at Peak Signal\./);
+    assert.equal(/\bBrian\b/.test(withoutOwnerBrian(text)), false, rel);
+    assert.equal(/\bBrian\b/.test(offer), false, rel);
+  }
 });
 
 test("the texting from-line is the only public Brian wording, and it stays in privacy and terms", () => {
