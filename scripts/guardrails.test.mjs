@@ -280,6 +280,25 @@ test("a page price allowlist allows its tokens on that page only", () => {
   }
 });
 
+test("a page phrase allowlist skips only that exact phrase on that page", () => {
+  const ok = page({ body: "<p>Keep one source of truth.</p>" });
+  const bad = page({ body: "<p>Keep one source of truth. Keep plans.</p>" });
+  const other = page({ body: "<p>Keep one source of truth.</p>" });
+  const root = writeFixture({
+    files: { "static-site/grok.html": ok, "static-site/about.html": bad, "static-site/index.html": other },
+    config: { priceAllowlist: [], pagePhraseAllowlist: { "static-site/grok.html": ["Keep one source of truth"], "static-site/about.html": ["Keep one source of truth"] } },
+  });
+  try {
+    const guard = run("check-guardrails.mjs", root);
+    assert.notEqual(guard.status, 0);
+    assert.doesNotMatch(guard.output, /grok\.html:\d+ \[banned-term\]/);
+    assert.match(guard.output, /about\.html:\d+ \[banned-term\] 'Keep' is a retired product name/);
+    assert.match(guard.output, /index\.html:\d+ \[banned-term\] 'Keep' is a retired product name/);
+  } finally {
+    cleanup(root);
+  }
+});
+
 test("a public route missing from the map fails with missing-route", () => {
   const root = writeFixture({
     files: {

@@ -387,6 +387,206 @@ Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag
   - getpeaksignal.com → /
   - Telecom → /telecom
 
+## /ai-automation-idaho-springs-colorado
+
+- Route: /ai-automation-idaho-springs-colorado
+- Source file: seo/landers/ai-automation-idaho-springs-colorado.html
+- Purpose: Town landing page for AI consulting, automation and websites for small service businesses in Idaho Springs. Works remotely from Evergreen.
+- H1: AI Consulting, Automation & Websites in Idaho Springs, CO
+- Key sections:
+  - What Peak Signal does for Idaho Springs businesses
+  - Proof from a Colorado business
+  - How we would start
+  - Questions Idaho Springs owners ask
+  - Book a call
+  - Nearby towns
+  - Areas we serve
+- CTAs:
+  - Contact Peak Signal → /contact
+- In-page links:
+  - AI automation in Silverthorne → /ai-automation-silverthorne-colorado
+  - AI automation in Glenwood Springs → /ai-automation-glenwood-springs-colorado
+  - Areas we serve → each town page and /ai-automation-evergreen-colorado
+- Forms: none
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
+- Nav links:
+  - Website → /ai-websites-evergreen-co
+  - AI Harness → /ai-automation-evergreen-colorado
+  - Voice & Email → /ai-agents-small-business-evergreen
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - Contact → /contact
+- Footer links:
+  - getpeaksignal.com → /
+  - Telecom → /telecom
+
+## /ai-automation-silverthorne-colorado
+
+- Route: /ai-automation-silverthorne-colorado
+- Source file: seo/landers/ai-automation-silverthorne-colorado.html
+- Purpose: Town landing page for AI consulting, automation and websites for small service businesses in Silverthorne. Works remotely from Evergreen.
+- H1: AI Consulting, Automation & Websites in Silverthorne, CO
+- Key sections:
+  - What Peak Signal does for Silverthorne businesses
+  - Proof from a Colorado business
+  - How we would start
+  - Questions Silverthorne owners ask
+  - Book a call
+  - Nearby towns
+  - Areas we serve
+- CTAs:
+  - Contact Peak Signal → /contact
+- In-page links:
+  - AI automation in Idaho Springs → /ai-automation-idaho-springs-colorado
+  - AI automation in Glenwood Springs → /ai-automation-glenwood-springs-colorado
+  - Areas we serve → each town page and /ai-automation-evergreen-colorado
+- Forms: none
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
+- Nav links:
+  - Website → /ai-websites-evergreen-co
+  - AI Harness → /ai-automation-evergreen-colorado
+  - Voice & Email → /ai-agents-small-business-evergreen
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - Contact → /contact
+- Footer links:
+  - getpeaksignal.com → /
+  - Telecom → /telecom
+
+## /ai-automation-glenwood-springs-colorado
+
+- Route: /ai-automation-glenwood-springs-colorado
+- Source file: seo/landers/ai-automation-glenwood-springs-colorado.html
+- Purpose: Town landing page for AI consulting, automation and websites for small service businesses in Glenwood Springs. Works remotely from Evergreen.
+- H1: AI Consulting, Automation & Websites in Glenwood Springs, CO
+- Key sections:
+  - What Peak Signal does for Glenwood Springs businesses
+  - Proof from a Colorado business
+  - How we would start
+  - Questions Glenwood Springs owners ask
+  - Book a call
+  - Nearby towns
+  - Areas we serve
+- CTAs:
+  - Contact Peak Signal → /contact
+- In-page links:
+  - AI automation in Rifle → /ai-automation-rifle-colorado
+  - AI automation in Silverthorne → /ai-automation-silverthorne-colorado
+  - AI automation in Idaho Springs → /ai-automation-idaho-springs-colorado
+  - Areas we serve → each town page and /ai-automation-evergreen-colorado
+- Forms: none
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
+- Nav links:
+  - Website → /ai-websites-evergreen-co
+  - AI Harness → /ai-automation-evergreen-colorado
+  - Voice & Email → /ai-agents-small-business-evergreen
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - Contact → /contact
+- Footer links:
+  - getpeaksignal.com → /
+  - Telecom → /telecom
+
+## /ai-automation-rifle-colorado
+
+- Route: /ai-automation-rifle-colorado
+- Source file: seo/landers/ai-automation-rifle-colorado.html
+- Purpose: Town landing page for AI consulting, automation and websites for small service businesses in Rifle. Works remotely from Evergreen.
+- H1: AI Consulting, Automation & Websites in Rifle, CO
+- Key sections:
+  - What Peak Signal does for Rifle businesses
+  - Proof from a Colorado business
+  - How we would start
+  - Questions Rifle owners ask
+  - Book a call
+  - Nearby towns
+  - Areas we serve
+- CTAs:
+  - Contact Peak Signal → /contact
+- In-page links:
+  - AI automation in Glenwood Springs → /ai-automation-glenwood-springs-colorado
+  - AI automation in Grand Junction → /ai-automation-grand-junction-colorado
+  - Areas we serve → each town page and /ai-automation-evergreen-colorado
+- Forms: none
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
+- Nav links:
+  - Website → /ai-websites-evergreen-co
+  - AI Harness → /ai-automation-evergreen-colorado
+  - Voice & Email → /ai-agents-small-business-evergreen
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - Contact → /contact
+- Footer links:
+  - getpeaksignal.com → /
+  - Telecom → /telecom
+
+## /ai-automation-grand-junction-colorado
+
+- Route: /ai-automation-grand-junction-colorado
+- Source file: seo/landers/ai-automation-grand-junction-colorado.html
+- Purpose: Town landing page for AI consulting, automation and websites for small service businesses in Grand Junction. Works remotely from Evergreen.
+- H1: AI Consulting, Automation & Websites in Grand Junction, CO
+- Key sections:
+  - What Peak Signal does for Grand Junction businesses
+  - Proof from a Colorado business
+  - How we would start
+  - Questions Grand Junction owners ask
+  - Book a call
+  - Nearby towns
+  - Areas we serve
+- CTAs:
+  - Contact Peak Signal → /contact
+- In-page links:
+  - AI automation in Rifle → /ai-automation-rifle-colorado
+  - AI automation in Delta → /ai-automation-delta-colorado
+  - AI automation in Glenwood Springs → /ai-automation-glenwood-springs-colorado
+  - Areas we serve → each town page and /ai-automation-evergreen-colorado
+- Forms: none
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
+- Nav links:
+  - Website → /ai-websites-evergreen-co
+  - AI Harness → /ai-automation-evergreen-colorado
+  - Voice & Email → /ai-agents-small-business-evergreen
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - Contact → /contact
+- Footer links:
+  - getpeaksignal.com → /
+  - Telecom → /telecom
+
+## /ai-automation-delta-colorado
+
+- Route: /ai-automation-delta-colorado
+- Source file: seo/landers/ai-automation-delta-colorado.html
+- Purpose: Town landing page for AI consulting, automation and websites for small service businesses in Delta. Works remotely from Evergreen.
+- H1: AI Consulting, Automation & Websites in Delta, CO
+- Key sections:
+  - What Peak Signal does for Delta businesses
+  - Proof from a Colorado business
+  - How we would start
+  - Questions Delta owners ask
+  - Book a call
+  - Nearby towns
+  - Areas we serve
+- CTAs:
+  - Contact Peak Signal → /contact
+- In-page links:
+  - AI automation in Grand Junction → /ai-automation-grand-junction-colorado
+  - AI automation in Rifle → /ai-automation-rifle-colorado
+  - Areas we serve → each town page and /ai-automation-evergreen-colorado
+- Forms: none
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
+- Nav links:
+  - Website → /ai-websites-evergreen-co
+  - AI Harness → /ai-automation-evergreen-colorado
+  - Voice & Email → /ai-agents-small-business-evergreen
+  - AI Deployments → /ai-deployments
+  - Telecom → /telecom
+  - Contact → /contact
+- Footer links:
+  - getpeaksignal.com → /
+  - Telecom → /telecom
+
 ## /ai-agents-small-business-evergreen
 
 - Route: /ai-agents-small-business-evergreen

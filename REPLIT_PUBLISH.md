@@ -109,6 +109,25 @@ The block below is the copy this repo's router expects, around the existing copi
 
 If that build script copies with a glob such as `src/static-site/*.html` instead of a filename list, keep the glob (it already picks up `telecom.html`) and still add `llms.txt`, `llms-full.txt`, the `telecom/catalog.json` copy, and the `cpSync` line. A `*.html` glob does not copy `.txt`, `.json`, or `images/`.
 
+## Town landers (Wave 1, `seo/landers/`)
+
+Six new pages ship through the same lander router as the three Evergreen pages: `seo/seo-landers-router.ts` now lists them in `PAGES`, and each `.html` alias 301s to the clean path. Copy these six files wherever the build copies the existing three `seo/landers/*.html` files (add them by name if it uses a list; a `*.html` glob already picks them up):
+
+```
+seo/landers/ai-automation-idaho-springs-colorado.html
+seo/landers/ai-automation-silverthorne-colorado.html
+seo/landers/ai-automation-glenwood-springs-colorado.html
+seo/landers/ai-automation-rifle-colorado.html
+seo/landers/ai-automation-grand-junction-colorado.html
+seo/landers/ai-automation-delta-colorado.html
+```
+
+Publish the updated `seo/seo-landers-router.ts`, `seo/sitemap.xml`, `static-site/robots.txt` (and the `seo/robots.txt` fallback), `static-site/llms.txt`, `static-site/llms-full.txt`, `static-site/index.html`, and the three existing landers (they gained an Areas we serve block). Every page now links `/images/peak-signal-logo.svg` as its favicon, which is already in the `images/` copy. The IndexNow key file is unchanged; `node scripts/indexnow-ping.mjs --publish` reads the sitemap, so it picks up the six new URLs. After publish each should print `200`:
+
+```
+for s in idaho-springs silverthorne glenwood-springs rifle grand-junction delta; do curl -sS -o /dev/null -w "%{http_code} $s\n" https://getpeaksignal.com/ai-automation-$s-colorado; done
+```
+
 ## Check after publish
 
 ```

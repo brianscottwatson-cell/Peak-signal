@@ -24,6 +24,17 @@ Already described on the live site:
 - Email agents: an agent watches the inbox and drafts replies. The owner approves every send. https://getpeaksignal.com/ai-agents-small-business-evergreen
 - Automations: the AI Harness automates lead follow-up, reminders, status updates, and handoffs, and plugs email, drive, CRM, and phone into one system. https://getpeaksignal.com/ai-automation-evergreen-colorado
 
+## Service areas
+
+AI consulting, automation and websites for owner-run small service businesses. Peak Signal works with these towns remotely from Evergreen, Colorado.
+
+- AI consulting, automation and websites in Idaho Springs, CO: https://getpeaksignal.com/ai-automation-idaho-springs-colorado
+- AI consulting, automation and websites in Silverthorne, CO: https://getpeaksignal.com/ai-automation-silverthorne-colorado
+- AI consulting, automation and websites in Glenwood Springs, CO: https://getpeaksignal.com/ai-automation-glenwood-springs-colorado
+- AI consulting, automation and websites in Rifle, CO: https://getpeaksignal.com/ai-automation-rifle-colorado
+- AI consulting, automation and websites in Grand Junction, CO: https://getpeaksignal.com/ai-automation-grand-junction-colorado
+- AI consulting, automation and websites in Delta, CO: https://getpeaksignal.com/ai-automation-delta-colorado
+
 ## Guides
 
 - Business internet options for rural and mountain Colorado: Fiber, cable, fixed wireless, 5G, and satellite for mountain and rural Colorado businesses: what each is good for, what to check at your address, and how to get a quote. https://getpeaksignal.com/guides/rural-mountain-business-internet-colorado

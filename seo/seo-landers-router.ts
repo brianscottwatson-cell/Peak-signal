@@ -14,6 +14,12 @@ const PAGES: Record<string, string> = {
   "/ai-websites-evergreen-co": "ai-websites-evergreen-co.html",
   "/ai-automation-evergreen-colorado": "ai-automation-evergreen-colorado.html",
   "/ai-agents-small-business-evergreen": "ai-agents-small-business-evergreen.html",
+  "/ai-automation-idaho-springs-colorado": "ai-automation-idaho-springs-colorado.html",
+  "/ai-automation-silverthorne-colorado": "ai-automation-silverthorne-colorado.html",
+  "/ai-automation-glenwood-springs-colorado": "ai-automation-glenwood-springs-colorado.html",
+  "/ai-automation-rifle-colorado": "ai-automation-rifle-colorado.html",
+  "/ai-automation-grand-junction-colorado": "ai-automation-grand-junction-colorado.html",
+  "/ai-automation-delta-colorado": "ai-automation-delta-colorado.html",
 };
 
 function load(name: string): string | null {

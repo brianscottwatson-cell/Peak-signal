@@ -21,6 +21,17 @@ Peak Signal reviews every quote by appointment. The phone line answers 24/7: (97
 - [How does a telecom agent get paid?](https://getpeaksignal.com/guides/how-a-telecom-agent-gets-paid)
 - [What does an AI deployment look like for a small or mid-size business?](https://getpeaksignal.com/guides/what-an-ai-deployment-looks-like)
 
+## Service areas
+
+AI consulting, automation and websites for small service businesses, by town:
+
+- [AI consulting, automation and websites in Idaho Springs, CO](https://getpeaksignal.com/ai-automation-idaho-springs-colorado)
+- [AI consulting, automation and websites in Silverthorne, CO](https://getpeaksignal.com/ai-automation-silverthorne-colorado)
+- [AI consulting, automation and websites in Glenwood Springs, CO](https://getpeaksignal.com/ai-automation-glenwood-springs-colorado)
+- [AI consulting, automation and websites in Rifle, CO](https://getpeaksignal.com/ai-automation-rifle-colorado)
+- [AI consulting, automation and websites in Grand Junction, CO](https://getpeaksignal.com/ai-automation-grand-junction-colorado)
+- [AI consulting, automation and websites in Delta, CO](https://getpeaksignal.com/ai-automation-delta-colorado)
+
 ## Index
 
 - Full detail: https://getpeaksignal.com/llms-full.txt
