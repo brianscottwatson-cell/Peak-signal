@@ -107,6 +107,29 @@ test("loc8.png is never in the copy list, even when present on disk", () => {
   }
 });
 
+test("a manifest that would overwrite the Replit app's CHT voice code fails --check", () => {
+  const root = fixture();
+  try {
+    mkdirSync(join(root, "scripts"), { recursive: true });
+    mkdirSync(join(root, "cht"), { recursive: true });
+    writeFileSync(join(root, "cht/cht-voice.ts"), "export {};\n");
+    writeFileSync(join(root, "cht/cht-closure.ts"), "export {};\n");
+    const src = readFileSync(CLI, "utf8").replace(
+      "export const SERVER_SOURCES = [\n",
+      'export const SERVER_SOURCES = [\n  "cht/cht-voice.ts",\n  "cht/cht-closure.ts",\n',
+    );
+    writeFileSync(join(root, "scripts/replit-publish-manifest.mjs"), src);
+    const res = spawnSync(process.execPath, [join(root, "scripts/replit-publish-manifest.mjs"), "--check", root], { encoding: "utf8" });
+    assert.equal(res.status, 1, res.stdout + res.stderr);
+    assert.deepEqual(res.stderr.trim().split("\n"), [
+      "cht/cht-closure.ts [never-publish] must not be in scripts/replit-publish-manifest.mjs",
+      "cht/cht-voice.ts [never-publish] must not be in scripts/replit-publish-manifest.mjs",
+    ]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("a new page that is not in the manifest fails --check", () => {
   const root = fixture();
   try {

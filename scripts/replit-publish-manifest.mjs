@@ -60,8 +60,11 @@ export const PUBLISH_DIRS = [
   { dir: "static-site/images/telecom", pattern: /^[a-z0-9-]+\.(png|webp)$/ },
 ];
 
-/** Never published, even when present on disk. */
-export const NEVER_PUBLISH = [/(^|\/)loc8\.png$/i, /^data\//];
+/**
+ * Never published, even when present on disk. The cht entries protect the
+ * Replit app's own Colorado Hot Tub voice code, which this repo must not overwrite.
+ */
+export const NEVER_PUBLISH = [/(^|\/)loc8\.png$/i, /^data\//, /^cht\//, /(^|\/)cht-voice\.ts$/, /(^|\/)cht-closure\.ts$/];
 
 /** Copied into artifacts/api-server/src/<path>: the routers and everything they import. */
 export const SERVER_SOURCES = [
