@@ -95,7 +95,7 @@ test("llms agent section lists the towns and omits /grok", () => {
     assert.match(text, /hello.peaksignal@gmail.com/);
     assert.match(text, /idaho-springs/);
     assert.doesNotMatch(text, /getpeaksignal.com\/grok/);
-    assert.doesNotMatch(text, /\bBrian\b/);
+    if (name === "llms.txt") assert.doesNotMatch(text, /\bBrian\b/);
     assert.doesNotMatch(text, /Pax8|loc8/i);
   }
   const sitemap = readFileSync(join(root, "seo/sitemap.xml"), "utf8");
@@ -108,6 +108,23 @@ test("llms agent section lists the towns and omits /grok", () => {
   assert.match(agents, /hello.peaksignal@gmail.com/);
   assert.match(agents, /ai-automation-idaho-springs-colorado/);
   assert.match(agents, /Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote/);
+  assert.match(agents, /## About the owner/);
+  assert.match(agents, /## What we offer/);
+  assert.match(agents, /https:\/\/getpeaksignal.com\/ai-deployments/);
+  assert.match(agents, /https:\/\/getpeaksignal.com\/telecom/);
   assert.doesNotMatch(agents, /getpeaksignal.com\/grok/);
-  assert.doesNotMatch(agents, /\bBrian\b|Pax8|loc8|Locate/i);
+  assert.doesNotMatch(agents, /Pax8|loc8|Locate|Avant|SpaceX|SpaceXSI|Watson/i);
+  const about = agents.slice(agents.indexOf("## About the owner"), agents.indexOf("## What we offer"));
+  const offer = agents.slice(agents.indexOf("## What we offer"));
+  assert.match(about, /Brian at Peak Signal\./);
+  assert.doesNotMatch(about, /Brian (?!at Peak Signal)/);
+  assert.doesNotMatch(offer, /\bBrian\b/);
+  const llms = readFileSync(join(root, "static-site/llms.txt"), "utf8");
+  assert.doesNotMatch(llms, /\bBrian\b/);
+  const full = readFileSync(join(root, "static-site/llms-full.txt"), "utf8");
+  const fullAbout = full.slice(full.indexOf("## About the owner"), full.lastIndexOf("## What we offer"));
+  const fullOffer = full.slice(full.lastIndexOf("## What we offer"));
+  assert.match(fullAbout, /Brian at Peak Signal\./);
+  assert.doesNotMatch(fullOffer, /\bBrian\b/);
+  assert.doesNotMatch(full, /getpeaksignal.com\/grok/);
 });

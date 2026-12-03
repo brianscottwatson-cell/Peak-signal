@@ -6,8 +6,13 @@
  * a price that is not on the allowlist, more or fewer than one <h1>,
  * an empty title, or a missing meta description.
  * Also fails on a case-insensitive "Brian" in public HTML, llms files,
- * the catalog JSON, and served JSON-LD. The one exact from-line string in
- * brianAllowlist is allowed only in privacy.html and terms.html.
+ * the catalog JSON, agents.md, and served JSON-LD. The one exact string in
+ * brianAllowlist, "Brian at Peak Signal", is allowed only in two places:
+ * the texting from-line in privacy.html and terms.html, and the
+ * "## About the owner" section of static-site/agents.md and
+ * static-site/llms-full.txt. The same string outside that section, a last
+ * name, a following word, a different file (including llms.txt), or any
+ * other wording still fails.
  * llms files, catalog.json, the sitemap, and static-site HTML also fail
  * when they name /openapi.json, /telecom/quote, or /api/telecom/quote-request
  * before that exact route is served, or when they contain "may not be live yet"
@@ -78,6 +83,13 @@ const FROM_LINE = "Brian at Peak Signal";
 const FROM_LINE_FILES = new Set([
   "static-site/privacy.html",
   "static-site/terms.html",
+]);
+// Narrow exception: exact "Brian at Peak Signal" only, and only in this
+// section of these two public files. See isAllowedBrian().
+const OWNER_SECTION_HEADING = "About the owner";
+const OWNER_SECTION_FILES = new Set([
+  "static-site/agents.md",
+  "static-site/llms-full.txt",
 ]);
 
 const ABSENT_ROUTES = [
@@ -196,7 +208,7 @@ function agentPublicFiles(dir) {
   const staticDir = join(dir, "static-site");
   if (existsSync(staticDir)) {
     for (const name of readdirSync(staticDir).sort()) {
-      if (name.endsWith(".html") || /^llms/i.test(name)) add(`static-site/${name}`);
+      if (name.endsWith(".html") || /^llms/i.test(name) || name === "agents.md") add(`static-site/${name}`);
     }
   }
   const guideDir = join(dir, "static-site", "guides");
@@ -318,6 +330,7 @@ function extraPublicFiles(dir) {
   const extras = [
     "static-site/llms.txt",
     "static-site/llms-full.txt",
+    "static-site/agents.md",
     "static-site/telecom/catalog.json",
     "static-site/robots.txt",
     "seo/robots.txt",
@@ -367,7 +380,7 @@ function checkBrian(file, text, allow, failures) {
   const copy = new RegExp(BRIAN.source, "gi");
   let match;
   while ((match = copy.exec(text))) {
-    if (isExactFromLine(file, text, match.index, allow)) continue;
+    if (isAllowedBrian(file, text, match.index, allow)) continue;
     failures.push({
       file,
       line: lineAt(text, match.index),
@@ -378,13 +391,43 @@ function checkBrian(file, text, allow, failures) {
   }
 }
 
-function isExactFromLine(file, text, index, allow) {
-  if (!FROM_LINE_FILES.has(file)) return false;
+function isExactAllowedPhrase(text, index, allow) {
   return allow.some((phrase) => {
     if (!text.startsWith(phrase, index)) return false;
     const next = text[index + phrase.length];
     return next == null || !/[A-Za-z0-9\s]/.test(next);
   });
+}
+
+function inAboutTheOwnerSection(text, index) {
+  const headingRe = /^##[ \t]+(.+?)[ \t]*$/gm;
+  const headings = [];
+  let match;
+  while ((match = headingRe.exec(text))) {
+    headings.push({
+      title: match[1],
+      start: match.index,
+      end: match.index + match[0].length,
+    });
+  }
+  for (let i = 0; i < headings.length; i++) {
+    const sectionEnd = i + 1 < headings.length ? headings[i + 1].start : text.length;
+    if (
+      headings[i].title === OWNER_SECTION_HEADING &&
+      index >= headings[i].end &&
+      index < sectionEnd
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function isAllowedBrian(file, text, index, allow) {
+  if (!isExactAllowedPhrase(text, index, allow)) return false;
+  if (FROM_LINE_FILES.has(file)) return true;
+  if (OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, index)) return true;
+  return false;
 }
 
 function lineAt(text, index) {

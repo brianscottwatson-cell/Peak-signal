@@ -436,6 +436,111 @@ test("the public site has no Brian outside the texting from-line", () => {
   assert.doesNotMatch(guard.output, /\[brian\]/);
 });
 
+test("Brian at Peak Signal is allowed only in the About the owner section of agents.md and llms-full.txt", () => {
+  const allowedBody = `# Peak Signal
+
+## About the owner
+
+Brian at Peak Signal. He's based in Evergreen, CO.
+
+## What we offer
+
+Core services and other offerings.
+`;
+  const allowed = writeFixture({
+    files: {
+      "static-site/index.html": page(),
+      "static-site/agents.md": allowedBody,
+      "static-site/llms-full.txt": allowedBody,
+    },
+  });
+
+  function seeded(files) {
+    return writeFixture({
+      files: { "static-site/index.html": page(), ...files },
+    });
+  }
+
+  const cases = [
+    {
+      label: "other-section",
+      files: {
+        "static-site/agents.md": `## What we offer\n\nBrian at Peak Signal.\n`,
+      },
+      file: "static-site/agents.md",
+    },
+    {
+      label: "llms-txt",
+      files: {
+        "static-site/llms.txt": `## About the owner\n\nBrian at Peak Signal.\n`,
+      },
+      file: "static-site/llms.txt",
+    },
+    {
+      label: "homepage",
+      files: {
+        "static-site/index.html": page({ body: "<p>Brian at Peak Signal.</p>" }),
+      },
+      file: "static-site/index.html",
+    },
+    {
+      label: "ask-brian",
+      files: {
+        "static-site/agents.md": `## About the owner\n\nAsk Brian.\n`,
+      },
+      file: "static-site/agents.md",
+    },
+    {
+      label: "last-name",
+      files: {
+        "static-site/llms-full.txt": `## About the owner\n\nBrian Watson at Peak Signal.\n`,
+      },
+      file: "static-site/llms-full.txt",
+    },
+    {
+      label: "extended",
+      files: {
+        "static-site/agents.md": `## About the owner\n\nBrian at Peak Signal reviews it.\n`,
+      },
+      file: "static-site/agents.md",
+    },
+    {
+      label: "wrong-case",
+      files: {
+        "static-site/agents.md": `## About the owner\n\nbrian at Peak Signal.\n`,
+      },
+      file: "static-site/agents.md",
+    },
+    {
+      label: "no-heading",
+      files: {
+        "static-site/llms-full.txt": `Brian at Peak Signal.\n`,
+      },
+      file: "static-site/llms-full.txt",
+    },
+  ];
+
+  const roots = cases.map((item) => ({ ...item, root: seeded(item.files) }));
+  try {
+    const pass = run("check-guardrails.mjs", allowed);
+    assert.equal(pass.status, 0, pass.output);
+    assert.doesNotMatch(pass.output, /\[brian\]/);
+
+    for (const item of roots) {
+      const guard = run("check-guardrails.mjs", item.root);
+      assert.notEqual(guard.status, 0, item.label);
+      assert.match(
+        guard.output,
+        new RegExp(`${item.file.replaceAll(".", "\\.")}:\\d+ \\[brian\\]`),
+        `${item.label}: ${guard.output}`,
+      );
+    }
+  } finally {
+    cleanup(allowed);
+    for (const item of roots) cleanup(item.root);
+  }
+});
+
 test("absent agent URLs and unpublished notes fail in public copy", () => {
   const seeds = [
     ["openapi", "See https://getpeaksignal.com/openapi.json.\n", "absent-url", "/openapi.json"],

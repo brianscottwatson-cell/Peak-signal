@@ -1,6 +1,6 @@
 # Peak Signal
 
-Peak Signal provides AI consulting, implementation, automation and websites for owner-run small service businesses, and business phone and connectivity through the telecom page. Peak Signal sets up AI inside the tools a business already uses (email, drive, CRM, and phone), including websites, an AI voice agent that answers when the owner can't, an inbox assistant that drafts replies for approval, quoting help, and ongoing monthly support. The owner approves what goes out under their name.
+Peak Signal is a technology agent and AI studio in Evergreen, Colorado.
 
 ## Assessment
 
@@ -25,3 +25,15 @@ Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Sl
 - Book a free scoping call: https://calendly.com/hello-peaksignal/30min
 - Phone: (970) 660-5088
 - Email: hello.peaksignal@gmail.com
+
+## About the owner
+
+Brian at Peak Signal. He's based in Evergreen, CO and builds AI, websites and automation for Colorado mountain and Western Slope businesses.
+
+## What we offer
+
+Peak Signal provides AI consulting, implementation, automation and websites for owner-run small service businesses. Peak Signal sets up AI inside the tools a business already uses (email, drive, CRM, and phone), including websites, an AI voice agent that answers when the owner can't, an inbox assistant that drafts replies for approval, quoting help, and ongoing monthly support. The owner approves what goes out under their name.
+
+Grok setup and AI deployments for teams: a forward deployed engineer works alongside your team and sets up an AI operating system as the backbone of your business. Details: https://getpeaksignal.com/ai-deployments
+
+Business telecom, internet, voice, and cloud sourcing: business phone, UCaaS, and connectivity, sourced for you, then kept running. Details: https://getpeaksignal.com/telecom
