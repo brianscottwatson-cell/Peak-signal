@@ -32,13 +32,57 @@ const cut = (s, a, b, label) => {
   return s.slice(i, j + b.length);
 };
 const head = home.slice(0, home.indexOf("</head>"));
-const styles = [...head.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1].replace(/^\s*@import[^\n]*\n/m, "").trim());
+const styles = [...head.matchAll(/<style>([\s\S]*?)<\/style>/g)]
+  .filter((m) => {
+    // The homepage keeps a <noscript><style> fallback that forces the mobile
+    // menu open when JS is off. Do not copy that rule into a live stylesheet
+    // or the menu is forced open on every phone and cannot be closed.
+    const before = head.slice(Math.max(0, m.index - 32), m.index);
+    return !/<noscript>\s*$/i.test(before);
+  })
+  .map((m) => m[1].replace(/^\s*@import[^\n]*\n/m, "").trim());
 const noscript = (home.match(/<noscript><style>[\s\S]*?<\/style><\/noscript>/) || [""])[0];
 const gtag = cut(home, "<!-- Google tag (gtag.js) -->", "<!-- End Google tag -->", "gtag");
 const nav = cut(home, '<nav class="border-b border-zinc-800', "</nav>", "nav").replace(/href="#(system|offers|how)"/g, 'href="/#$1"');
 const footer = cut(home, "<footer", "</footer>", "footer").replace(/text-zinc-500/g, "text-zinc-400"); // zinc-500 on zinc-950 is 4.1:1, under the AA 4.5:1 floor
-const navScript = (home.match(/<script>\s*\(function \(\) \{\s*var btn = document\.querySelector\("\.ps-nav-toggle"\)[\s\S]*?<\/script>/) || [])[0];
-if (!navScript) throw new Error("nav script missing");
+// Homepage nav script only toggles on the button and Escape, and the homepage
+// menu is in-flow (it pushes the page down; Book a call wraps to a full row).
+// Town pages need an overlay menu, a one-row header, and close-on-link / outside / Escape.
+const navScript = `<script>
+  (function () {
+    var btn = document.querySelector(".ps-nav-toggle");
+    var panel = document.getElementById("ps-mobile-nav");
+    var nav = btn && btn.closest("nav");
+    if (!btn || !panel || !nav) return;
+    function open() { return btn.getAttribute("aria-expanded") === "true"; }
+    function setOpen(next) {
+      btn.setAttribute("aria-expanded", next ? "true" : "false");
+      btn.setAttribute("aria-label", next ? "Close menu" : "Open menu");
+      if (next) panel.removeAttribute("hidden");
+      else panel.setAttribute("hidden", "");
+    }
+    btn.addEventListener("click", function () {
+      var next = !open();
+      setOpen(next);
+      if (next) {
+        var first = panel.querySelector("a");
+        if (first) first.focus();
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || !open()) return;
+      setOpen(false);
+      btn.focus();
+    });
+    panel.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("pointerdown", function (event) {
+      if (!open() || nav.contains(event.target)) return;
+      setOpen(false);
+    });
+  })();
+</script>`;
 const carousel = cut(home, '<div class="cht-carousel"', "</script>", "carousel");
 const linkedin = cut(home, "<!-- LinkedIn Insight Tag -->", "<!-- End LinkedIn Insight Tag -->", "linkedin");
 const cloudflare = cut(home, "<!-- Cloudflare Web Analytics -->", "<!-- End Cloudflare Web Analytics -->", "cloudflare");
@@ -142,6 +186,27 @@ ${styles.join("\n  </style>\n  <style>\n")}
     .tp-dot { box-shadow: 0 0 0 4px rgba(59, 130, 246, .18); }
     .tp-case .cht-carousel { width: min(100%, 25.5rem); }
     .tp-stat { background: #18181B; border: 1px solid #27272A; border-top: 3px solid #3B82F6; border-radius: 24px; padding: 22px 24px; }
+    @media (max-width: 767px) {
+      /* One-row header: logo, a compact Book a call, then the menu button. */
+      nav .ps-nav-book { flex: 0 0 auto; width: auto; margin-left: auto; order: 2; }
+      nav .ps-nav-book > a { display: inline-flex; width: auto; padding: 8px 14px; font-size: 13px; }
+      nav .ps-nav-toggle { margin-left: 8px; order: 3; }
+      /* Overlay the page instead of growing the sticky header and pushing the hero. */
+      nav .ps-nav-panel {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        flex-basis: auto;
+        width: 100%;
+        margin: 0;
+        padding: 8px 16px 16px;
+        background: #09090B;
+        border-bottom: 1px solid #27272A;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+        z-index: 60;
+      }
+    }
   </style>
 ${noscript}
 ${jsonld(t.jsonld.business)}
@@ -167,7 +232,7 @@ ${gtag}
     <section class="tp-hero max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-10" aria-labelledby="town-h1">
       <div class="max-w-3xl">
         <p class="text-sm font-medium tracking-[3px] text-[#60A5FA] mb-4">PEAK SIGNAL · AI SERVICES</p>
-        <h1 id="town-h1" class="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tighter leading-none mb-6">${esc(h1)}</h1>
+        <h1 id="town-h1" class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tighter leading-none mb-6">${esc(h1)}</h1>
         <p class="max-w-2xl text-lg sm:text-xl text-zinc-400">${esc(t.meta)}</p>
         <div class="flex flex-wrap items-center gap-6 mt-8">
           ${btn(BOOK, "Book a call")}
