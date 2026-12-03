@@ -106,7 +106,7 @@ const FROM_LINE_FILES = new Set([
 // Pax8 (certified, partner, endorsed, official) also fail.
 const SPACEX_EXEMPT_FILES = new Set(["static-site/grok.html"]);
 const RETIRED_PHONE = /(?:\+1[\s.-]*)?(?:\(?970\)?[\s.-]*)201[\s.-]*1236/g;
-const PAX8_CLAIM_WORDS = /\b(certified|partner|endorsed|official)\b/gi;
+const PAX8_CLAIM_WORDS = /\b(endors\w*|certif\w*|partner\w*|official\w*|sponsor\w*|approv\w*|accredit\w*|affiliat\w*|backed)\b/gi;
 const OWNER_SECTION_HEADING = "About the owner";
 const OWNER_SECTION_FILES = new Set([
   "static-site/agents.md",
@@ -547,7 +547,7 @@ function checkBioTerms(file, text, failures) {
   const rules = [
     { re: /\bWatson\b/gi, allow: (i) => OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, i) && isWatsonInBrianWatson(text, i), message: "'Watson' is a banned term" },
     { re: /Pax8/gi, allow: (i) => OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, i), message: "banned vendor name" },
-    { re: /loc8/gi, allow: (i) => OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, i), message: "banned vendor name" },
+    { re: /loc8/gi, allow: (i) => text.startsWith("loc8", i) && OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, i), message: "banned vendor name" },
     { re: /\bLocate\b/g, allow: () => false, message: "banned vendor name" },
     { re: /\bAvant\b/gi, allow: () => false, message: "banned vendor name" },
     { re: /\bSpaceXSI\b/gi, allow: () => false, message: "banned vendor name" },
