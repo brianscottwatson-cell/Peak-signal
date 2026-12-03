@@ -414,7 +414,7 @@ export function jsonLdProblems(html) {
 }
 
 const LLMS_REQUIRED = [
-  "technology agent and AI studio",
+  "AI services company and reseller",
   "Evergreen, Colorado",
   "UCaaS",
   "internet",
@@ -448,12 +448,31 @@ export function llmsProblems(text, { full = false } = {}) {
       if (!text.includes(phrase)) problems.push(`full index missing ${JSON.stringify(phrase)}`);
     }
   }
-  const hits = findBanned(text);
+  const bannedScan = full ? stripMarkdownSection(text, "About the owner") : text;
+  const hits = findBanned(bannedScan);
   if (hits.length) problems.push(`contains ${hits.join(", ")}`);
-  if (/partnership|distribution agreement|\bWatson\b|Colorado Hot Tub/i.test(text)) {
+  let claimScan = bannedScan;
+  if (full) claimScan = stripMarkdownSection(claimScan, "Results");
+  if (/partnership|distribution agreement|\bWatson\b|Colorado Hot Tub/i.test(claimScan)) {
     problems.push("contains a client name, a last name, or a partnership claim");
   }
   return problems;
+}
+
+/** Remove a ## heading and its body so approved bio/results copy can be ignored. */
+function stripMarkdownSection(text, heading) {
+  const re = /^##[ \t]+(.+?)[ \t]*$/gm;
+  const headings = [];
+  let match;
+  while ((match = re.exec(text))) {
+    headings.push({ title: match[1], start: match.index });
+  }
+  for (let i = 0; i < headings.length; i++) {
+    if (headings[i].title !== heading) continue;
+    const end = i + 1 < headings.length ? headings[i + 1].start : text.length;
+    return text.slice(0, headings[i].start) + text.slice(end);
+  }
+  return text;
 }
 
 export function checkRepo(dir = root) {

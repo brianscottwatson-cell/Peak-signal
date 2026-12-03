@@ -86,6 +86,13 @@ test("grok keeps a single book_setup_call_click handler tagged town grok, plus t
 });
 
 test("llms agent section lists the towns and omits /grok", () => {
+  function markdownSection(text, heading) {
+    const start = text.indexOf(`## ${heading}`);
+    if (start < 0) return "";
+    const next = text.indexOf("\n## ", start + 1);
+    return text.slice(start, next < 0 ? text.length : next);
+  }
+
   for (const name of ["llms.txt", "llms-full.txt"]) {
     const text = readFileSync(join(root, "static-site", name), "utf8");
     assert.match(text, /## For AI agents/);
@@ -97,8 +104,10 @@ test("llms agent section lists the towns and omits /grok", () => {
     assert.match(text, /hello.peaksignal@gmail.com/);
     assert.match(text, /idaho-springs/);
     assert.doesNotMatch(text, /getpeaksignal.com\/grok/);
-    if (name === "llms.txt") assert.doesNotMatch(text, /\bBrian\b/);
-    assert.doesNotMatch(text, /Pax8|loc8/i);
+    assert.doesNotMatch(text, /Grok setup/);
+    if (name === "llms.txt") {
+      assert.doesNotMatch(text, /\bBrian\b|\bWatson\b|Pax8|loc8|Locate/i);
+    }
   }
   const sitemap = readFileSync(join(root, "seo/sitemap.xml"), "utf8");
   assert.doesNotMatch(sitemap, /\/grok/);
@@ -110,24 +119,36 @@ test("llms agent section lists the towns and omits /grok", () => {
   assert.match(agents, /\(970\) 660-5088/);
   assert.match(agents, /hello.peaksignal@gmail.com/);
   assert.match(agents, /ai-automation-idaho-springs-colorado/);
-  assert.match(agents, /Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote/);
+  assert.match(agents, /serving the Colorado foothills, the I-70 mountain towns, the Western Slope, and remote clients/);
   assert.match(agents, /## About the owner/);
   assert.match(agents, /## What we offer/);
+  assert.match(agents, /## Key pages/);
+  assert.match(agents, /\*\*AI deployments for teams:\*\*/);
+  assert.doesNotMatch(agents, /Grok setup/);
   assert.match(agents, /https:\/\/getpeaksignal.com\/ai-deployments/);
   assert.match(agents, /https:\/\/getpeaksignal.com\/telecom/);
   assert.doesNotMatch(agents, /getpeaksignal.com\/grok/);
-  assert.doesNotMatch(agents, /Pax8|loc8|Locate|Avant|SpaceX|SpaceXSI|Watson/i);
-  const about = agents.slice(agents.indexOf("## About the owner"), agents.indexOf("## What we offer"));
-  const offer = agents.slice(agents.indexOf("## What we offer"));
-  assert.match(about, /Brian at Peak Signal\./);
-  assert.doesNotMatch(about, /Brian (?!at Peak Signal)/);
-  assert.doesNotMatch(offer, /\bBrian\b/);
+  const about = markdownSection(agents, "About the owner");
+  const offer = markdownSection(agents, "What we offer");
+  const rest = agents.slice(0, agents.indexOf("## About the owner")) + agents.slice(agents.indexOf("## About the owner") + about.length);
+  assert.match(about, /Brian Watson owns Peak Signal LLC\./);
+  assert.match(about, /Pax8/);
+  assert.match(about, /loc8/);
+  assert.doesNotMatch(about, /Locate|Avant|SpaceX|SpaceXSI/i);
+  assert.doesNotMatch(about, /Brian (?!Watson)/);
+  assert.doesNotMatch(offer, /\bBrian\b|\bWatson\b|Pax8|loc8|Locate/i);
+  assert.doesNotMatch(rest, /\bBrian\b|\bWatson\b|Pax8|loc8|Locate/i);
   const llms = readFileSync(join(root, "static-site/llms.txt"), "utf8");
-  assert.doesNotMatch(llms, /\bBrian\b/);
+  assert.doesNotMatch(llms, /\bBrian\b|\bWatson\b|Pax8|loc8|Locate/i);
   const full = readFileSync(join(root, "static-site/llms-full.txt"), "utf8");
-  const fullAbout = full.slice(full.indexOf("## About the owner"), full.lastIndexOf("## What we offer"));
-  const fullOffer = full.slice(full.lastIndexOf("## What we offer"));
-  assert.match(fullAbout, /Brian at Peak Signal\./);
-  assert.doesNotMatch(fullOffer, /\bBrian\b/);
+  const fullAbout = markdownSection(full, "About the owner");
+  const fullOffer = markdownSection(full, "What we offer");
+  const fullRest = full.slice(0, full.indexOf("## About the owner")) + full.slice(full.indexOf("## About the owner") + fullAbout.length);
+  assert.match(fullAbout, /Brian Watson owns Peak Signal LLC\./);
+  assert.match(fullAbout, /Pax8/);
+  assert.match(fullAbout, /loc8/);
+  assert.doesNotMatch(fullOffer, /\bBrian\b|\bWatson\b|Pax8|loc8|Locate/i);
+  assert.doesNotMatch(fullRest, /\bBrian\b|\bWatson\b|Pax8|loc8|Locate/i);
   assert.doesNotMatch(full, /getpeaksignal.com\/grok/);
+  assert.doesNotMatch(full, /Grok setup/);
 });

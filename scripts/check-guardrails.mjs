@@ -7,12 +7,13 @@
  * an empty title, or a missing meta description.
  * Also fails on a case-insensitive "Brian" in public HTML, llms files,
  * the catalog JSON, agents.md, and served JSON-LD. The one exact string in
- * brianAllowlist, "Brian at Peak Signal", is allowed only in two places:
- * the texting from-line in privacy.html and terms.html, and the
+ * brianAllowlist, "Brian at Peak Signal", is allowed only as the texting
+ * from-line in privacy.html and terms.html. A separate, narrow exception
+ * allows only "Brian Watson", "Pax8", and "loc8" inside the
  * "## About the owner" section of static-site/agents.md and
- * static-site/llms-full.txt. The same string outside that section, a last
- * name, a following word, a different file (including llms.txt), or any
- * other wording still fails.
+ * static-site/llms-full.txt. Those words in any other section or file
+ * (including llms.txt), "Locate" anywhere, or any other Brian wording
+ * still fail.
  * Public copy also fails if it calls the assessment free or paid, or
  * calls an engagement paid ("free assessment", "assessment is free",
  * "assessment itself is free", "paid assessment", "assessment is paid",
@@ -89,8 +90,9 @@ const FROM_LINE_FILES = new Set([
   "static-site/privacy.html",
   "static-site/terms.html",
 ]);
-// Narrow exception: exact "Brian at Peak Signal" only, and only in this
-// section of these two public files. See isAllowedBrian().
+// Narrow exception, Brian-approved: "Brian Watson", "Pax8", and "loc8"
+// only in this section of these two public files. See isAllowedBrian()
+// and checkBioTerms(). Locate is never allowed.
 const OWNER_SECTION_HEADING = "About the owner";
 const OWNER_SECTION_FILES = new Set([
   "static-site/agents.md",
@@ -129,6 +131,7 @@ function main() {
   for (const file of extraPublicFiles(root)) {
     const text = readFileSync(join(root, file), "utf8");
     checkBrian(file, text, brianAllow, failures);
+    checkBioTerms(file, text, failures);
     checkAssessmentClaims(file, text, failures);
   }
 
@@ -453,11 +456,42 @@ function inAboutTheOwnerSection(text, index) {
   return false;
 }
 
+function isBrianWatsonAt(text, index) {
+  if (!text.startsWith("Brian Watson", index)) return false;
+  const next = text[index + "Brian Watson".length];
+  return next == null || !/[A-Za-z0-9]/.test(next);
+}
+
 function isAllowedBrian(file, text, index, allow) {
-  if (!isExactAllowedPhrase(text, index, allow)) return false;
-  if (FROM_LINE_FILES.has(file)) return true;
-  if (OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, index)) return true;
+  if (FROM_LINE_FILES.has(file) && isExactAllowedPhrase(text, index, allow)) return true;
+  if (OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, index) && isBrianWatsonAt(text, index)) {
+    return true;
+  }
   return false;
+}
+
+function isWatsonInBrianWatson(text, index) {
+  return index >= 6 && isBrianWatsonAt(text, index - 6);
+}
+
+function checkBioTerms(file, text, failures) {
+  const rules = [
+    { re: /\bWatson\b/gi, allow: (i) => OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, i) && isWatsonInBrianWatson(text, i), message: "'Watson' is a banned term" },
+    { re: /Pax8/gi, allow: (i) => OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, i), message: "banned vendor name" },
+    { re: /loc8/gi, allow: (i) => OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, i), message: "banned vendor name" },
+    { re: /\bLocate\b/g, allow: () => false, message: "banned vendor name" },
+  ];
+  for (const rule of rules) {
+    for (const hit of findAll(text, rule.re)) {
+      if (rule.allow(hit.index)) continue;
+      failures.push({
+        file,
+        line: lineAt(text, hit.index),
+        rule: "banned-term",
+        message: rule.message,
+      });
+    }
+  }
 }
 
 function lineAt(text, index) {

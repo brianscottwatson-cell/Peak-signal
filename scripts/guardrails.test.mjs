@@ -478,12 +478,12 @@ test("the public site has no Brian outside the texting from-line", () => {
   assert.doesNotMatch(guard.output, /\[brian\]/);
 });
 
-test("Brian at Peak Signal is allowed only in the About the owner section of agents.md and llms-full.txt", () => {
+test("Brian Watson, Pax8, and loc8 are allowed only in the About the owner section of agents.md and llms-full.txt", () => {
   const allowedBody = `# Peak Signal
 
 ## About the owner
 
-Brian at Peak Signal. He's based in Evergreen, CO.
+Brian Watson owns Peak Signal LLC. At Pax8 since May 2022, he has been Director of loc8 since October 2024.
 
 ## What we offer
 
@@ -505,60 +505,76 @@ Core services and other offerings.
 
   const cases = [
     {
-      label: "other-section",
-      files: {
-        "static-site/agents.md": `## What we offer\n\nBrian at Peak Signal.\n`,
-      },
+      label: "other-section-brian",
+      files: { "static-site/agents.md": `## What we offer\n\nBrian Watson owns the firm.\n` },
       file: "static-site/agents.md",
+      rule: "brian",
     },
     {
-      label: "llms-txt",
-      files: {
-        "static-site/llms.txt": `## About the owner\n\nBrian at Peak Signal.\n`,
-      },
+      label: "other-section-pax8",
+      files: { "static-site/agents.md": `## What we offer\n\nPax8 platform work.\n` },
+      file: "static-site/agents.md",
+      rule: "banned-term",
+    },
+    {
+      label: "llms-txt-brian",
+      files: { "static-site/llms.txt": `## About the owner\n\nBrian Watson owns the firm.\n` },
       file: "static-site/llms.txt",
+      rule: "brian",
+    },
+    {
+      label: "llms-txt-pax8",
+      files: { "static-site/llms.txt": `## About the owner\n\nAt Pax8 since May 2022.\n` },
+      file: "static-site/llms.txt",
+      rule: "banned-term",
     },
     {
       label: "homepage",
-      files: {
-        "static-site/index.html": page({ body: "<p>Brian at Peak Signal.</p>" }),
-      },
+      files: { "static-site/index.html": page({ body: "<p>Brian Watson owns the firm.</p>" }) },
       file: "static-site/index.html",
+      rule: "brian",
     },
     {
       label: "ask-brian",
-      files: {
-        "static-site/agents.md": `## About the owner\n\nAsk Brian.\n`,
-      },
+      files: { "static-site/agents.md": `## About the owner\n\nAsk Brian.\n` },
       file: "static-site/agents.md",
+      rule: "brian",
     },
     {
-      label: "last-name",
-      files: {
-        "static-site/llms-full.txt": `## About the owner\n\nBrian Watson at Peak Signal.\n`,
-      },
+      label: "lone-watson",
+      files: { "static-site/llms-full.txt": `## About the owner\n\nDirector Watson leads the work.\n` },
       file: "static-site/llms-full.txt",
+      rule: "banned-term",
     },
     {
-      label: "extended",
-      files: {
-        "static-site/agents.md": `## About the owner\n\nBrian at Peak Signal reviews it.\n`,
-      },
+      label: "locate-in-owner",
+      files: { "static-site/agents.md": `## About the owner\n\nBrian Watson uses Locate daily.\n` },
       file: "static-site/agents.md",
+      rule: "banned-term",
+    },
+    {
+      label: "from-line-in-owner",
+      files: { "static-site/agents.md": `## About the owner\n\nBrian at Peak Signal.\n` },
+      file: "static-site/agents.md",
+      rule: "brian",
     },
     {
       label: "wrong-case",
-      files: {
-        "static-site/agents.md": `## About the owner\n\nbrian at Peak Signal.\n`,
-      },
+      files: { "static-site/agents.md": `## About the owner\n\nbrian Watson owns the firm.\n` },
       file: "static-site/agents.md",
+      rule: "brian",
     },
     {
       label: "no-heading",
-      files: {
-        "static-site/llms-full.txt": `Brian at Peak Signal.\n`,
-      },
+      files: { "static-site/llms-full.txt": `Brian Watson owns the firm.\n` },
       file: "static-site/llms-full.txt",
+      rule: "brian",
+    },
+    {
+      label: "loc8-outside-owner",
+      files: { "static-site/llms-full.txt": `## What we offer\n\nDirector of loc8.\n` },
+      file: "static-site/llms-full.txt",
+      rule: "banned-term",
     },
   ];
 
@@ -566,14 +582,14 @@ Core services and other offerings.
   try {
     const pass = run("check-guardrails.mjs", allowed);
     assert.equal(pass.status, 0, pass.output);
-    assert.doesNotMatch(pass.output, /\[brian\]/);
+    assert.doesNotMatch(pass.output, /\[brian\]|\[banned-term\]/);
 
     for (const item of roots) {
       const guard = run("check-guardrails.mjs", item.root);
       assert.notEqual(guard.status, 0, item.label);
       assert.match(
         guard.output,
-        new RegExp(`${item.file.replaceAll(".", "\\.")}:\\d+ \\[brian\\]`),
+        new RegExp(`${item.file.replaceAll(".", "\\.")}:\\d+ \\[${item.rule}\\]`),
         `${item.label}: ${guard.output}`,
       );
     }
@@ -582,6 +598,7 @@ Core services and other offerings.
     for (const item of roots) cleanup(item.root);
   }
 });
+
 
 test("absent agent URLs and unpublished notes fail in public copy", () => {
   const seeds = [

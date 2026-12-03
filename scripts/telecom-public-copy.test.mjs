@@ -52,7 +52,7 @@ function withoutOwnerBrian(text) {
   if (start < 0) return text;
   const next = text.indexOf("\n## ", start + 1);
   const end = next < 0 ? text.length : next;
-  const section = text.slice(start, end).replaceAll("Brian at Peak Signal.", "");
+  const section = text.slice(start, end).replaceAll("Brian Watson", "");
   return text.slice(0, start) + section + text.slice(end);
 }
 
@@ -83,7 +83,12 @@ test("public pages and chat strings do not name Brian, except the texting from-l
     const end = text.indexOf("\n## ", start + 1);
     const about = text.slice(start, end < 0 ? text.length : end);
     const offer = end < 0 ? "" : text.slice(end);
-    assert.match(about, /Brian at Peak Signal\./);
+    assert.match(about, /Brian Watson owns Peak Signal LLC\./);
+    assert.match(about, /Pax8/);
+    assert.match(about, /loc8/);
+    assert.doesNotMatch(about, /Locate/);
+    assert.doesNotMatch(offer, /Pax8|loc8|Locate|\bWatson\b/i);
+    assert.doesNotMatch(text.slice(0, start), /Pax8|loc8|Locate|\bWatson\b/i);
     assert.equal(/\bBrian\b/.test(withoutOwnerBrian(text)), false, rel);
     assert.equal(/\bBrian\b/.test(offer), false, rel);
   }

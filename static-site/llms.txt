@@ -1,6 +1,6 @@
 # Peak Signal
 
-> Peak Signal is a technology agent and AI studio in Evergreen, Colorado.
+> Peak Signal is an AI services company and reseller in Evergreen, Colorado, serving the Colorado foothills, the I-70 mountain towns, the Western Slope, and remote clients. Every engagement starts with a free scoping call.
 
 ## Telecom
 
@@ -53,6 +53,21 @@ How to contact Peak Signal: short inquiry form on each town page, and the contac
 
 Agent notes as markdown: https://getpeaksignal.com/agents.md
 
+
+## Key pages
+
+- [Peak Signal • Modernize your business](https://getpeaksignal.com/)
+- [About Peak Signal • Evergreen, Colorado](https://getpeaksignal.com/about)
+- [Book a call • Peak Signal](https://getpeaksignal.com/contact)
+- [AI Deployments | Forward Deployed Engineer for Your Business | Peak Signal](https://getpeaksignal.com/ai-deployments)
+- [What does an AI deployment look like for a small or mid-size business? | Peak Signal](https://getpeaksignal.com/guides/what-an-ai-deployment-looks-like)
+- [Telecom & Connectivity | Peak Signal](https://getpeaksignal.com/telecom)
+- [Business internet options for rural and mountain Colorado | Peak Signal](https://getpeaksignal.com/guides/rural-mountain-business-internet-colorado)
+- [UCaaS vs. a traditional business phone line: which fits a small business? | Peak Signal](https://getpeaksignal.com/guides/ucaas-vs-traditional-business-phone-line)
+- [How does a telecom agent get paid? | Peak Signal](https://getpeaksignal.com/guides/how-a-telecom-agent-gets-paid)
+- [Website & SEO in Evergreen, CO | Peak Signal](https://getpeaksignal.com/ai-websites-evergreen-co)
+- [AI Harness & Integrations in Evergreen, CO | Peak Signal](https://getpeaksignal.com/ai-automation-evergreen-colorado)
+- [Voice & Email Agents in Evergreen | Peak Signal](https://getpeaksignal.com/ai-agents-small-business-evergreen)
 
 ## Index
 
