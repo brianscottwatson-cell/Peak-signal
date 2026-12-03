@@ -13,9 +13,11 @@
  * static-site/llms-full.txt. The same string outside that section, a last
  * name, a following word, a different file (including llms.txt), or any
  * other wording still fails.
- * Public copy also fails if it calls the assessment free or paid
- * ("free assessment", "assessment is free", "paid assessment",
- * "assessment is paid"). "Free scoping call" is allowed.
+ * Public copy also fails if it calls the assessment free or paid, or
+ * calls an engagement paid ("free assessment", "assessment is free",
+ * "assessment itself is free", "paid assessment", "assessment is paid",
+ * "paid engagement"), including when the words are split by a line
+ * break, &nbsp;, or other whitespace. "Free scoping call" is allowed.
  * llms files, catalog.json, the sitemap, and static-site HTML also fail
  * when they name /openapi.json, /telecom/quote, or /api/telecom/quote-request
  * before that exact route is served, or when they contain "may not be live yet"
@@ -106,12 +108,9 @@ const WRITER_NOTES = [
   { phrase: "separate change", re: /separate change/gi },
 ];
 
-const ASSESSMENT_CLAIMS = [
-  { phrase: "free assessment", re: /free assessment/gi },
-  { phrase: "assessment is free", re: /assessment is free/gi },
-  { phrase: "paid assessment", re: /paid assessment/gi },
-  { phrase: "assessment is paid", re: /assessment is paid/gi },
-];
+// Newlines and &nbsp; count as whitespace: the text is normalized first,
+// then this pattern is applied. "Free scoping call" does not match.
+const ASSESSMENT_CLAIM = /free\s+assessment|assessment\s+(itself\s+)?is\s+(free|paid)|paid\s+(assessment|engagement)/gi;
 
 function main() {
   const allow = new Set(loadPriceAllowlist(root));
@@ -339,16 +338,20 @@ function checkAbsentCopy(file, text, served, failures) {
   }
 }
 
+function normalizeAssessmentText(text) {
+  return text.replace(/&nbsp;|&#160;|&#x0*a0;/gi, " ").replace(/\u00a0/g, " ");
+}
+
 function checkAssessmentClaims(file, text, failures) {
-  for (const claim of ASSESSMENT_CLAIMS) {
-    for (const hit of findAll(text, claim.re)) {
-      failures.push({
-        file,
-        line: lineAt(text, hit.index),
-        rule: "assessment-claim",
-        message: `'${claim.phrase}' is not public copy; the scoping call is free, and the assessment is neither free nor paid`,
-      });
-    }
+  const normalized = normalizeAssessmentText(text);
+  for (const hit of findAll(normalized, ASSESSMENT_CLAIM)) {
+    const shown = hit.match.replace(/\s+/g, " ").trim();
+    failures.push({
+      file,
+      line: lineAt(normalized, hit.index),
+      rule: "assessment-claim",
+      message: `'${shown}' is not public copy; the scoping call is free, and the assessment is neither free nor paid`,
+    });
   }
 }
 

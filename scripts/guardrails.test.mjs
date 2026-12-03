@@ -436,6 +436,13 @@ test("public copy fails if it calls the assessment free or paid", () => {
     ["assessment is free", "The assessment is free."],
     ["paid assessment", "It starts with a paid assessment."],
     ["assessment is paid", "The deep-dive assessment is paid."],
+    ["paid engagement", "An assessment is a paid engagement."],
+    ["assessment itself is free", "The assessment itself is free."],
+    ["assessment itself is paid", "The assessment itself is paid."],
+    ["free assessment across a line break", "We offer a free\nassessment today."],
+    ["assessment is free across a line break", "The assessment is\nfree to start."],
+    ["free assessment with nbsp", "We offer a free&nbsp;assessment today."],
+    ["paid engagement with nbsp", "This is a paid&nbsp;engagement."],
   ];
   for (const [label, sentence] of seeds) {
     const root = writeFixture({
@@ -443,15 +450,18 @@ test("public copy fails if it calls the assessment free or paid", () => {
     });
     try {
       const guard = run("check-guardrails.mjs", root);
-      assert.notEqual(guard.status, 0, label);
+      assert.notEqual(guard.status, 0, `${label}: ${guard.output}`);
       assert.match(guard.output, /\[assessment-claim\]/, label);
-      assert.match(guard.output, new RegExp(label.replaceAll(" ", "\\s")), label);
     } finally {
       cleanup(root);
     }
   }
   const allowed = writeFixture({
-    files: { "static-site/index.html": page({ body: "<p>Every engagement starts with a free scoping call.</p>" }) },
+    files: {
+      "static-site/index.html": page({
+        body: "<p>Every engagement starts with a free scoping call. The deep-dive assessment is scoped and quoted after the free scoping call.</p>",
+      }),
+    },
   });
   try {
     const pass = run("check-guardrails.mjs", allowed);
