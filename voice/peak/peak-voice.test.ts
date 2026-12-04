@@ -29,9 +29,6 @@ function assert(cond: unknown, msg: string) {
   if (!cond) throw new Error(msg);
 }
 
-const EXISTING_GREETING =
-  "This call may be recorded. Hey, this is your business assessment for Peak Signal. I've got five short questions so we can map where the leverage is. Ready? First — what's your name and your business?";
-
 const CALLER = "+15551234567";
 const FORWARD_TO = "+15555550100";
 const PEAK_NUMBER = "+19706605088";
@@ -40,6 +37,11 @@ await register(new URL("../cht/esm-resolve-ts.mjs", import.meta.url));
 const { default: express } = await import("express");
 const { voiceAraRouter, inboundVoice, recordCallerUtterance } = await import("../voice-ara.ts");
 const { PEAK_GREETING, PEAK_INSTRUCTIONS } = await import("./peak-prompt.ts");
+
+const PEAK_OPENING =
+  "Thank you for calling Peak Signal. Sorry, we missed you. If you have any questions, let me know how I can help. Otherwise, let me know what you're looking for and our team will get back to you shortly.";
+
+assert(PEAK_GREETING === PEAK_OPENING, PEAK_GREETING);
 
 const araPrompt = readFileSync(join(here, "../ara-prompt.md"), "utf8");
 
@@ -65,6 +67,8 @@ const server = await new Promise<import("node:http").Server>((resolve) => {
 const addr = server.address();
 const port = typeof addr === "object" && addr ? addr.port : 0;
 
+const inboundXml: { path: string; text: string }[] = [];
+
 async function post(path: string, params: Record<string, string>): Promise<string> {
   const res = await fetch(`http://127.0.0.1:${port}${path}`, {
     method: "POST",
@@ -72,6 +76,7 @@ async function post(path: string, params: Record<string, string>): Promise<strin
     body: new URLSearchParams(params),
   });
   const text = await res.text();
+  inboundXml.push({ path, text });
   assert(res.status === 200, `${path} status ${res.status} ${text}`);
   assert(res.headers.get("content-type")?.includes("text/xml"), text);
   return text;
@@ -92,8 +97,13 @@ function inbound(sid: string, extra: Record<string, string> = {}): Record<string
 
 delete process.env.PEAK_VOICE_MODE;
 const off = inboundVoice();
-assert(off.greeting === EXISTING_GREETING, off.greeting);
+assert(off.greeting === PEAK_OPENING, off.greeting);
 assert(off.instructions === araPrompt, "legacy instructions are not ara-prompt.md");
+assert(off.instructions.includes(PEAK_OPENING), "legacy prompt dropped the opening");
+assert(
+  !/this call (may be|is being|is) recorded/i.test(off.instructions),
+  "legacy instructions still include a recording disclosure",
+);
 assert(off.voice === "ara", off.voice);
 assert(off.peak === false, "legacy should not be the peak persona");
 
@@ -101,14 +111,23 @@ const legacyXml = await post("/api/voice", inbound("CAlegacy"));
 assert(legacyXml === streamTwiml("CAlegacy"), legacyXml);
 
 process.env.PEAK_VOICE_MODE = "nope";
-assert(inboundVoice().greeting === EXISTING_GREETING, "invalid mode stays legacy");
+assert(inboundVoice().greeting === PEAK_OPENING, "invalid mode stays legacy");
 const invalidXml = await post("/api/voice", inbound("CAinvalid"));
 assert(invalidXml === streamTwiml("CAinvalid"), invalidXml);
 
 process.env.PEAK_VOICE_MODE = "agent";
 delete process.env.PEAK_VOICE;
 const on = inboundVoice();
+assert(on.greeting === PEAK_OPENING, on.greeting);
 assert(on.greeting === PEAK_GREETING, on.greeting);
+assert(
+  !/this call (may be|is being|is) recorded/i.test(on.greeting),
+  "opening still includes a recording disclosure",
+);
+assert(
+  !/this call (may be|is being|is) recorded/i.test(on.instructions),
+  "instructions still include a recording disclosure",
+);
 assert(on.instructions === PEAK_INSTRUCTIONS, "agent instructions are not peak-prompt");
 assert(on.voice === "ara", on.voice);
 assert(on.peak === true, "agent should be the peak persona");
@@ -118,13 +137,14 @@ for (const banned of ["Colorado Hot Tub", "AI receptionist", "$", "Watson"]) {
 }
 assert(spoken.includes("Brian at Peak Signal"), "missing Brian at Peak Signal");
 assert(spoken.includes("https://getpeaksignal.com"), "missing site");
-assert(spoken.includes("https://calendly.com/hello-peaksignal/30min"), "missing calendly");
+assert(!/calendly/i.test(spoken), "peak persona still has a Calendly link");
 
 const agentXml = await post("/api/voice", inbound("CAagent"));
 assert(agentXml === streamTwiml("CAagent"), agentXml);
 assert(!agentXml.includes("<Dial"), agentXml);
 
 process.env.PEAK_VOICE_MODE = "forward_then_agent";
+assert(inboundVoice().greeting === PEAK_OPENING, inboundVoice().greeting);
 delete process.env.PEAK_FORWARD_TO;
 const unsetXml = await post("/api/voice", inbound("CAunset"));
 assert(unsetXml === streamTwiml("CAunset"), unsetXml);
@@ -238,6 +258,84 @@ emails.length = 0;
 await post("/api/voice/status", { CallSid: "CAearly", From: CALLER, CallStatus: "completed" });
 assert(emails.length === 1, `early hangup emails ${emails.length}`);
 assert(emails[0].message.includes("caller hung up"), emails[0].message);
+
+const modeSaved = process.env.PEAK_VOICE_MODE;
+for (const mode of [undefined, "legacy", "nope", "agent", "forward_then_agent"]) {
+  if (mode === undefined) delete process.env.PEAK_VOICE_MODE;
+  else process.env.PEAK_VOICE_MODE = mode;
+  const opening = inboundVoice().greeting;
+  assert(opening === PEAK_OPENING, `${mode ?? "unset"} opening: ${opening}`);
+}
+if (modeSaved === undefined) delete process.env.PEAK_VOICE_MODE;
+else process.env.PEAK_VOICE_MODE = modeSaved;
+
+// Polly fallback (no XAI key) speaks only the opening in every mode.
+const keySaved = process.env.XAI_API_KEY;
+delete process.env.XAI_API_KEY;
+delete process.env.PEAK_FORWARD_TO;
+for (const mode of [undefined, "legacy", "agent", "forward_then_agent"]) {
+  if (mode === undefined) delete process.env.PEAK_VOICE_MODE;
+  else process.env.PEAK_VOICE_MODE = mode;
+  const xml = await post("/api/voice", inbound(`CApolly${mode ?? "unset"}`));
+  assert(
+    xml === `<?xml version="1.0" encoding="UTF-8"?><Response><Say voice="Polly.Joanna">${PEAK_OPENING}</Say></Response>`,
+    `${mode ?? "unset"} polly: ${xml}`,
+  );
+}
+process.env.XAI_API_KEY = keySaved;
+if (modeSaved === undefined) delete process.env.PEAK_VOICE_MODE;
+else process.env.PEAK_VOICE_MODE = modeSaved;
+
+// No inbound TwiML speaks or plays a recording notice: /api/voice in every mode,
+// Polly fallback, /screen whisper, after-dial, status.
+const SPOKEN_NOTICE = /record|monitor/i;
+assert(inboundXml.length > 20, `only ${inboundXml.length} inbound responses checked`);
+for (const { path, text } of inboundXml) {
+  assert(!/<(Play|Record)\b/i.test(text), `${path} plays or records: ${text}`);
+  assert(!/record="/i.test(text), `${path} turns on recording: ${text}`);
+  for (const m of text.matchAll(/<Say[^>]*>([\s\S]*?)<\/Say>/g)) {
+    assert(!SPOKEN_NOTICE.test(m[1]), `${path} speaks a notice: ${m[1]}`);
+  }
+}
+
+// No inbound prompt scripts a recording notice to be spoken.
+const NOTICE_LINE = /(this |the )?(call|conversation|line)[^.\n]{0,40}\b(may be|is being|is|will be|are being) (recorded|monitored)/i;
+const prompts: [string, string][] = [
+  ["peak greeting", PEAK_GREETING],
+  ["peak instructions", PEAK_INSTRUCTIONS],
+  ["ara-prompt.md", araPrompt],
+];
+for (const [label, text] of prompts) {
+  assert(!NOTICE_LINE.test(text), `${label} scripts a recording notice: ${text.match(NOTICE_LINE)?.[0]}`);
+}
+for (const mode of [undefined, "legacy", "agent", "forward_then_agent"]) {
+  if (mode === undefined) delete process.env.PEAK_VOICE_MODE;
+  else process.env.PEAK_VOICE_MODE = mode;
+  const v = inboundVoice();
+  assert(!/record/i.test(v.greeting), `${mode ?? "unset"} greeting mentions recording`);
+  assert(!NOTICE_LINE.test(v.instructions), `${mode ?? "unset"} instructions script a notice`);
+}
+if (modeSaved === undefined) delete process.env.PEAK_VOICE_MODE;
+else process.env.PEAK_VOICE_MODE = modeSaved;
+
+// Callback question, word for word, in both inbound prompts. Old phrasing gone.
+const CALLBACK_Q = "What's the best number to reach you?";
+for (const [label, text] of prompts.slice(1)) {
+  assert(text.includes(`"${CALLBACK_Q}"`), `${label} missing the callback question`);
+  assert(!/callback number for brian/i.test(text), `${label} still asks for Brian's callback number`);
+}
+assert(araPrompt.includes("If they would rather be reached by email, ask for it and read it back."), "legacy email follow-up changed");
+assert(!/one-page Peak Signal recap|coloradahottubllc|movingmountainsdogtraining|web_search|note_site_lookup|five questions in order|Question three is the baseline/i.test(araPrompt), "legacy prompt still has the assessment, recap promise, or proof line");
+
+// Company description, word for word, in both inbound prompts. Old descriptors gone.
+const DESCRIPTION = "Peak Signal is an AI services company. We help our partners implement AI in a variety of ways.";
+const OLD_DESCRIPTORS = /studio|website solutions?|builds AI|local AI and website|maps where the leverage/i;
+for (const [label, text] of prompts.slice(1)) {
+  assert(text.includes(`say it in exactly these words: "${DESCRIPTION}"`), `${label} missing the company description`);
+  assert(!OLD_DESCRIPTORS.test(text), `${label} still describes the company as: ${text.match(OLD_DESCRIPTORS)?.[0]}`);
+}
+assert(PEAK_INSTRUCTIONS.includes("Peak Signal, an AI services company."), "peak role descriptor");
+assert(!OLD_DESCRIPTORS.test(PEAK_GREETING), "greeting describes the company");
 
 server.close();
 console.log("peak-voice.test.ts ok");
