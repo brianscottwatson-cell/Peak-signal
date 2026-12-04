@@ -125,7 +125,7 @@ delete process.env.PEAK_FORWARD_TO;
 // CHT is out of scope for this PR; the test still flags it if it appears under voice/voice-ara.ts or prompts/.
 let tracked = "";
 try {
-  tracked = execFileSync("git", ["grep", "-l", "-i", "brianscottwatson@gmail.com", "--", ".", ":!voice/cht", ":!**/node_modules/**"], {
+  tracked = execFileSync("git", ["grep", "-l", "-i", "brianscottwatson" + "@gmail.com", "--", ".", ":!voice/cht", ":!**/node_modules/**"], {
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
   }).trim();
