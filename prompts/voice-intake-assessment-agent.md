@@ -53,8 +53,8 @@ Implemented on Replit `voice-ara.ts`: Twilio `<Stream track="inbound_track">` (C
 Formspree to hello.peaksignal@gmail.com is a **backup dump only**. Hangup (POST /api/voice/status completed) MUST:
 
 1. Transcribe the full call and save to brain `clients/<slug>/transcript.md` (create the folder if needed). Speaker labels (Agent / Caller). Five answers clearly sectioned. Note any site-lookup findings.
-2. Generate the one-page scorecard as brain `clients/<slug>/scorecard.md` AND a branded recap as `clients/<slug>/recap.md` (from-line Brian at Peak Signal, no last name). Fill estimates via the formula — never "Brian fills." Email the recap to hello.peaksignal@gmail.com + CC brianscottwatson@gmail.com, and CC the caller once you have their email.
-3. Email the scorecard to **brianscottwatson@gmail.com** (NOT brian@getpeaksignal.com — that mailbox does not exist). Subject: `Peak Signal Assessment — <Name or Company>`. Include paths/links to the two files.
+2. Generate the one-page scorecard as brain `clients/<slug>/scorecard.md` AND a branded recap as `clients/<slug>/recap.md` (from-line Brian at Peak Signal, no last name). Fill estimates via the formula — never "Brian fills." Email the recap to hello.peaksignal@gmail.com. Extra copies come from the PEAK_SUMMARY_CC env var (comma-separated). Do not copy the caller.
+3. Email the scorecard to the PEAK_SUMMARY_CC list. Do not use brian@getpeaksignal.com — that mailbox does not exist. Subject: `Peak Signal Assessment — <Name or Company>`. Include paths/links to the two files.
 4. Update the spine only in brianscottwatson-cell/brain: five fields (Objective, Status, Owner, Blockers, Next action) on `spine.md`, history in `spine-log.md`. Never this repo's `spine.md`. No freeform.
 5. Mark the translation board task done (TASK-006 or the current assessment task).
 
@@ -120,6 +120,6 @@ If no revenue number was given, leave the estimate as "needs baseline" and flag 
 - [ ] Turn-taking guard active — no self-echo or repetition
 - [ ] clients/<slug>/transcript.md written on brain
 - [ ] clients/<slug>/scorecard.md written (branded; estimates filled via formula, not "Brian fills")
-- [ ] Email to brianscottwatson@gmail.com sent
+- [ ] Email to the PEAK_SUMMARY_CC list sent
 - [ ] Spine five fields updated on brain `spine.md`; history in `spine-log.md` (never this repo's `spine.md`)
 - [ ] Translation board updated
