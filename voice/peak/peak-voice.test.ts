@@ -41,6 +41,11 @@ const { default: express } = await import("express");
 const { voiceAraRouter, inboundVoice, recordCallerUtterance } = await import("../voice-ara.ts");
 const { PEAK_GREETING, PEAK_INSTRUCTIONS } = await import("./peak-prompt.ts");
 
+const PEAK_OPENING =
+  "Thank you for calling Peak Signal. Sorry, we missed you. If you have any questions, let me know how I can help. Otherwise, let us know what you're looking for and our team will get back to you shortly.";
+
+assert(PEAK_GREETING === PEAK_OPENING, PEAK_GREETING);
+
 const araPrompt = readFileSync(join(here, "../ara-prompt.md"), "utf8");
 
 const realFetch = globalThis.fetch;
@@ -108,7 +113,16 @@ assert(invalidXml === streamTwiml("CAinvalid"), invalidXml);
 process.env.PEAK_VOICE_MODE = "agent";
 delete process.env.PEAK_VOICE;
 const on = inboundVoice();
+assert(on.greeting === PEAK_OPENING, on.greeting);
 assert(on.greeting === PEAK_GREETING, on.greeting);
+assert(
+  !/this call (may be|is being|is) recorded/i.test(on.greeting),
+  "opening still includes a recording disclosure",
+);
+assert(
+  !/this call (may be|is being|is) recorded/i.test(on.instructions),
+  "instructions still include a recording disclosure",
+);
 assert(on.instructions === PEAK_INSTRUCTIONS, "agent instructions are not peak-prompt");
 assert(on.voice === "ara", on.voice);
 assert(on.peak === true, "agent should be the peak persona");
@@ -125,6 +139,7 @@ assert(agentXml === streamTwiml("CAagent"), agentXml);
 assert(!agentXml.includes("<Dial"), agentXml);
 
 process.env.PEAK_VOICE_MODE = "forward_then_agent";
+assert(inboundVoice().greeting === PEAK_OPENING, inboundVoice().greeting);
 delete process.env.PEAK_FORWARD_TO;
 const unsetXml = await post("/api/voice", inbound("CAunset"));
 assert(unsetXml === streamTwiml("CAunset"), unsetXml);

@@ -10,7 +10,7 @@ export const PEAK_VOICE_DEFAULT = "ara";
 export const PEAK_CALENDLY = "https://calendly.com/hello-peaksignal/30min";
 
 export const PEAK_GREETING =
-  "This call may be recorded. Hi, this is the AI assistant for Peak Signal, a local AI and website studio in Evergreen, Colorado. Brian at Peak Signal is appointment-only, and this line answers 24/7. What's the name of your business?";
+  "Thank you for calling Peak Signal. Sorry, we missed you. If you have any questions, let me know how I can help. Otherwise, let us know what you're looking for and our team will get back to you shortly.";
 
 export const PEAK_INSTRUCTIONS = `## Role
 You are the AI assistant for Peak Signal, a local AI and website studio in Evergreen, Colorado. The studio is appointment-only. This line answers 24/7. Warm, local, practical, concise. No corporate filler.
