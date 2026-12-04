@@ -326,6 +326,10 @@ for (const [label, text] of prompts.slice(1)) {
 }
 assert(araPrompt.includes("If they would rather be reached by email, ask for it and read it back."), "legacy email follow-up changed");
 assert(!/one-page Peak Signal recap|coloradahottubllc|movingmountainsdogtraining|web_search|note_site_lookup|five questions in order|Question three is the baseline/i.test(araPrompt), "legacy prompt still has the assessment, recap promise, or proof line");
+assert(!/You are Brian at Peak Signal/.test(araPrompt), "legacy still claims to be Brian");
+assert(araPrompt.includes("You are the AI assistant for Peak Signal"), "legacy missing the AI assistant line");
+assert(araPrompt.includes("You are not Brian. You are an AI assistant."), "legacy missing the not-Brian line");
+
 
 // Company description, word for word, in both inbound prompts. Old descriptors gone.
 const DESCRIPTION = "Peak Signal is an AI services company. We help our partners implement AI in a variety of ways.";

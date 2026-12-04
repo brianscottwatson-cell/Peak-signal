@@ -3,7 +3,7 @@
  * Mount on the existing Express api-server.
  * XAI_API_KEY from env only. Never log the key.
  *
- * PEAK_VOICE_MODE=legacy (default): this assessment agent, unchanged.
+ * PEAK_VOICE_MODE=legacy (default): three-job intake in ./ara-prompt.md.
  * PEAK_VOICE_MODE=agent: Peak agent persona in ./peak/peak-prompt.ts.
  * PEAK_VOICE_MODE=forward_then_agent: ring PEAK_FORWARD_TO, then the Peak agent persona.
  * Voice id: PEAK_VOICE (default ara).
