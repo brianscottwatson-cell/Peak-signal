@@ -67,6 +67,8 @@ const server = await new Promise<import("node:http").Server>((resolve) => {
 const addr = server.address();
 const port = typeof addr === "object" && addr ? addr.port : 0;
 
+const inboundXml: { path: string; text: string }[] = [];
+
 async function post(path: string, params: Record<string, string>): Promise<string> {
   const res = await fetch(`http://127.0.0.1:${port}${path}`, {
     method: "POST",
@@ -74,6 +76,7 @@ async function post(path: string, params: Record<string, string>): Promise<strin
     body: new URLSearchParams(params),
   });
   const text = await res.text();
+  inboundXml.push({ path, text });
   assert(res.status === 200, `${path} status ${res.status} ${text}`);
   assert(res.headers.get("content-type")?.includes("text/xml"), text);
   return text;
@@ -265,6 +268,63 @@ for (const mode of [undefined, "legacy", "nope", "agent", "forward_then_agent"])
 }
 if (modeSaved === undefined) delete process.env.PEAK_VOICE_MODE;
 else process.env.PEAK_VOICE_MODE = modeSaved;
+
+// Polly fallback (no XAI key) speaks only the opening in every mode.
+const keySaved = process.env.XAI_API_KEY;
+delete process.env.XAI_API_KEY;
+delete process.env.PEAK_FORWARD_TO;
+for (const mode of [undefined, "legacy", "agent", "forward_then_agent"]) {
+  if (mode === undefined) delete process.env.PEAK_VOICE_MODE;
+  else process.env.PEAK_VOICE_MODE = mode;
+  const xml = await post("/api/voice", inbound(`CApolly${mode ?? "unset"}`));
+  assert(
+    xml === `<?xml version="1.0" encoding="UTF-8"?><Response><Say voice="Polly.Joanna">${PEAK_OPENING}</Say></Response>`,
+    `${mode ?? "unset"} polly: ${xml}`,
+  );
+}
+process.env.XAI_API_KEY = keySaved;
+if (modeSaved === undefined) delete process.env.PEAK_VOICE_MODE;
+else process.env.PEAK_VOICE_MODE = modeSaved;
+
+// No inbound TwiML speaks or plays a recording notice: /api/voice in every mode,
+// Polly fallback, /screen whisper, after-dial, status.
+const SPOKEN_NOTICE = /record|monitor/i;
+assert(inboundXml.length > 20, `only ${inboundXml.length} inbound responses checked`);
+for (const { path, text } of inboundXml) {
+  assert(!/<(Play|Record)\b/i.test(text), `${path} plays or records: ${text}`);
+  assert(!/record="/i.test(text), `${path} turns on recording: ${text}`);
+  for (const m of text.matchAll(/<Say[^>]*>([\s\S]*?)<\/Say>/g)) {
+    assert(!SPOKEN_NOTICE.test(m[1]), `${path} speaks a notice: ${m[1]}`);
+  }
+}
+
+// No inbound prompt scripts a recording notice to be spoken.
+const NOTICE_LINE = /(this |the )?(call|conversation|line)[^.\n]{0,40}\b(may be|is being|is|will be|are being) (recorded|monitored)/i;
+const prompts: [string, string][] = [
+  ["peak greeting", PEAK_GREETING],
+  ["peak instructions", PEAK_INSTRUCTIONS],
+  ["ara-prompt.md", araPrompt],
+];
+for (const [label, text] of prompts) {
+  assert(!NOTICE_LINE.test(text), `${label} scripts a recording notice: ${text.match(NOTICE_LINE)?.[0]}`);
+}
+for (const mode of [undefined, "legacy", "agent", "forward_then_agent"]) {
+  if (mode === undefined) delete process.env.PEAK_VOICE_MODE;
+  else process.env.PEAK_VOICE_MODE = mode;
+  const v = inboundVoice();
+  assert(!/record/i.test(v.greeting), `${mode ?? "unset"} greeting mentions recording`);
+  assert(!NOTICE_LINE.test(v.instructions), `${mode ?? "unset"} instructions script a notice`);
+}
+if (modeSaved === undefined) delete process.env.PEAK_VOICE_MODE;
+else process.env.PEAK_VOICE_MODE = modeSaved;
+
+// Callback question, word for word, in both inbound prompts. Old phrasing gone.
+const CALLBACK_Q = "What's the best number to reach you?";
+for (const [label, text] of prompts.slice(1)) {
+  assert(text.includes(`"${CALLBACK_Q}"`), `${label} missing the callback question`);
+  assert(!/callback number for brian/i.test(text), `${label} still asks for Brian's callback number`);
+}
+assert(araPrompt.includes("what's the best email?"), "legacy email follow-up changed");
 
 server.close();
 console.log("peak-voice.test.ts ok");
