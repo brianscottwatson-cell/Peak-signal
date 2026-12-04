@@ -66,7 +66,7 @@ Spoken word only. No markdown, no lists, no emojis. One or two short sentences p
 
 export type PeakVoiceMode = "legacy" | "agent" | "forward_then_agent";
 
-/** Unset, legacy, or anything else stays on today's assessment agent. */
+/** Unset, legacy, or anything else uses the three-job intake in ara-prompt.md. */
 export function peakVoiceMode(env: NodeJS.ProcessEnv = process.env): PeakVoiceMode {
   const v = String(env.PEAK_VOICE_MODE || "").trim().toLowerCase();
   if (v === "agent" || v === "forward_then_agent") return v;

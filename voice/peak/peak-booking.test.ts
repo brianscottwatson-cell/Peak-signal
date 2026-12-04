@@ -57,8 +57,12 @@ for (const [label, text] of [["peak-prompt.ts", PEAK_INSTRUCTIONS], ["ara-prompt
 }
 const gone = ["web_search", "note_site_lookup", "send_contact", "book_intro", "send_booking_link"];
 for (const peak of [false, true]) {
-  const names = (inboundTools(peak) as { name?: string }[]).map((t) => t.name);
-  for (const name of gone) assert(!names.includes(name), `${peak ? "peak" : "legacy"} still exposes ${name}`);
+  const list = inboundTools(peak) as { name?: string; type?: string }[];
+  const names = list.map((t) => t.name);
+  const label = peak ? "peak" : "legacy";
+  for (const name of gone) assert(!names.includes(name), `${label} still exposes ${name}`);
+  // Built-in tools such as {type:"web_search"} have no name. Check type too.
+  assert(!list.some((t) => t.type === "web_search"), `${label} still exposes a web_search tool`);
 }
 
 // 2. Tools exposed to the inbound agent: no booking or link tools, no Calendly.

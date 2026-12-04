@@ -1,58 +1,53 @@
 ------------------------------ MODULE PeakCallerCc ------------------------------
-\* Fixed model of voice/voice-ara.ts hangup CC.
-\* emailBrian adds the caller address to _cc only when confirm_lead has
-\* set confirmed. log_qualification, book_intro, send_contact, and
-\* send_booking_link may store an email and must not set confirmed.
-\*
-\* The private brain spec was not readable from this environment
-\* (brianscottwatson-cell/brain PR 13). This file is the updated model of
-\* the fixed code.
+\* Model of voice/voice-ara.ts hangup recipients.
+\* The hangup summary never copies the caller. log_qualification,
+\* confirm_lead, and note_booking_request may store an email as data
+\* only. book_intro, send_contact, and send_booking_link are gone.
 
 EXTENDS Integers
 
-VARIABLES emailLogged, confirmed, ccCaller, mailed
+VARIABLES emailLogged, confirmed, callerRecipient, mailed
 
-vars == <<emailLogged, confirmed, ccCaller, mailed>>
+vars == <<emailLogged, confirmed, callerRecipient, mailed>>
 
 Init ==
   /\ emailLogged = FALSE
   /\ confirmed = FALSE
-  /\ ccCaller = FALSE
+  /\ callerRecipient = FALSE
   /\ mailed = FALSE
 
 LogEmail ==
   /\ ~mailed
   /\ emailLogged' = TRUE
-  /\ UNCHANGED <<confirmed, ccCaller, mailed>>
+  /\ UNCHANGED <<confirmed, callerRecipient, mailed>>
 
-\* book_intro, send_contact, send_booking_link. They store an email and stop.
-Bypass ==
+NoteBooking ==
   /\ ~mailed
   /\ emailLogged' = TRUE
-  /\ UNCHANGED <<confirmed, ccCaller, mailed>>
+  /\ UNCHANGED <<confirmed, callerRecipient, mailed>>
 
 Confirm ==
   /\ ~mailed
   /\ confirmed' = TRUE
-  /\ UNCHANGED <<emailLogged, ccCaller, mailed>>
+  /\ UNCHANGED <<emailLogged, callerRecipient, mailed>>
 
-\* Hangup summary. CC only when the lead was confirmed and an email is stored.
+\* Hangup summary. The caller is never a recipient, even after confirm.
 Hangup ==
   /\ ~mailed
   /\ mailed' = TRUE
-  /\ ccCaller' = emailLogged /\ confirmed
+  /\ callerRecipient' = FALSE
   /\ UNCHANGED <<emailLogged, confirmed>>
 
 Next ==
   \/ LogEmail
-  \/ Bypass
+  \/ NoteBooking
   \/ Confirm
   \/ Hangup
   \/ UNCHANGED vars
 
 Spec == Init /\ [][Next]_vars
 
-\* A caller who has not confirmed is not copied on the summary.
-CcOnlyAfterConfirm == ccCaller => confirmed
+\* The caller is never copied on the summary.
+NeverCallerRecipient == ~callerRecipient
 
 =============================================================================

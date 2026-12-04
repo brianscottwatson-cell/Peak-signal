@@ -3,7 +3,7 @@
 
 ## Master Team (your account)
 - **Chief of Staff** — orchestrates, reviews handoffs, owns the client relationship. Status: built.
-- **Voice Intake Assessment Agent** — answers the Peak Signal number, runs the five questions, transcribes, produces branded scorecard, emails Brian, updates the spine only in brianscottwatson-cell/brain (`spine.md` board, history in `spine-log.md`; never this repo's `spine.md`). Fixed input: inbound call (or test transcript). Fixed output: `clients/<slug>/transcript.md` + `clients/<slug>/scorecard.md` + email + brain `spine.md` five fields. Done checklist: five questions in order, both files written, email sent, brain `spine.md` and `spine-log.md` updated. Master-only. Status: built (2026-08-29). Prompt: `prompts/voice-intake-assessment-agent.md`.
+- **Peak inbound voice agent** — answers the Peak Signal number, collects name, business, what they need, and a best number or email, then says the team will get back shortly. If the caller asks to book, it confirms an email and says the team will email a link; it never books on the call and never emails the caller a copy. Live prompts: `voice/ara-prompt.md` (legacy, the default) and `voice/peak/peak-prompt.ts` (agent and forward_then_agent). The greeting is spoken by the server and must stay byte-identical in every mode. Status: built (updated 2026-12-03).
 - *(Planned specialists: Data Puller, Assessment/Scorecard refinement, Workflow Drafter, Training Doc Writer, Pilot Builder, Flock Manager, Baseline/Instrumentation Agent.)*
 
 ## Shared Copies (client-facing)
