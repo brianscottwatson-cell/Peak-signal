@@ -121,6 +121,11 @@
         </div>
       </div>
 
+      <div>
+        <label for="contact-website" class="block text-sm font-medium mb-2">Business website (optional)</label>
+        <input id="contact-website" type="url" name="website" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourbusiness.com" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3">
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label class="block text-sm font-medium mb-2">Email</label>
@@ -248,6 +253,14 @@
     </div>
   </footer>
 <script>
+  (function () {
+    // Optional website: a bare domain gets https:// so it passes type=url.
+    var site = document.getElementById("contact-website");
+    if (site) site.addEventListener("change", function () {
+      var v = site.value.trim();
+      if (v && !/^[a-z][a-z0-9+.-]*:\/\//i.test(v) && /^[^\s@]+\.[^\s@]+$/.test(v)) site.value = "https://" + v;
+    });
+  })();
   (function () {
     var btn = document.querySelector(".ps-nav-toggle");
     var panel = document.getElementById("ps-mobile-nav");
