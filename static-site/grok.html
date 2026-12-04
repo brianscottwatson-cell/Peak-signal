@@ -176,7 +176,7 @@
         </div>
         <div>
           <label for="lead-grok-website" class="block text-sm font-medium mb-2">Business website (optional)</label>
-          <input id="lead-grok-website" type="url" name="website" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourbusiness.com" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3">
+          <input id="lead-grok-website" type="text" name="website" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourbusiness.com" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3">
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
@@ -272,12 +272,15 @@
       else if (href.indexOf("mailto:") === 0) track("email_click", { town: "grok" });
     });
 
-    // Optional website: a bare domain gets https:// so it passes type=url.
+    // Optional website: a bare domain gets https:// when the form is sent.
+    // The field is plain text, so with JavaScript off a bare domain still submits as typed.
     var site = document.getElementById("lead-grok-website");
-    if (site) site.addEventListener("change", function () {
+    function normalizeSite() {
+      if (!site) return;
       var v = site.value.trim();
-      if (v && !/^[a-z][a-z0-9+.-]*:\/\//i.test(v) && /^[^\s@]+\.[^\s@]+$/.test(v)) site.value = "https://" + v;
-    });
+      if (v && !/^[a-z][a-z0-9+.-]*:\/\//i.test(v) && /^[^\s@]+\.[^\s@]+$/.test(v)) v = "https://" + v;
+      site.value = v;
+    }
 
     var form = document.getElementById("town-lead-form");
     var success = document.getElementById("town-lead-success");
@@ -304,6 +307,7 @@
     }
     if (form) form.addEventListener("submit", function (event) {
       event.preventDefault();
+      normalizeSite();
       show(fail, false);
       if (!form.checkValidity()) { form.reportValidity(); return; }
       if (!contactOk()) return;

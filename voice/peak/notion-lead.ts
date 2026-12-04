@@ -193,17 +193,41 @@ function buildProperties(st: NotionLeadState, from: string, sid: string, summary
   return props;
 }
 
-async function notionRequest(
+class DeadlineError extends Error {
+  constructor() {
+    super("timeout");
+    this.name = "AbortError";
+  }
+}
+
+/** Settles with p, or rejects once the deadline signal fires. Covers fetch and body reads alike. */
+function beforeDeadline<T>(p: Promise<T>, deadline: AbortSignal): Promise<T> {
+  if (deadline.aborted) return Promise.reject(new DeadlineError());
+  return new Promise<T>((resolve, reject) => {
+    const onAbort = () => reject(new DeadlineError());
+    deadline.addEventListener("abort", onAbort, { once: true });
+    p.then(
+      (v) => {
+        deadline.removeEventListener("abort", onAbort);
+        resolve(v);
+      },
+      (e) => {
+        deadline.removeEventListener("abort", onAbort);
+        reject(e);
+      },
+    );
+  });
+}
+
+function notionRequest(
   method: "POST" | "PATCH",
   url: string,
   token: string,
   body: unknown,
-  timeoutMs: number,
+  deadline: AbortSignal,
 ): Promise<Response> {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    return await fetch(url, {
+  return beforeDeadline(
+    fetch(url, {
       method,
       headers: {
         Authorization: `Bearer ${token}`,
@@ -213,10 +237,19 @@ async function notionRequest(
         "Accept-Encoding": SAFE_ACCEPT_ENCODING,
       },
       body: JSON.stringify(body),
-      signal: ctrl.signal,
-    });
-  } finally {
-    clearTimeout(timer);
+      signal: deadline,
+    }),
+    deadline,
+  );
+}
+
+/** Notion's error code field only. The reply body text is never logged. */
+async function notionErrorCode(res: Response, deadline: AbortSignal): Promise<string> {
+  try {
+    const j = (await beforeDeadline(res.json(), deadline)) as { code?: unknown };
+    return typeof j?.code === "string" && /^[a-z_]{1,64}$/.test(j.code) ? j.code : "-";
+  } catch {
+    return "-";
   }
 }
 
@@ -246,7 +279,8 @@ export async function createNotionLead(
       return false;
     }
     st.notionSending = true;
-    const timeoutMs = extras.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+    // One deadline for the whole write: the create, its body read, and every append.
+    const deadline = AbortSignal.timeout(extras.timeoutMs ?? DEFAULT_TIMEOUT_MS);
     const summary = extras.summary ?? st.summary ?? "";
     const blocks = transcriptBlocks(extras.transcript ?? defaultTranscript(st));
     const res = await notionRequest(
@@ -258,37 +292,36 @@ export async function createNotionLead(
         properties: buildProperties(st, from, sid, summary),
         children: blocks.slice(0, NOTION_MAX_CHILDREN),
       },
-      timeoutMs,
+      deadline,
     );
     if (!res.ok) {
-      const detail = (await res.text().catch(() => "")).slice(0, 120);
-      console.error("notion lead failed", sid, res.status, detail);
+      console.error("notion lead failed", sid, res.status, await notionErrorCode(res, deadline));
       return false;
     }
     st.notionSaved = true;
     console.log("notion lead saved", sid);
-    let pageId = "";
     try {
-      pageId = String(((await res.json()) as { id?: string })?.id || "");
-    } catch {
-      /* page exists; the rest of the transcript just cannot be appended */
-    }
-    for (let i = NOTION_MAX_CHILDREN; pageId && i < blocks.length; i += NOTION_MAX_CHILDREN) {
-      const more = await notionRequest(
-        "PATCH",
-        `${NOTION_API}/blocks/${encodeURIComponent(pageId)}/children`,
-        token,
-        { children: blocks.slice(i, i + NOTION_MAX_CHILDREN) },
-        timeoutMs,
-      );
-      if (!more.ok) {
-        console.error("notion transcript append failed", sid, more.status);
-        break;
+      const pageId = String(((await beforeDeadline(res.json(), deadline)) as { id?: string })?.id || "");
+      for (let i = NOTION_MAX_CHILDREN; pageId && i < blocks.length; i += NOTION_MAX_CHILDREN) {
+        const more = await notionRequest(
+          "PATCH",
+          `${NOTION_API}/blocks/${encodeURIComponent(pageId)}/children`,
+          token,
+          { children: blocks.slice(i, i + NOTION_MAX_CHILDREN) },
+          deadline,
+        );
+        if (!more.ok) {
+          console.error("notion transcript append failed", sid, more.status, await notionErrorCode(more, deadline));
+          break;
+        }
       }
+    } catch (e: any) {
+      // The page exists. Only the rest of the transcript is missing.
+      console.error("notion transcript append failed", sid, e?.name === "AbortError" || e?.name === "TimeoutError" ? "timeout" : "error");
     }
     return true;
   } catch (e: any) {
-    console.error("notion lead failed", sid, e?.name === "AbortError" ? "timeout" : e?.message || e);
+    console.error("notion lead failed", sid, e?.name === "AbortError" || e?.name === "TimeoutError" ? "timeout" : "error");
     return false;
   } finally {
     st.notionSending = false;

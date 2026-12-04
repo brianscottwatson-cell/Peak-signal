@@ -57,7 +57,8 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     notionHits.push({ url, method: String(init?.method), headers, body: JSON.parse(String(init?.body || "{}")) });
     if (notionThrows) throw new Error("network down");
     const status = init?.method === "PATCH" ? notionAppendStatus : notionCreateStatus;
-    return new Response(status < 300 ? JSON.stringify({ id: "page-123" }) : JSON.stringify({ code: "x" }), {
+    const fail = { object: "error", status, code: "validation_error", message: "REPLY-BODY-TEXT-MUST-NOT-BE-LOGGED" };
+    return new Response(JSON.stringify(status < 300 ? { id: "page-123" } : fail), {
       status,
       headers: { "Content-Type": "application/json" },
     });
@@ -279,18 +280,79 @@ function realCall(sid: string, extra: Record<string, unknown> = {}) {
   await hangup("CArecover");
   assert(pages().length === 1 && emails.length === 1, "next call after failures still works");
 
-  // timeout: a Notion that never answers resolves false and does not hang
-  const realFetchNow = globalThis.fetch;
-  globalThis.fetch = (_u: RequestInfo | URL, init?: RequestInit) =>
-    new Promise<Response>((_res, rej) => {
-      init?.signal?.addEventListener("abort", () => rej(Object.assign(new Error("aborted"), { name: "AbortError" })));
+  // A failed write logs the status and Notion's error code, never the reply body text.
+  {
+    reset();
+    enableNotion();
+    notionCreateStatus = 400;
+    const errors: string[] = [];
+    const realError = console.error;
+    console.error = (...a: unknown[]) => { errors.push(a.map(String).join(" ")); };
+    realCall("CAlogged");
+    await hangup("CAlogged");
+    console.error = realError;
+    const line = errors.find((l) => l.includes("notion lead failed")) || "";
+    assert(line.includes("400") && line.includes("validation_error"), `failure log: ${line}`);
+    assert(!errors.some((l) => l.includes("REPLY-BODY-TEXT")), "reply body text was logged");
+  }
+}
+
+// 7b. One deadline covers the whole write: a hung fetch, a stalled reply body, a stalled append.
+{
+  const blank = (): any => ({ name: "T", business: "", businessType: "", site: "", need: "", timeline: "", email: "", summary: "", linkChannel: "", outcome: "", from: CALLER, turns: [] });
+  const stalledBody = (status: number) =>
+    new Response(new ReadableStream({ start() { /* headers arrive, the body never finishes */ } }), {
+      status,
+      headers: { "Content-Type": "application/json" },
     });
-  const st: any = { name: "T", business: "", businessType: "", site: "", need: "", timeline: "", email: "", summary: "", linkChannel: "", outcome: "", from: CALLER, turns: [] };
-  const started = Date.now();
-  const ok = await createNotionLead(st, CALLER, "CAtimeout", { timeoutMs: 50 });
+  const realFetchNow = globalThis.fetch;
+  const LIMIT = 100;
+  async function within(label: string, run: () => Promise<boolean>, expect: boolean, st: any) {
+    const started = Date.now();
+    let guard: ReturnType<typeof setTimeout> | undefined;
+    const ok = await Promise.race([
+      run(),
+      new Promise<never>((_r, reject) => {
+        guard = setTimeout(() => reject(new Error(`${label}: still running after the deadline`)), LIMIT + 1500);
+      }),
+    ]).finally(() => clearTimeout(guard));
+    const took = Date.now() - started;
+    assert(ok === expect, `${label}: result ${ok}`);
+    assert(took < LIMIT + 1500, `${label}: took ${took} ms`);
+    assert(st.notionSending === false, `${label}: notionSending left set`);
+  }
+  enableNotion();
+
+  // fetch never resolves (and ignores the abort signal)
+  globalThis.fetch = () => new Promise<Response>(() => {});
+  const hung = blank();
+  await within("hung fetch", () => createNotionLead(hung, CALLER, "CAhung1", { timeoutMs: LIMIT }), false, hung);
+  assert(hung.notionSaved !== true, "hung fetch is not saved");
+
+  // error status whose body never finishes: the error-code read must not hang
+  globalThis.fetch = async () => stalledBody(500);
+  const stalledError = blank();
+  await within("stalled error body", () => createNotionLead(stalledError, CALLER, "CAstall1", { timeoutMs: LIMIT }), false, stalledError);
+
+  // page created, but the reply body (page id) never finishes: the page exists, nothing hangs
+  globalThis.fetch = async () => stalledBody(200);
+  const stalledOk = blank();
+  await within("stalled success body", () => createNotionLead(stalledOk, CALLER, "CAstall2", { timeoutMs: LIMIT }), true, stalledOk);
+  assert(stalledOk.notionSaved === true, "a created page counts as saved");
+
+  // long transcript: create answers, the first append never answers
+  globalThis.fetch = async (_u: RequestInfo | URL, init?: RequestInit) =>
+    init?.method === "PATCH" ? new Promise<Response>(() => {}) : new Response(JSON.stringify({ id: "page-9" }), { status: 200 });
+  const stalledAppend = blank();
+  const long = Array.from({ length: 150 }, (_, i) => `[Caller]: line ${i}`).join("\n\n");
+  await within("stalled append", () => createNotionLead(stalledAppend, CALLER, "CAstall3", { timeoutMs: LIMIT, transcript: long }), true, stalledAppend);
+
+  // the flag clears, so a later write for a new call is not blocked
   globalThis.fetch = realFetchNow;
-  assert(ok === false && Date.now() - started < 2000, "timeout must resolve quickly");
-  assert(st.notionSaved !== true, "a timed-out write is not saved");
+  reset();
+  const after = blank();
+  assert((await createNotionLead(after, CALLER, "CAafter", { timeoutMs: LIMIT })) === true, "write after timeouts");
+  assert(pages().length === 1, "write after timeouts reached Notion");
 }
 
 // 8. Transcript chunking: blocks stay under the text limit, 100 children per request, nothing lost.
