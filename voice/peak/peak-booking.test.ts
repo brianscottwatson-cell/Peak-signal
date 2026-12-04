@@ -67,12 +67,22 @@ assert(JSON.parse(applyVoiceTool("CAold", "book_intro", {})).error, "book_intro 
 // 3. Summary payload. Every outbound fetch is captured; anything but Formspree fails the test.
 type Payload = Record<string, string>;
 const posts: Payload[] = [];
+const LEAD_EMAIL = "lead@example.com";
+// The caller may appear on a summary only after confirm_lead. Any earlier post that copies them is recorded here.
+let callerMayBeCopied = false;
+const earlyCopies: Payload[] = [];
+function copiesCaller(p: Payload): boolean {
+  const to = [...String(p._cc || "").split(","), p.email, p._replyto].map((s) => String(s || "").trim());
+  return to.includes(BOOK_EMAIL) || to.includes(LEAD_EMAIL);
+}
 const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = String(input);
   if (url.startsWith("http://127.0.0.1:")) return realFetch(input, init);
   if (url.includes("formspree.io")) {
-    posts.push(JSON.parse(String(init?.body || "{}")) as Payload);
+    const p = JSON.parse(String(init?.body || "{}")) as Payload;
+    posts.push(p);
+    if (copiesCaller(p) && !callerMayBeCopied) earlyCopies.push(p);
     return new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
   }
   throw new Error(`unexpected outbound fetch ${url}`);
@@ -151,6 +161,32 @@ for (const mode of [undefined, "agent"]) {
   assert(!toCaller(asked), `${tag} summary went to the caller ${JSON.stringify({ cc: asked._cc, email: asked.email })}`);
   assert(!/calendly/i.test(JSON.stringify(asked)), `${tag} summary carries a Calendly link`);
 }
+
+// 4. note_booking_request itself never posts to Formspree (or anywhere), and the caller is never
+// copied before confirm_lead, even when their email is already known.
+const tick = () => new Promise((r) => setTimeout(r, 50));
+for (const mode of [undefined, "agent"]) {
+  const tag = mode ?? "legacy";
+  if (mode === undefined) delete process.env.PEAK_VOICE_MODE;
+  else process.env.PEAK_VOICE_MODE = mode;
+  const sid = `CAnopost${tag}`;
+  await post("/api/voice", { CallSid: sid, From: CALLER, To: "+15555550100", Called: "+15555550100" });
+  applyVoiceTool(sid, "log_qualification", { name: "Ada", business: "Example Shop", need: "AI help", email: LEAD_EMAIL });
+  recordCallerUtterance(sid, "Can we set up a meeting?");
+  const before = posts.length;
+  const r = JSON.parse(applyVoiceTool(sid, "note_booking_request", { email: LEAD_EMAIL, read_back_confirmed: true }));
+  assert(r.ok === true, `${tag} ${JSON.stringify(r)}`);
+  await tick();
+  assert(posts.length === before, `${tag} note_booking_request posted ${posts.length - before} time(s) to Formspree`);
+  assert(earlyCopies.length === 0, `${tag} caller copied before confirm_lead: ${JSON.stringify(earlyCopies[0])}`);
+  callerMayBeCopied = true;
+  applyVoiceTool(sid, "confirm_lead", { name: "Ada", business: "Example Shop", need: "AI help", summary: "Ada wants AI help.", email: LEAD_EMAIL });
+  await post("/api/voice/status", { CallSid: sid, From: CALLER, CallStatus: "completed" });
+  callerMayBeCopied = false;
+  assert(posts.length === before + 1, `${tag} summary count ${posts.length - before}`);
+  assert(!/calendly/i.test(JSON.stringify(posts[posts.length - 1])), `${tag} summary to the caller has a Calendly link`);
+}
+assert(earlyCopies.length === 0, `caller copied before confirm_lead: ${JSON.stringify(earlyCopies[0])}`);
 
 server.close();
 console.log("peak-booking.test.ts ok");

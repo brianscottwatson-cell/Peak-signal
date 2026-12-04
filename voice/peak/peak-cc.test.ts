@@ -106,6 +106,12 @@ async function unconfirmed(sid: string, tool: string, args: Record<string, unkno
   assert(!copied(mail[0]), `${tool} copied the caller ${JSON.stringify(mail[0])}`);
 }
 
+{
+  const contact = JSON.parse(applyVoiceTool("CAcontacturl", "send_contact", {}));
+  assert(contact.contact === "https://getpeaksignal.com/contact", `send_contact url ${contact.contact}`);
+}
+const voiceSource = (await import("node:fs")).readFileSync(join(here, "../voice-ara.ts"), "utf8");
+assert(!voiceSource.includes("peak-signal.replit.app/contact"), "old replit contact URL still in voice-ara.ts");
 await unconfirmed("CAcontact", "send_contact", { email: LEAD });
 await unconfirmed("CAbooking", "note_booking_request", { email: LEAD, read_back_confirmed: true });
 

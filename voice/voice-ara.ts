@@ -822,7 +822,7 @@ function handleTool(st: CallState, name: string, args: Record<string, any>): str
   if (name === "send_contact") {
     applyLead(st, args);
     st.outcome = "form sent";
-    return JSON.stringify({ ok: true, contact: "https://peak-signal.replit.app/contact" });
+    return JSON.stringify({ ok: true, contact: "https://getpeaksignal.com/contact" });
   }
   if (name === "request_callback") {
     applyLead(st, args);
