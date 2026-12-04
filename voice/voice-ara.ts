@@ -39,10 +39,9 @@ const BASE = process.env.PUBLIC_BASE_URL || "https://peak-signal.replit.app";
 const HOSTNAME = (process.env.HOSTNAME || "peak-signal.replit.app").replace(/^https?:\/\//, "");
 const FORMSPREE = "https://formspree.io/f/mgobgrlr";
 const XAI_URL = process.env.XAI_REALTIME_URL || "wss://api.x.ai/v1/realtime?model=grok-voice-latest";
-const GREET = "Hey, this is your business assessment for Peak Signal. I've got five short questions so we can map where the leverage is. Ready?";
-const NOTICE = "This call may be recorded.";
 const NAME_ASK = "First — what's your name and your business?";
-const SPOKEN = NOTICE + " " + GREET + " " + NAME_ASK;
+/** Same opening as PEAK_GREETING. The spoken recording notice was removed at Brian's request. */
+const SPOKEN = PEAK_GREETING;
 
 type CallState = {
   name: string;

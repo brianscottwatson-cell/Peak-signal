@@ -29,9 +29,6 @@ function assert(cond: unknown, msg: string) {
   if (!cond) throw new Error(msg);
 }
 
-const EXISTING_GREETING =
-  "This call may be recorded. Hey, this is your business assessment for Peak Signal. I've got five short questions so we can map where the leverage is. Ready? First — what's your name and your business?";
-
 const CALLER = "+15551234567";
 const FORWARD_TO = "+15555550100";
 const PEAK_NUMBER = "+19706605088";
@@ -97,8 +94,13 @@ function inbound(sid: string, extra: Record<string, string> = {}): Record<string
 
 delete process.env.PEAK_VOICE_MODE;
 const off = inboundVoice();
-assert(off.greeting === EXISTING_GREETING, off.greeting);
+assert(off.greeting === PEAK_OPENING, off.greeting);
 assert(off.instructions === araPrompt, "legacy instructions are not ara-prompt.md");
+assert(off.instructions.includes(PEAK_OPENING), "legacy prompt dropped the opening");
+assert(
+  !/this call (may be|is being|is) recorded/i.test(off.instructions),
+  "legacy instructions still include a recording disclosure",
+);
 assert(off.voice === "ara", off.voice);
 assert(off.peak === false, "legacy should not be the peak persona");
 
@@ -106,7 +108,7 @@ const legacyXml = await post("/api/voice", inbound("CAlegacy"));
 assert(legacyXml === streamTwiml("CAlegacy"), legacyXml);
 
 process.env.PEAK_VOICE_MODE = "nope";
-assert(inboundVoice().greeting === EXISTING_GREETING, "invalid mode stays legacy");
+assert(inboundVoice().greeting === PEAK_OPENING, "invalid mode stays legacy");
 const invalidXml = await post("/api/voice", inbound("CAinvalid"));
 assert(invalidXml === streamTwiml("CAinvalid"), invalidXml);
 
@@ -253,6 +255,16 @@ emails.length = 0;
 await post("/api/voice/status", { CallSid: "CAearly", From: CALLER, CallStatus: "completed" });
 assert(emails.length === 1, `early hangup emails ${emails.length}`);
 assert(emails[0].message.includes("caller hung up"), emails[0].message);
+
+const modeSaved = process.env.PEAK_VOICE_MODE;
+for (const mode of [undefined, "legacy", "nope", "agent", "forward_then_agent"]) {
+  if (mode === undefined) delete process.env.PEAK_VOICE_MODE;
+  else process.env.PEAK_VOICE_MODE = mode;
+  const opening = inboundVoice().greeting;
+  assert(opening === PEAK_OPENING, `${mode ?? "unset"} opening: ${opening}`);
+}
+if (modeSaved === undefined) delete process.env.PEAK_VOICE_MODE;
+else process.env.PEAK_VOICE_MODE = modeSaved;
 
 server.close();
 console.log("peak-voice.test.ts ok");
