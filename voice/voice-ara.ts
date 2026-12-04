@@ -30,6 +30,7 @@ import {
   screenGatherTwiml,
 } from "./peak/peak-forward";
 import { attachPeakOutboundStream, peakOutboundRouter } from "./peak/peak-outbound";
+import { createNotionLead, normalizeWebsite } from "./peak/notion-lead";
 import { installBrotliMitigation, rejectBrotliContentEncoding, SAFE_ACCEPT_ENCODING } from "./brotli-guard";
 
 installBrotliMitigation(typeof __filename === "string" ? __filename : undefined);
@@ -69,6 +70,12 @@ type CallState = {
   humanAccepted: boolean;
   forwardOutcome: "" | "answered" | "agent" | "hungup";
   forwardReason: string;
+  /** Call start (first webhook), used for the Notion call time. */
+  startedAt: number;
+  /** A Notion lead page exists for this call SID. */
+  notionSaved: boolean;
+  /** A Notion write is in flight. */
+  notionSending: boolean;
 };
 const calls = new Map<string, CallState>();
 
@@ -97,6 +104,9 @@ function state(sid: string): CallState {
       humanAccepted: false,
       forwardOutcome: "",
       forwardReason: "",
+      startedAt: Date.now(),
+      notionSaved: false,
+      notionSending: false,
     });
   }
   return calls.get(sid)!;
@@ -125,6 +135,11 @@ export function inboundVoice(): { greeting: string; instructions: string; voice:
   };
 }
 
+const WEBSITE_PROP = {
+  type: "string",
+  description: "The business website as a plain domain or address, for example example.com. Leave it out if they have none. Never guess one.",
+};
+
 const peakTools = [
   {
     type: "function",
@@ -136,6 +151,7 @@ const peakTools = [
         name: { type: "string" },
         business: { type: "string" },
         business_type: { type: "string" },
+        website: WEBSITE_PROP,
         need: { type: "string" },
         timeline: { type: "string" },
         phone: { type: "string" },
@@ -166,6 +182,7 @@ const peakTools = [
         name: { type: "string" },
         business: { type: "string" },
         business_type: { type: "string" },
+        website: WEBSITE_PROP,
         need: { type: "string" },
         timeline: { type: "string" },
         phone: { type: "string" },
@@ -382,10 +399,29 @@ async function ghPut(repo: string, path: string, content: string, message: strin
   }
 }
 
+/** A caller to follow up with: they spoke, left identity plus need, or have a dialable caller id. */
+function leadExists(st: CallState, from: string): boolean {
+  const hasCaller = (st.turns || []).some((x) => x.role === "caller" && x.text.trim());
+  const identity = !!(st.name || "").trim() || !!(st.business || "").trim();
+  const substance = !!(st.need || "").trim() || !!(st.summary || "").trim();
+  return hasCaller || (identity && substance) || knownCallerId(from || st.from);
+}
+
+/** One Notion page per call SID. Brian taking the call himself is not a lead. */
+async function saveNotionLead(st: CallState, from: string, sid: string): Promise<void> {
+  if (st.humanAccepted || st.forwardOutcome === "answered") return;
+  try {
+    await createNotionLead(st, from || st.from, sid, { summary: cleanSummary(st), transcript: formatTurns(st) });
+  } catch (e: any) {
+    console.error("notion lead failed", sid, e?.message || e);
+  }
+}
+
 async function fileAssessment(st: CallState, fromNumber: string, sid: string) {
   const notify = shouldNotify(st);
   console.log("hangup", sid, "notify", notify, "token", !!process.env.GITHUB_TOKEN, "turns", (st.turns || []).length, "name", st.name, "business", st.business);
   const emailOk = await emailBrian(st, fromNumber);
+  if (notify) await saveNotionLead(st, fromNumber, sid);
   if (!notify) {
     console.log("hangup skip github — empty or already sent", sid);
     return;
@@ -439,6 +475,7 @@ function peakCallSummary(st: CallState, from: string): string {
     `Timeline: ${st.timeline || "(not given)"}`,
     `Callback: ${from || st.from || "(unknown)"}`,
     `Email: ${isEmail(st.email) ? st.email.trim() : "(not given)"}`,
+    `Website: ${st.site || "(not given)"}`,
     ...bookingLines(st),
   );
   if ((st.summary || "").trim()) lines.push("", st.summary.trim());
@@ -519,6 +556,10 @@ function applyLead(st: CallState, args: Record<string, any>) {
   if (args.name) st.name = String(args.name).trim();
   if (args.business) st.business = String(args.business).trim();
   if (args.site) st.site = String(args.site).trim();
+  if (args.website) {
+    const website = normalizeWebsite(String(args.website));
+    if (website) st.site = website;
+  }
   if (args.need) st.need = String(args.need).trim();
   if (args.email && isEmail(String(args.email))) st.email = String(args.email).trim();
   if (args.phone && String(args.phone).trim()) st.from = String(args.phone).trim();
@@ -680,6 +721,7 @@ voiceAraRouter.post("/after-dial", async (req: Request, res: Response) => {
   if (decision.email === "answered" || decision.email === "hungup") {
     await sendForwardLine(st, st.from);
   }
+  if (decision.email === "hungup" && leadExists(st, st.from)) await saveNotionLead(st, st.from, sid);
   if (decision.twiml === "hangup") {
     res.type("text/xml").send(hangupTwiml());
     return;
@@ -702,8 +744,10 @@ voiceAraRouter.post("/status", async (req: Request, res: Response) => {
       if (peakVoiceMode() === "forward_then_agent") {
         if (!st.forwardOutcome) st.forwardOutcome = "hungup";
         await sendForwardLine(st, from);
+        if (leadExists(st, from)) await saveNotionLead(st, from, sid);
       } else if (knownCallerId(from)) {
         await emailBrian(st, from);
+        await saveNotionLead(st, from, sid);
       }
     }
   }
