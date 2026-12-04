@@ -200,6 +200,20 @@ function isEmail(s: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((s || "").trim());
 }
 
+
+/** Extra Formspree CC list from PEAK_SUMMARY_CC (comma-separated). Invalid or empty entries are dropped. */
+export function peakSummaryCc(env: NodeJS.ProcessEnv = process.env): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const part of String(env.PEAK_SUMMARY_CC || "").split(",")) {
+    const email = part.trim();
+    if (!isEmail(email) || seen.has(email.toLowerCase())) continue;
+    seen.add(email.toLowerCase());
+    out.push(email);
+  }
+  return out;
+}
+
 function cleanSummary(st: CallState): string {
   if ((st.summary || "").trim()) return st.summary.trim();
   const parts: string[] = [];
@@ -451,14 +465,16 @@ async function sendForwardLine(st: CallState, fromNumber: string): Promise<void>
   const from = fromNumber || st.from || "";
   const line = forwardSummaryLine({ from, email: st.forwardOutcome, reason: st.forwardReason });
   try {
-    await postPeakForm({
+    const forwardPayload: Record<string, string> = {
       _subject: `Peak Signal call — ${from || "inbound"}`,
       message: line,
       phone: from,
       interest: "inbound-voice",
-      _cc: "brianscottwatson@gmail.com",
       name: "Brian at Peak Signal",
-    });
+    };
+    const forwardCc = peakSummaryCc();
+    if (forwardCc.length) forwardPayload._cc = forwardCc.join(",");
+    await postPeakForm(forwardPayload);
     st.emailed = true;
   } catch (e: any) {
     console.error("formspree failed", e?.message || e);
@@ -476,18 +492,18 @@ async function emailBrian(st: CallState, fromNumber: string): Promise<boolean> {
   const from = fromNumber || st.from || "";
   const leadName = (st.name || "").trim();
   const body = peakCallSummary(st, from);
-  const ccs = ["brianscottwatson@gmail.com"];
-  // The caller is never a recipient. The booking email is never copied.
+  // Extra copies come only from PEAK_SUMMARY_CC. The caller is never a recipient.
   const payload: Record<string, string> = {
     _subject: `Peak Signal call — ${leadName || st.business || "inbound"}`,
     message: body,
     phone: from,
     interest: "inbound-voice",
-    _cc: ccs.join(","),
     name: "Brian at Peak Signal",
     booking_requested: st.bookingRequested ? "yes" : "no",
     booking_email: st.bookingRequested ? st.bookingEmail : "",
   };
+  const ccs = peakSummaryCc();
+  if (ccs.length) payload._cc = ccs.join(",");
   try {
     await postPeakForm(payload);
     st.emailed = true;
