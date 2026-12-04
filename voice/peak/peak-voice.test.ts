@@ -39,7 +39,7 @@ const { voiceAraRouter, inboundVoice, recordCallerUtterance } = await import("..
 const { PEAK_GREETING, PEAK_INSTRUCTIONS } = await import("./peak-prompt.ts");
 
 const PEAK_OPENING =
-  "Thank you for calling Peak Signal. Sorry, we missed you. If you have any questions, let me know how I can help. Otherwise, let us know what you're looking for and our team will get back to you shortly.";
+  "Thank you for calling Peak Signal. Sorry, we missed you. If you have any questions, let me know how I can help. Otherwise, let me know what you're looking for and our team will get back to you shortly.";
 
 assert(PEAK_GREETING === PEAK_OPENING, PEAK_GREETING);
 
