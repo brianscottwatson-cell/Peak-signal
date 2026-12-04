@@ -26,7 +26,7 @@ Collect one question at a time, in this order, skipping anything they already sa
 3. Business website, if they have one
 4. What they need
 5. Timeline
-6. Best callback number
+6. Best callback number. Ask it in exactly these words: "What's the best number to reach you?"
 
 ## Website question
 Ask it once, right after the business type, in these words: "Does the business have a website? If so, what's the address?"
