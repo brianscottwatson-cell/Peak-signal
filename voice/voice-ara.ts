@@ -60,8 +60,6 @@ type CallState = {
   /** Summary post already started. Stays set after a non-2xx so this status callback does not send again. */
   summaryAttempted: boolean;
   turns: { role: "agent" | "caller"; text: string; itemId?: string }[];
-  revenueMonth: number | null;
-  siteLookup: { url: string; sells: string; area: string; health: string };
   businessType: string;
   timeline: string;
   /** Caller asked to book. Brian sends the link himself after approval; nothing goes to the caller. */
@@ -92,8 +90,6 @@ function state(sid: string): CallState {
       emailSending: false,
       summaryAttempted: false,
       turns: [],
-      revenueMonth: null,
-      siteLookup: { url: "", sells: "", area: "", health: "" },
       businessType: "",
       timeline: "",
       bookingRequested: false,
@@ -112,11 +108,11 @@ function loadInstructions(): string {
     const dir = typeof __dirname !== "undefined" ? __dirname : join(process.cwd(), "voice");
     return readFileSync(join(dir, "ara-prompt.md"), "utf8");
   } catch {
-    return "You are Peak Signal's line. Ask five questions in order, then wrap. No pitch. No dollar amounts. No Pax8 or Loc8.";
+    return "You are Peak Signal's line. Collect name, business, need, and a best number or email, then say our team will get back to them shortly. No pitch. No dollar amounts. No Pax8 or Loc8.";
   }
 }
 
-/** What the media-stream session loads. Legacy keeps the assessment agent. */
+/** What the media-stream session loads. Every inbound mode uses the same three jobs. */
 export function inboundVoice(): { greeting: string; instructions: string; voice: string; peak: boolean } {
   if (!peakPersonaOn()) {
     return { greeting: SPOKEN, instructions: loadInstructions(), voice: "ara", peak: false };
@@ -128,93 +124,6 @@ export function inboundVoice(): { greeting: string; instructions: string; voice:
     peak: true,
   };
 }
-
-const tools = [
-  { type: "web_search" },
-  {
-    type: "function",
-    name: "log_qualification",
-    description: "Save caller name, business, site, and need as you learn them. Call often.",
-    parameters: {
-      type: "object",
-      properties: {
-        name: { type: "string" },
-        business: { type: "string" },
-        site: { type: "string" },
-        need: { type: "string" },
-        email: { type: "string" },
-        revenue_month: { type: "number", description: "Caller's stated monthly revenue or good-month number in USD. Only if they said it." },
-      },
-    },
-  },
-  {
-    type: "function",
-    name: "note_site_lookup",
-    description: "Save live site lookup after name/business. health is current, stale, broken, or unreachable.",
-    parameters: {
-      type: "object",
-      properties: {
-        url: { type: "string" },
-        sells: { type: "string" },
-        area: { type: "string" },
-        health: { type: "string", enum: ["current", "stale", "broken", "unreachable"] },
-      },
-      required: ["health"],
-    },
-  },
-  {
-    type: "function",
-    name: "confirm_lead",
-    description: "Call AFTER you read back name, business, site, need, and callback number and the caller confirmed. Never call with empty name and empty business. summary must be a clean 3-6 sentence recap, not raw speech-to-text.",
-    parameters: {
-      type: "object",
-      properties: {
-        name: { type: "string" },
-        business: { type: "string" },
-        site: { type: "string" },
-        need: { type: "string" },
-        phone: { type: "string" },
-        email: { type: "string" },
-        summary: { type: "string" },
-        revenue_month: { type: "number", description: "Stated monthly revenue in USD, only if they said it." },
-      },
-      required: ["name", "need", "summary"],
-    },
-  },
-  {
-    type: "function",
-    name: "note_booking_request",
-    description: "Only when the caller asks to book a meeting or set something up. Pass the email you read back and they confirmed. Records the request for the team. Sends nothing to the caller.",
-    parameters: {
-      type: "object",
-      properties: {
-        email: { type: "string" },
-        read_back_confirmed: { type: "boolean", description: "true only after you read the email back and the caller said it is right." },
-      },
-      required: ["email", "read_back_confirmed"],
-    },
-  },
-  {
-    type: "function",
-    name: "send_contact",
-    description: "Caller wants the contact form URL. Call only after confirm_lead.",
-    parameters: { type: "object", properties: { email: { type: "string" } } },
-  },
-  {
-    type: "function",
-    name: "request_callback",
-    description: "Have Brian call back. Collect a window. Call only after confirm_lead.",
-    parameters: {
-      type: "object",
-      properties: {
-        name: { type: "string" },
-        window: { type: "string" },
-        reason: { type: "string" },
-      },
-      required: ["window"],
-    },
-  },
-];
 
 const peakTools = [
   {
@@ -282,9 +191,9 @@ const peakTools = [
   },
 ];
 
-/** Tools the inbound agent gets. Exported so tests check what is exposed. */
-export function inboundTools(peak: boolean) {
-  return peak ? peakTools : tools;
+/** Tools the inbound agent gets in every mode. Exported so tests check what is exposed. */
+export function inboundTools(_peak?: boolean) {
+  return peakTools;
 }
 
 function isEmail(s: string): boolean {
@@ -300,7 +209,6 @@ function cleanSummary(st: CallState): string {
   if (st.need) parts.push(`They need ${st.need}.`);
   if (st.callbackWindow) parts.push(`Callback window: ${st.callbackWindow}.`);
   if (st.bookingRequested) parts.push("They asked to book a time.");
-  if (st.outcome === "form sent") parts.push("They asked for the contact form.");
   if (st.outcome === "callback") parts.push("They asked Brian to call back.");
   return parts.join(" ");
 }
@@ -375,104 +283,6 @@ function pushTurn(st: CallState, role: "agent" | "caller", text: string, itemId?
   turns.push({ role, text: trimmed, itemId });
 }
 
-function roundNearest500(n: number): number {
-  return Math.round(n / 500) * 500;
-}
-
-function parseMonthlyRevenue(st: CallState): number | null {
-  if (st.revenueMonth && st.revenueMonth > 0) return st.revenueMonth;
-  const blob = [st.summary, st.need, ...(st.turns || []).map((x) => x.text)].join(" ");
-  const ctx = /(?:month|monthly|revenue|goal|take.?home|gross|sales)/i;
-  if (!ctx.test(blob)) return null;
-  const m = blob.match(/\$\s*([\d,]+(?:\.\d+)?)\s*(k|thousand|m|million)?/i)
-    || blob.match(/([\d,]+(?:\.\d+)?)\s*(k|thousand)\s*(?:a month|per month|\/mo|monthly)/i);
-  if (!m) return null;
-  let n = Number(String(m[1]).replace(/,/g, ""));
-  if (!Number.isFinite(n) || n <= 0) return null;
-  if (n >= 1900 && n <= 2100) return null;
-  const unit = (m[2] || "").toLowerCase();
-  if (unit === "k" || unit === "thousand") n *= 1000;
-  if (unit === "m" || unit === "million") n *= 1_000_000;
-  if (n < 1000 || n > 10_000_000) return null;
-  return n;
-}
-
-function estimateLines(st: CallState): { pilot: string; retainer: string; valueShare: string } {
-  const monthly = parseMonthlyRevenue(st);
-  const workflow = st.need || "the named workflow";
-  if (!monthly) {
-    return {
-      pilot: "needs baseline",
-      retainer: "needs baseline",
-      valueShare: `20% of measured lift on ${workflow} — needs baseline`,
-    };
-  }
-  const pilot = roundNearest500(monthly / 12);
-  return {
-    pilot: `$${pilot.toLocaleString("en-US")} (scoped to ${workflow})`,
-    retainer: `$${(pilot * 2).toLocaleString("en-US")}/mo`,
-    valueShare: `20% of measured lift on ${workflow}`,
-  };
-}
-
-function siteLookupLines(st: CallState): string[] {
-  const s = st.siteLookup || { url: "", sells: "", area: "", health: "" };
-  return [
-    `## Site lookup`,
-    `- **URL:** ${s.url || st.site || "(not fetched)"}`,
-    `- **Sells/services:** ${s.sells || "(not fetched)"}`,
-    `- **Service area:** ${s.area || "(not fetched)"}`,
-    `- **Site health:** ${s.health || "unreachable"}`,
-  ];
-}
-
-function buildRecap(st: CallState): string {
-  const who = st.name || st.business || "there";
-  const biz = st.business || who;
-  const est = estimateLines(st);
-  const tools = st.site || "(none named)";
-  const want = st.need || cleanSummary(st) || "(not named)";
-  const site = st.siteLookup || { url: "", sells: "", area: "", health: "" };
-  const baseline = parseMonthlyRevenue(st);
-  const baselineLine = baseline
-    ? `About $${baseline.toLocaleString("en-US")} a month.`
-    : "Needs baseline — no dollar or volume number on the call, so no bid yet.";
-  return [
-    "Peak Signal",
-    "Brian at Peak Signal",
-    "getpeaksignal.com  ·  970-660-5088",
-    "",
-    `Assessment recap for ${who}`,
-    biz !== who ? `Business: ${biz}` : "",
-    `Date: ${new Date().toISOString().slice(0, 10)}`,
-    "",
-    "What you want",
-    want,
-    "",
-    "Tools you named",
-    tools,
-    "",
-    "How Peak might integrate",
-    site.sells
-      ? `Your site (${site.url || st.site || "unlisted"}) looks ${site.health || "unchecked"}. Peak would start with the workflow you named — ${st.need || "the hours-eater"} — and wire it into the tools you already use.`
-      : `Peak would start with the workflow you named — ${st.need || "the hours-eater"} — and wire it into the systems you already run. Site lookup: ${site.health || "not fetched"}.`,
-    "",
-    "The service you're asking for",
-    st.need ? `Help with: ${st.need}.` : "A scoped map of where the leverage is, then a pilot if the baseline is clear.",
-    "",
-    "Baseline",
-    baselineLine,
-    "",
-    "Draft numbers (only if a baseline exists)",
-    `Pilot: ${est.pilot}`,
-    `Retainer floor: ${est.retainer}`,
-    `Value-share: ${est.valueShare}`,
-    "",
-    "— Brian at Peak Signal",
-    "",
-  ].filter((line) => line !== undefined).join("\n");
-}
-
 function isEchoOf(caller: string, agent: string): boolean {
   const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
   const c = norm(caller);
@@ -500,52 +310,14 @@ function buildTranscript(st: CallState, fromNumber: string): string {
   return [
     `# Call Transcript — ${who}`,
     `**Date:** ${new Date().toISOString().slice(0, 10)}`,
-    `**Agent:** Peak Signal Voice Intake Assessment Agent`,
+    `**Agent:** Peak Signal Voice Intake Agent`,
     `**Number:** ${fromNumber || st.from || ""}`,
     "",
     "## Full conversation",
     formatTurns(st),
     "",
-    "## Recap (derived from transcript)",
-    cleanSummary(st) || "(no recap)",
-    "",
-    ...siteLookupLines(st),
-    "",
     "---",
     "*Dual-speaker transcript from the live voice stream. No audio file stored. No credentials.*",
-    "",
-  ].join("\n");
-}
-
-function buildScorecard(st: CallState): string {
-  const who = st.name || st.business || "Unknown caller";
-  const est = estimateLines(st);
-  return [
-    "# Peak Signal — Intake Scorecard",
-    `**Client:** ${who}`,
-    `**Date:** ${new Date().toISOString().slice(0, 10)}`,
-    "**Call length:** unknown",
-    "",
-    "## Leverage Map",
-    `- **Primary workflow to mechanize first:** ${st.need || "needs baseline"}`,
-    `- **Data to pull next:** ${st.siteLookup?.url || st.site || "needs baseline"}`,
-    `- **Single metric for value-share:** ${st.need || "needs baseline"}`,
-    "",
-    "## Auto-drafted Estimate",
-    `- **Pilot (flat fee):** ${est.pilot}`,
-    `- **Retainer floor:** ${est.retainer}`,
-    `- **Value-share:** ${est.valueShare}`,
-    "",
-    "## Notes from the five answers",
-    `1. ${st.business || "(not given)"}`,
-    `2. ${st.need || "(not given)"}`,
-    `3. ${st.summary || "(not given)"}`,
-    `4. ${st.site || st.siteLookup?.sells || "(not given)"}`,
-    `5. ${st.need || st.summary || "(not given)"}`,
-    "",
-    ...siteLookupLines(st),
-    "",
-    "— Peak Signal",
     "",
   ].join("\n");
 }
@@ -622,13 +394,9 @@ async function fileAssessment(st: CallState, fromNumber: string, sid: string) {
     slug = `call-${String(sid).slice(-8).toLowerCase()}`;
   }
   const transcript = buildTranscript(st, fromNumber);
-  const scorecard = buildScorecard(st);
-  const recap = buildRecap(st);
   const msg = `Peak Signal intake write-back for ${slug}`;
   const tOk = await ghPut("brain", `clients/${slug}/transcript.md`, transcript, msg);
-  const sOk = await ghPut("brain", `clients/${slug}/scorecard.md`, scorecard, msg);
-  const rOk = await ghPut("brain", `clients/${slug}/recap.md`, recap, msg);
-  console.log("hangup github", slug, "transcript", tOk, "scorecard", sOk, "recap", rOk);
+  console.log("hangup github", slug, "transcript", tOk);
 }
 
 /** Plain labels the call-overview routine reads. No link is sent to the caller. */
@@ -706,38 +474,12 @@ async function emailBrian(st: CallState, fromNumber: string): Promise<boolean> {
   st.emailSending = true;
   st.summaryAttempted = true;
   const from = fromNumber || st.from || "";
-  const leadEmail = isEmail(st.email) ? st.email.trim() : "";
   const leadName = (st.name || "").trim();
-  const outcome = st.outcome || "qualified";
-  const peakOn = peakPersonaOn();
-  const body = peakOn
-    ? peakCallSummary(st, from)
-    : [
-    buildRecap(st),
-    "",
-    "----- internal -----",
-    `From-line: Brian at Peak Signal`,
-    `Name: ${leadName || "(not given)"}`,
-    `Number: ${from || "(unknown)"}`,
-    `Outcome: ${outcome}`,
-    `Email: ${leadEmail || "(not given — recap not promised)"}`,
-    ...bookingLines(st),
-    "",
-    "===== TRANSCRIPT (final utterances only) =====",
-    formatTurns(st),
-    "",
-    "===== SCORECARD =====",
-    buildScorecard(st),
-  ].join("\n");
+  const body = peakCallSummary(st, from);
   const ccs = ["brianscottwatson@gmail.com"];
-  // CC the caller only after confirm_lead. log_qualification and
-  // send_contact may store an email earlier; that must not copy them on the
-  // hangup summary. The booking email is never copied.
-  if (leadEmail && st.confirmed) ccs.push(leadEmail);
+  // The caller is never a recipient. The booking email is never copied.
   const payload: Record<string, string> = {
-    _subject: peakOn
-      ? `Peak Signal call — ${leadName || st.business || "inbound"}`
-      : `Peak Signal Assessment — ${leadName || st.business || "inbound"}`,
+    _subject: `Peak Signal call — ${leadName || st.business || "inbound"}`,
     message: body,
     phone: from,
     interest: "inbound-voice",
@@ -746,10 +488,6 @@ async function emailBrian(st: CallState, fromNumber: string): Promise<boolean> {
     booking_requested: st.bookingRequested ? "yes" : "no",
     booking_email: st.bookingRequested ? st.bookingEmail : "",
   };
-  if (leadEmail && st.confirmed) {
-    payload.email = leadEmail;
-    payload._replyto = leadEmail;
-  }
   try {
     await postPeakForm(payload);
     st.emailed = true;
@@ -772,23 +510,11 @@ function applyLead(st: CallState, args: Record<string, any>) {
   if (args.window) st.callbackWindow = String(args.window).trim();
   if (args.business_type || args.businessType) st.businessType = String(args.business_type || args.businessType).trim();
   if (args.timeline) st.timeline = String(args.timeline).trim();
-  const rm = args.revenue_month ?? args.revenueMonth;
-  if (rm != null && Number.isFinite(Number(rm)) && Number(rm) > 0) st.revenueMonth = Number(rm);
 }
 
 function handleTool(st: CallState, name: string, args: Record<string, any>): string {
   if (name === "log_qualification") {
     applyLead(st, args);
-    return JSON.stringify({ ok: true });
-  }
-  if (name === "note_site_lookup") {
-    st.siteLookup = {
-      url: String(args.url || "").trim(),
-      sells: String(args.sells || "").trim(),
-      area: String(args.area || "").trim(),
-      health: String(args.health || "").trim() || "unreachable",
-    };
-    if (st.siteLookup.url && !st.site) st.site = st.siteLookup.url;
     return JSON.stringify({ ok: true });
   }
   if (name === "confirm_lead") {
@@ -818,11 +544,6 @@ function handleTool(st: CallState, name: string, args: Record<string, any>): str
     st.bookingRequested = true;
     st.bookingEmail = email;
     return JSON.stringify({ ok: true, say: "We'll email you a link to book a time.", sent_to_caller: false });
-  }
-  if (name === "send_contact") {
-    applyLead(st, args);
-    st.outcome = "form sent";
-    return JSON.stringify({ ok: true, contact: "https://getpeaksignal.com/contact" });
   }
   if (name === "request_callback") {
     applyLead(st, args);
