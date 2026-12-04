@@ -137,7 +137,7 @@ for (const banned of ["Colorado Hot Tub", "AI receptionist", "$", "Watson"]) {
 }
 assert(spoken.includes("Brian at Peak Signal"), "missing Brian at Peak Signal");
 assert(spoken.includes("https://getpeaksignal.com"), "missing site");
-assert(spoken.includes("https://calendly.com/hello-peaksignal/30min"), "missing calendly");
+assert(!/calendly/i.test(spoken), "peak persona still has a Calendly link");
 
 const agentXml = await post("/api/voice", inbound("CAagent"));
 assert(agentXml === streamTwiml("CAagent"), agentXml);
