@@ -8,7 +8,7 @@
 export const PEAK_VOICE_DEFAULT = "ara";
 
 export const PEAK_GREETING =
-  "Thank you for calling Peak Signal. Sorry, we missed you. If you have any questions, let me know how I can help. Otherwise, let us know what you're looking for and our team will get back to you shortly.";
+  "Thank you for calling Peak Signal. Sorry, we missed you. If you have any questions, let me know how I can help. Otherwise, let me know what you're looking for and our team will get back to you shortly.";
 
 export const PEAK_INSTRUCTIONS = `## Role
 You are the AI assistant for Peak Signal, an AI services company. This line answers 24/7. Warm, local, practical, concise. No corporate filler.
