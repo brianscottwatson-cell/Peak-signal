@@ -324,7 +324,8 @@ for (const [label, text] of prompts.slice(1)) {
   assert(text.includes(`"${CALLBACK_Q}"`), `${label} missing the callback question`);
   assert(!/callback number for brian/i.test(text), `${label} still asks for Brian's callback number`);
 }
-assert(araPrompt.includes("what's the best email?"), "legacy email follow-up changed");
+assert(araPrompt.includes("If they would rather be reached by email, ask for it and read it back."), "legacy email follow-up changed");
+assert(!/one-page Peak Signal recap|coloradahottubllc|movingmountainsdogtraining|web_search|note_site_lookup|five questions in order|Question three is the baseline/i.test(araPrompt), "legacy prompt still has the assessment, recap promise, or proof line");
 
 // Company description, word for word, in both inbound prompts. Old descriptors gone.
 const DESCRIPTION = "Peak Signal is an AI services company. We help our partners implement AI in a variety of ways.";

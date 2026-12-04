@@ -1,6 +1,6 @@
 /**
- * The hangup summary CCs the caller only after confirm_lead.
- * send_contact and note_booking_request must not bypass that.
+ * The hangup summary never copies the caller, in any mode, including after confirm_lead.
+ * note_booking_request must not post or copy them either.
  *
  * Run from the repo root:
  *   node --experimental-strip-types voice/peak/peak-cc.test.ts
@@ -106,13 +106,9 @@ async function unconfirmed(sid: string, tool: string, args: Record<string, unkno
   assert(!copied(mail[0]), `${tool} copied the caller ${JSON.stringify(mail[0])}`);
 }
 
-{
-  const contact = JSON.parse(applyVoiceTool("CAcontacturl", "send_contact", {}));
-  assert(contact.contact === "https://getpeaksignal.com/contact", `send_contact url ${contact.contact}`);
-}
 const voiceSource = (await import("node:fs")).readFileSync(join(here, "../voice-ara.ts"), "utf8");
 assert(!voiceSource.includes("peak-signal.replit.app/contact"), "old replit contact URL still in voice-ara.ts");
-await unconfirmed("CAcontact", "send_contact", { email: LEAD });
+assert(!/send_contact/.test(voiceSource), "send_contact still in voice-ara.ts");
 await unconfirmed("CAbooking", "note_booking_request", { email: LEAD, read_back_confirmed: true });
 
 const confirmed = "CAconfirm";
@@ -128,7 +124,8 @@ assert(confirmResult.ok === true, JSON.stringify(confirmResult));
 recordCallerUtterance(confirmed, "Yes, that is right.");
 sent = await hangup(confirmed);
 assert(sent.length === 1, `confirm emails ${sent.length}`);
-assert(copied(sent[0]), `confirmed caller was not copied ${JSON.stringify(sent[0])}`);
+assert(!copied(sent[0]), `confirmed caller was copied ${JSON.stringify(sent[0])}`);
+assert(!sent[0].email && !sent[0]._replyto, `confirmed payload still addresses the caller ${JSON.stringify(sent[0])}`);
 
 const rejected = "CAreject";
 await post("/api/voice", { CallSid: rejected, From: CALLER, To: "+15555550100", Called: "+15555550100" });
@@ -139,6 +136,26 @@ recordCallerUtterance(rejected, "Hello.");
 sent = await hangup(rejected);
 assert(sent.length === 1, `rejected confirm emails ${sent.length}`);
 assert(!copied(sent[0]), `rejected confirm copied the caller ${JSON.stringify(sent[0])}`);
+
+
+const modes = [undefined, "legacy", "agent", "forward_then_agent"] as const;
+for (const mode of modes) {
+  if (mode === undefined) delete process.env.PEAK_VOICE_MODE;
+  else process.env.PEAK_VOICE_MODE = mode;
+  const sid = `CAnever${mode ?? "unset"}`;
+  await post("/api/voice", { CallSid: sid, From: CALLER, To: "+15555550100", Called: "+15555550100" });
+  applyVoiceTool(sid, "log_qualification", { name: "Ada", business: "Example Shop", need: "A new site", email: LEAD });
+  applyVoiceTool(sid, "confirm_lead", { name: "Ada", business: "Example Shop", need: "A new site", summary: "Ada wants a new site.", email: LEAD });
+  recordCallerUtterance(sid, "Yes, that is right.");
+  const mail = await hangup(sid);
+  assert(mail.length === 1, `${mode ?? "unset"} emails ${mail.length}`);
+  assert(!copied(mail[0]), `${mode ?? "unset"} copied the caller ${JSON.stringify(mail[0])}`);
+  for (const post of mail) {
+    const fields = [post._cc, post.email, post._replyto].join(",");
+    assert(!fields.includes(LEAD), `${mode ?? "unset"} recipient fields ${fields}`);
+  }
+}
+delete process.env.PEAK_VOICE_MODE;
 
 await new Promise<void>((resolve, reject) => server.close((err) => (err ? reject(err) : resolve())));
 console.log("peak-cc.test.ts ok");
