@@ -2,15 +2,9 @@
 
 Each `##` heading is one public route. The heading is the route only, so `scripts/check-feature-map.mjs` can parse it.
 
-These routes come from `static-site/*.html`, `static-site/guides/*.html` (served at `/guides/<slug>`), `seo/landers/*.html`, the Express routers, and `vercel.json`. Vercel rewrites each route to the source file below. `/contact.html` and the other `.html` aliases are the same pages, not extra sections.
+The route list is `listPublicRoutes` in `scripts/public-html.mjs`; `.html` aliases are not extra sections. Nav links are the anchors in the header `<nav>` (or the lander header nav). CTAs are the button-style actions. A control that is both is listed in both places.
 
-`/sitemap.xml` and `/robots.txt` are not HTML pages. The Google Search Console verification file is served by the routers and is not a page, so it is not listed. Ops pages are not public marketing routes.
-
-Nav links are the anchors in the header `<nav>` (or the lander header nav). CTAs are the button-style actions. A control that is both is listed in both places.
-
-Every public page loads Google Analytics 4 (G-KKCMQKGMM3) with the standard gtag.js snippet in `<head>`, then the LinkedIn Insight Tag (partner 10477556, standard snippet) and the Cloudflare Web Analytics snippet before `</body>`. All three load for every visitor (no Do Not Track or Global Privacy Control skip). `scripts/check-public-links.mjs` fails if a public page file lacks the GA4 tag or the LinkedIn Insight Tag, or has either twice.
-
-`scripts/check-seo.mjs` checks the HTML pages in this map, except `/sitemap.xml` and `/robots.txt`. It runs in the guardrail workflow. After HTML entities and whitespace are normalized, `<title>` must equal `<h1 text> | Peak Signal`. A page that needs a different title is listed, with a comment, in `scripts/seo.config.json`. The homepage, about, contact, privacy, and terms titles are on that list. Each page also needs one `<h1>`, a meta description, a canonical link, and `og:title` and `twitter:title` equal to `<title>`. Every URL in `seo/sitemap.xml` must map to a file in the repo.
+Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do Not Track or Global Privacy Control skip; `scripts/check-public-links.mjs` enforces the tags.
 
 ## /
 

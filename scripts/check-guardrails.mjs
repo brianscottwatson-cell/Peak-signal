@@ -1,45 +1,12 @@
 #!/usr/bin/env node
 /**
- * Content guardrail for public HTML pages.
+ * Content guardrail for public pages and agent-facing files.
  *
- * Fails if a public page contains a banned term or retired product name,
- * a price that is not on the allowlist, more or fewer than one <h1>,
- * an empty title, or a missing meta description.
- * Also fails on a case-insensitive "Brian" in public HTML, llms files,
- * the catalog JSON, agents.md, and served JSON-LD. The one exact string in
- * brianAllowlist, "Brian at Peak Signal", is allowed only as the texting
- * from-line in privacy.html and terms.html. A separate, narrow exception
- * allows only "Brian Watson", "Pax8", and "loc8" inside the
- * "## About the owner" section of static-site/agents.md and
- * static-site/llms-full.txt. Those words in any other section or file
- * (including llms.txt), "Locate" anywhere, or any other Brian wording
- * still fail. In that owner section, "certified", "partner", "endorsed",
- * or "official" in the same sentence as Pax8 also fails, and Locate
- * still fails. Public HTML also fails on loc8, Locate, Avant,
- * SpaceX, SpaceXSI, and the retired number 970-201-1236 (including
- * common punctuated forms). SpaceX and SpaceXSI are exempted only on
- * static-site/grok.html, where existing body copy names SpaceXSI.
- * Public copy also fails if it calls the assessment free or paid, or
- * calls an engagement paid ("free assessment", "assessment is free",
- * "assessment itself is free", "paid assessment", "assessment is paid",
- * "paid engagement"), including when the words are split by a line
- * break, &nbsp;, or other whitespace. "Free scoping call" is allowed.
- * llms files, catalog.json, the sitemap, and static-site HTML also fail
- * when they name /openapi.json, /telecom/quote, or /api/telecom/quote-request
- * before that exact route is served, or when they contain "may not be live yet"
- * or "separate change".
- *
- * Each failure is one line:
- *   <file>:<line> [rule-id] message
- *
- * Usage:
  *   node scripts/check-guardrails.mjs [root]
  *
- * Prices: any "$" followed by a digit fails unless that exact token
- * ($52, $1,200, $49.00) is listed in scripts/guardrails.config.json
- * under priceAllowlist. An empty list allows nothing. A missing config
- * file is treated as an empty list. pagePriceAllowlist maps one page file
- * (repo path) to tokens allowed on that page only.
+ * Prints "<file>:<line> [rule-id] message" per failure. The rules are the
+ * constants below; scripts/guardrails.test.mjs is the spec. Prices and the
+ * texting from-line are allowlisted in scripts/guardrails.config.json.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -100,13 +67,11 @@ const FROM_LINE_FILES = new Set([
   "static-site/privacy.html",
   "static-site/terms.html",
 ]);
-// Narrow exception, Brian-approved: "Brian Watson", "Pax8", and "loc8"
-// only in this section of these two public files. See isAllowedBrian()
-// and checkBioTerms(). Locate is never allowed. Claim words next to
-// Pax8 (certified, partner, endorsed, official) also fail.
+// Owner-approved exception: "Brian Watson", "Pax8", and lowercase "loc8"
+// only in OWNER_SECTION_HEADING of OWNER_SECTION_FILES.
 const SPACEX_EXEMPT_FILES = new Set(["static-site/grok.html"]);
 const RETIRED_PHONE = /(?:\+1[\s.-]*)?(?:\(?970\)?[\s.-]*)201[\s.-]*1236/g;
-const PAX8_CLAIM_WORDS = /\b(certified|partner|endorsed|official)\b/gi;
+const PAX8_CLAIM_WORDS = /\b(endors\w*|certif\w*|partner\w*|official\w*|sponsor\w*|approv\w*|accredit\w*|affiliat\w*|backed)\b/gi;
 const OWNER_SECTION_HEADING = "About the owner";
 const OWNER_SECTION_FILES = new Set([
   "static-site/agents.md",
@@ -126,6 +91,8 @@ const WRITER_NOTES = [
 
 // Newlines and &nbsp; count as whitespace: the text is normalized first,
 // then this pattern is applied. "Free scoping call" does not match.
+// Public copy says "businesses", not "owner-run" (hyphen, space, or &nbsp;).
+const OWNER_RUN = /\bowner(?:\s|-|&nbsp;|&#160;)+run\b/gi;
 const ASSESSMENT_CLAIM = /free\s+assessment|assessment\s+(itself\s+)?is\s+(free|paid)|paid\s+(assessment|engagement)/gi;
 
 function main() {
@@ -140,6 +107,7 @@ function main() {
     checkFile(file, html, new Set([...allow, ...(pageAllow[file] ?? [])]), failures);
     checkBrian(file, html, brianAllow, failures);
     checkAssessmentClaims(file, html, failures);
+    checkOwnerRun(file, html, failures);
   }
 
   for (const file of extraPublicFiles(root)) {
@@ -149,6 +117,7 @@ function main() {
     checkOwnerPax8Claims(file, text, failures);
     checkRetiredPhone(file, text, failures);
     checkAssessmentClaims(file, text, failures);
+    checkOwnerRun(file, text, failures);
   }
 
   const served = servedRoutes(root);
@@ -427,6 +396,17 @@ function checkAssessmentClaims(file, text, failures) {
   }
 }
 
+function checkOwnerRun(file, text, failures) {
+  for (const hit of findAll(text, OWNER_RUN)) {
+    failures.push({
+      file,
+      line: lineAt(text, hit.index),
+      rule: "owner-run",
+      message: `'${hit.match}' is not public copy; say "businesses"`,
+    });
+  }
+}
+
 function extraPublicFiles(dir) {
 
   const extras = [
@@ -547,7 +527,7 @@ function checkBioTerms(file, text, failures) {
   const rules = [
     { re: /\bWatson\b/gi, allow: (i) => OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, i) && isWatsonInBrianWatson(text, i), message: "'Watson' is a banned term" },
     { re: /Pax8/gi, allow: (i) => OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, i), message: "banned vendor name" },
-    { re: /loc8/gi, allow: (i) => OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, i), message: "banned vendor name" },
+    { re: /loc8/gi, allow: (i) => text.startsWith("loc8", i) && OWNER_SECTION_FILES.has(file) && inAboutTheOwnerSection(text, i), message: "banned vendor name" },
     { re: /\bLocate\b/g, allow: () => false, message: "banned vendor name" },
     { re: /\bAvant\b/gi, allow: () => false, message: "banned vendor name" },
     { re: /\bSpaceXSI\b/gi, allow: () => false, message: "banned vendor name" },

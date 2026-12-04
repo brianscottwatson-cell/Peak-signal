@@ -7,7 +7,42 @@ import { spawnSync } from "node:child_process";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FORM = "https://formspree.io/f/mgobgrlr";
-const towns = ["idaho-springs", "silverthorne", "glenwood-springs", "rifle", "grand-junction", "delta"];
+// Every data file is a town; a new town is covered by every test below.
+const towns = readdirSync(join(root, "scripts/town-pages/data"))
+  .filter((n) => n.endsWith(".json"))
+  .map((n) => n.slice(0, -".json".length));
+
+test("the six launch towns are present", () => {
+  for (const key of ["idaho-springs", "silverthorne", "glenwood-springs", "rifle", "grand-junction", "delta"]) {
+    assert.ok(towns.includes(key), key);
+  }
+});
+
+// Replaces the "then add the sitemap, vercel.json, router, ..." checklist that
+// used to live in scripts/town-pages/build.mjs: a town is not done until each
+// of these files names its route.
+test("every town data file is wired into sitemap, router, vercel.json, links, feature map, llms and the publish manifest", () => {
+  const files = {
+    "seo/sitemap.xml": (r) => `https://getpeaksignal.com${r}</loc>`,
+    "seo/seo-landers-router.ts": (r) => `"${r}"`,
+    "vercel.json": (r) => `"source": "${r}.html", "destination": "${r}"`,
+    "scripts/check-public-links.mjs": (r) => `"${r}"`,
+    "FEATURE_MAP.md": (r) => `## ${r}\n`,
+    "static-site/llms.txt": (r) => `https://getpeaksignal.com${r})`,
+  };
+  const missing = [];
+  for (const key of towns) {
+    const route = `/ai-automation-${key}-colorado`;
+    for (const [file, needle] of Object.entries(files)) {
+      if (!readFileSync(join(root, file), "utf8").includes(needle(route))) missing.push(`${file} lacks ${route}`);
+    }
+  }
+  const list = spawnSync(process.execPath, [join(root, "scripts/replit-publish-manifest.mjs"), "--list"], { encoding: "utf8" }).stdout;
+  for (const key of towns) {
+    if (!list.includes(`seo/landers/ai-automation-${key}-colorado.html`)) missing.push(`publish manifest lacks ${key}`);
+  }
+  assert.deepEqual(missing, []);
+});
 
 function page(name) {
   return readFileSync(join(root, "seo/landers", `ai-automation-${name}-colorado.html`), "utf8");
@@ -78,7 +113,7 @@ test("grok keeps a single book_setup_call_click handler tagged town grok, plus t
   assert.match(html, /town: "grok"/);
   assert.match(html, /lintrk\("track", \{ conversion_id: Number\(liConversion\) \}/);
   assert.match(html, /content="30849396"/);
-  assert.match(html, /content="noindex,nofollow"/);
+  assert.match(html, /<meta name="robots" content="noindex,nofollow">/);
   assert.match(html, new RegExp(`action="${FORM}"`));
   assert.match(html, /name="page" value="grok"/);
   assert.match(html, /track\("generate_lead", \{ town: "grok" \}/);

@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 /**
  * Build the town landers (seo/landers/ai-automation-<town>-colorado.html) from ONE template
- * plus per-town data in scripts/town-pages/data/<town>.json. Adding a town is a data file only:
- * add data/<key>.json (same shape as the others) and run this script, then add the sitemap,
- * vercel.json, router, check-public-links, llms and FEATURE_MAP entries.
+ * plus per-town data in scripts/town-pages/data/<town>.json. To add a town, add data/<key>.json
+ * and run this script; scripts/town-pages.test.mjs lists every other file that must name the route.
  *
  * Shared chrome (head styles, nav, footer, carousel, tracking tags) is read from
  * static-site/index.html at build time, so the town pages cannot drift from the live homepage.

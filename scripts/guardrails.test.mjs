@@ -1,10 +1,15 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
+// CI's unit-test step lists this file. These imports run the town-page and
+// publish-manifest suites there too (the push token cannot edit workflows).
+import "./town-pages.test.mjs";
+import "./replit-publish-manifest.test.mjs";
+import "./openapi-route.test.mjs";
 
 const scriptsDir = dirname(fileURLToPath(import.meta.url));
 
@@ -477,6 +482,40 @@ test("public copy fails if it calls the assessment free or paid", () => {
   }
 });
 
+test("public copy fails on owner-run in any case or spacing, and plain owner wording passes", () => {
+  const seeds = [
+    ["static-site/index.html", page({ body: "<p>We help owner-run shops.</p>" }), null],
+    ["static-site/index.html", page({ body: "<p>Owner-Run businesses in town.</p>" }), null],
+    ["static-site/index.html", page({ body: "<p>For owner run businesses.</p>" }), null],
+    ["static-site/index.html", page({ body: "<p>For owner&nbsp;run firms.</p>" }), null],
+    ["seo/landers/ai-automation-test-colorado.html", page({ body: "<p>Peak Signal helps owner-run service businesses.</p>" }), null],
+    ["static-site/llms.txt", "# Peak Signal\n\nWe work with OWNER-RUN teams.\n", 3],
+  ];
+  for (const [file, body, line] of seeds) {
+    const files = { "static-site/index.html": page(), [file]: body };
+    const root = writeFixture({ files });
+    try {
+      const guard = run("check-guardrails.mjs", root);
+      assert.equal(guard.status, 1, `${file}: ${guard.output}`);
+      assert.match(guard.output, new RegExp(`${file.replaceAll(".", "\\.")}:${line ?? "\\d+"} \\[owner-run\\]`), guard.output);
+    } finally {
+      cleanup(root);
+    }
+  }
+  const clean = writeFixture({
+    files: {
+      "static-site/index.html": page({ body: "<p>Peak Signal helps businesses. The owner runs the shop; we run the phones.</p>" }),
+      "static-site/llms.txt": "# Peak Signal\n\nWe help businesses in Idaho Springs.\n",
+    },
+  });
+  try {
+    const guard = run("check-guardrails.mjs", clean);
+    assert.equal(guard.status, 0, guard.output);
+  } finally {
+    cleanup(clean);
+  }
+});
+
 test("the public site has no Brian outside the texting from-line", () => {
   const guard = run("check-guardrails.mjs", join(scriptsDir, ".."));
   assert.equal(guard.status, 0, guard.output);
@@ -630,6 +669,75 @@ Core services and other offerings.
   }
 });
 
+test("Pax8 claim word families fail in the owner section, and the real About text passes", () => {
+  const ownerFile = (sentence) => `## About the owner\n\nBrian Watson owns Peak Signal LLC. ${sentence}\n`;
+  const cases = [
+    ["endorses", "Pax8 endorses Peak Signal.", "endorses"],
+    ["certifies", "Pax8 certifies the work.", "certifies"],
+    ["approved", "He is a Pax8-approved advisor.", "approved"],
+    ["partnership", "He has a Pax8 partnership.", "partnership"],
+    ["sponsored", "The work is sponsored by Pax8.", "sponsored"],
+    ["accredited", "He is accredited by Pax8.", "accredited"],
+    ["affiliated", "He is affiliated with Pax8.", "affiliated"],
+    ["backed", "The firm is Pax8 backed.", "backed"],
+    ["officially", "Pax8 officially works with him.", "officially"],
+  ];
+  for (const [label, sentence, word] of cases) {
+    for (const file of ["static-site/agents.md", "static-site/llms-full.txt"]) {
+      const root = writeFixture({ files: { "static-site/index.html": page(), [file]: ownerFile(sentence) } });
+      try {
+        const guard = run("check-guardrails.mjs", root);
+        assert.notEqual(guard.status, 0, `${label} ${file}`);
+        assert.ok(
+          guard.output.includes(`${file}:3 [banned-term] '${word}' next to Pax8 is not allowed in the owner section`),
+          `${label} ${file}: ${guard.output}`,
+        );
+      } finally {
+        cleanup(root);
+      }
+    }
+  }
+
+  const repo = join(scriptsDir, "..");
+  const real = writeFixture({
+    files: {
+      "static-site/index.html": page(),
+      "static-site/agents.md": readFileSync(join(repo, "static-site/agents.md"), "utf8"),
+      "static-site/llms-full.txt": readFileSync(join(repo, "static-site/llms-full.txt"), "utf8"),
+    },
+  });
+  try {
+    const guard = run("check-guardrails.mjs", real);
+    assert.equal(guard.status, 0, guard.output);
+    assert.doesNotMatch(guard.output, /next to Pax8/);
+  } finally {
+    cleanup(real);
+  }
+});
+
+test("only lowercase loc8 is allowed, and only in the owner section", () => {
+  const cases = [
+    ["Loc8 in owner section", "static-site/agents.md", "## About the owner\n\nBrian Watson has been Director of Loc8 since October 2024.\n"],
+    ["LOC8 in owner section", "static-site/llms-full.txt", "## About the owner\n\nBrian Watson has been Director of LOC8 since October 2024.\n"],
+    ["Loc8 in llms.txt", "static-site/llms.txt", "## About the owner\n\nDirector of Loc8.\n"],
+    ["LOC8 on a page", "static-site/index.html", page({ body: "<p>LOC8</p>" })],
+    ["Loc8 on a page", "static-site/index.html", page({ body: "<p>Loc8</p>" })],
+  ];
+  for (const [label, file, body] of cases) {
+    const root = writeFixture({ files: { "static-site/index.html": page(), [file]: body } });
+    try {
+      const guard = run("check-guardrails.mjs", root);
+      assert.notEqual(guard.status, 0, label);
+      assert.match(
+        guard.output,
+        new RegExp(`${file.replaceAll(".", "\\.")}:\\d+ \\[banned-term\\] banned vendor name`),
+        `${label}: ${guard.output}`,
+      );
+    } finally {
+      cleanup(root);
+    }
+  }
+});
 
 test("HTML pages fail on loc8, Locate, Avant, SpaceX, SpaceXSI, and the retired phone number", () => {
   const phoneSeeds = [

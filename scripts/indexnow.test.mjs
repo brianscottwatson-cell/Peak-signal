@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -16,9 +16,13 @@ test("the key file is public and matches the route that serves it", () => {
   assert.equal(rewrite.destination, `/static-site/${key}.txt`);
   const router = readFileSync(join(root, "static-site/static-site-router.ts"), "utf8");
   assert.match(router, new RegExp(`get\\("/${key}\\.txt"`));
-  const workflow = readFileSync(join(root, ".github/workflows/guardrails.yml"), "utf8");
-  assert.equal(workflow.includes("indexnow-ping.mjs"), false);
-  assert.equal(workflow.includes("api.indexnow.org"), false);
+  const workflows = readdirSync(join(root, ".github/workflows"));
+  assert.ok(workflows.includes("guardrails.yml"));
+  for (const name of workflows) {
+    const workflow = readFileSync(join(root, ".github/workflows", name), "utf8");
+    assert.equal(workflow.includes("indexnow-ping"), false, name);
+    assert.equal(workflow.includes("api.indexnow.org"), false, name);
+  }
 });
 
 test("the payload is the sitemap and is not sent unless --publish is passed", async () => {
@@ -29,7 +33,9 @@ test("the payload is the sitemap and is not sent unless --publish is passed", as
   assert.ok(body.urlList.includes("https://getpeaksignal.com/telecom"));
   assert.ok(body.urlList.includes("https://getpeaksignal.com/guides/how-a-telecom-agent-gets-paid"));
   assert.ok(body.urlList.includes("https://getpeaksignal.com/ai-automation-delta-colorado"));
-  assert.equal(body.urlList.length, 20);
+  const sitemap = readFileSync(join(root, "seo/sitemap.xml"), "utf8");
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual(body.urlList, locs);
 
   let called = false;
   const dry = await main(["node", "indexnow-ping.mjs"], {
