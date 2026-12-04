@@ -326,5 +326,15 @@ for (const [label, text] of prompts.slice(1)) {
 }
 assert(araPrompt.includes("what's the best email?"), "legacy email follow-up changed");
 
+// Company description, word for word, in both inbound prompts. Old descriptors gone.
+const DESCRIPTION = "Peak Signal is an AI services company. We help our partners implement AI in a variety of ways.";
+const OLD_DESCRIPTORS = /studio|website solutions?|builds AI|local AI and website|maps where the leverage/i;
+for (const [label, text] of prompts.slice(1)) {
+  assert(text.includes(`say it in exactly these words: "${DESCRIPTION}"`), `${label} missing the company description`);
+  assert(!OLD_DESCRIPTORS.test(text), `${label} still describes the company as: ${text.match(OLD_DESCRIPTORS)?.[0]}`);
+}
+assert(PEAK_INSTRUCTIONS.includes("Peak Signal, an AI services company."), "peak role descriptor");
+assert(!OLD_DESCRIPTORS.test(PEAK_GREETING), "greeting describes the company");
+
 server.close();
 console.log("peak-voice.test.ts ok");
