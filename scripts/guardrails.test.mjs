@@ -482,6 +482,40 @@ test("public copy fails if it calls the assessment free or paid", () => {
   }
 });
 
+test("public copy fails on owner-run in any case or spacing, and plain owner wording passes", () => {
+  const seeds = [
+    ["static-site/index.html", page({ body: "<p>We help owner-run shops.</p>" }), null],
+    ["static-site/index.html", page({ body: "<p>Owner-Run businesses in town.</p>" }), null],
+    ["static-site/index.html", page({ body: "<p>For owner run businesses.</p>" }), null],
+    ["static-site/index.html", page({ body: "<p>For owner&nbsp;run firms.</p>" }), null],
+    ["seo/landers/ai-automation-test-colorado.html", page({ body: "<p>Peak Signal helps owner-run service businesses.</p>" }), null],
+    ["static-site/llms.txt", "# Peak Signal\n\nWe work with OWNER-RUN teams.\n", 3],
+  ];
+  for (const [file, body, line] of seeds) {
+    const files = { "static-site/index.html": page(), [file]: body };
+    const root = writeFixture({ files });
+    try {
+      const guard = run("check-guardrails.mjs", root);
+      assert.equal(guard.status, 1, `${file}: ${guard.output}`);
+      assert.match(guard.output, new RegExp(`${file.replaceAll(".", "\\.")}:${line ?? "\\d+"} \\[owner-run\\]`), guard.output);
+    } finally {
+      cleanup(root);
+    }
+  }
+  const clean = writeFixture({
+    files: {
+      "static-site/index.html": page({ body: "<p>Peak Signal helps businesses. The owner runs the shop; we run the phones.</p>" }),
+      "static-site/llms.txt": "# Peak Signal\n\nWe help businesses in Idaho Springs.\n",
+    },
+  });
+  try {
+    const guard = run("check-guardrails.mjs", clean);
+    assert.equal(guard.status, 0, guard.output);
+  } finally {
+    cleanup(clean);
+  }
+});
+
 test("the public site has no Brian outside the texting from-line", () => {
   const guard = run("check-guardrails.mjs", join(scriptsDir, ".."));
   assert.equal(guard.status, 0, guard.output);

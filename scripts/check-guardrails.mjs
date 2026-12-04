@@ -91,6 +91,8 @@ const WRITER_NOTES = [
 
 // Newlines and &nbsp; count as whitespace: the text is normalized first,
 // then this pattern is applied. "Free scoping call" does not match.
+// Public copy says "businesses", not "owner-run" (hyphen, space, or &nbsp;).
+const OWNER_RUN = /\bowner(?:\s|-|&nbsp;|&#160;)+run\b/gi;
 const ASSESSMENT_CLAIM = /free\s+assessment|assessment\s+(itself\s+)?is\s+(free|paid)|paid\s+(assessment|engagement)/gi;
 
 function main() {
@@ -105,6 +107,7 @@ function main() {
     checkFile(file, html, new Set([...allow, ...(pageAllow[file] ?? [])]), failures);
     checkBrian(file, html, brianAllow, failures);
     checkAssessmentClaims(file, html, failures);
+    checkOwnerRun(file, html, failures);
   }
 
   for (const file of extraPublicFiles(root)) {
@@ -114,6 +117,7 @@ function main() {
     checkOwnerPax8Claims(file, text, failures);
     checkRetiredPhone(file, text, failures);
     checkAssessmentClaims(file, text, failures);
+    checkOwnerRun(file, text, failures);
   }
 
   const served = servedRoutes(root);
@@ -388,6 +392,17 @@ function checkAssessmentClaims(file, text, failures) {
       line: lineAt(normalized, hit.index),
       rule: "assessment-claim",
       message: `'${shown}' is not public copy; the scoping call is free, and the assessment is neither free nor paid`,
+    });
+  }
+}
+
+function checkOwnerRun(file, text, failures) {
+  for (const hit of findAll(text, OWNER_RUN)) {
+    failures.push({
+      file,
+      line: lineAt(text, hit.index),
+      rule: "owner-run",
+      message: `'${hit.match}' is not public copy; say "businesses"`,
     });
   }
 }
