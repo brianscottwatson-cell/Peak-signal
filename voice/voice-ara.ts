@@ -14,7 +14,6 @@ import { join } from "node:path";
 import crypto from "node:crypto";
 import WebSocket from "ws";
 import {
-  PEAK_CALENDLY,
   PEAK_GREETING,
   PEAK_INSTRUCTIONS,
   peakPersonaOn,
@@ -66,7 +65,10 @@ type CallState = {
   siteLookup: { url: string; sells: string; area: string; health: string };
   businessType: string;
   timeline: string;
-  linkChannel: string;
+  /** Caller asked to book. Brian sends the link himself after approval; nothing goes to the caller. */
+  bookingRequested: boolean;
+  /** Email the caller confirmed for the booking link. Not used for any send. */
+  bookingEmail: string;
   humanAccepted: boolean;
   forwardOutcome: "" | "answered" | "agent" | "hungup";
   forwardReason: string;
@@ -101,7 +103,8 @@ function state(sid: string): CallState {
       siteLookup: { url: "", sells: "", area: "", health: "" },
       businessType: "",
       timeline: "",
-      linkChannel: "",
+      bookingRequested: false,
+      bookingEmail: "",
       humanAccepted: false,
       forwardOutcome: "",
       forwardReason: "",
@@ -190,11 +193,15 @@ const tools = [
   },
   {
     type: "function",
-    name: "book_intro",
-    description: "Caller wants the 30 minute Calendly intro. Call only after confirm_lead. Optional real caller email only.",
+    name: "note_booking_request",
+    description: "Only when the caller asks to book a meeting or set something up. Pass the email you read back and they confirmed. Records the request for the team. Sends nothing to the caller.",
     parameters: {
       type: "object",
-      properties: { email: { type: "string" } },
+      properties: {
+        email: { type: "string" },
+        read_back_confirmed: { type: "boolean", description: "true only after you read the email back and the caller said it is right." },
+      },
+      required: ["email", "read_back_confirmed"],
     },
   },
   {
@@ -245,16 +252,15 @@ const peakTools = [
   },
   {
     type: "function",
-    name: "send_booking_link",
-    description: "Caller wants the Calendly link. email copies them on the hangup summary. text records a request for Brian at Peak Signal; this server does not send SMS. speak means you will read the link.",
+    name: "note_booking_request",
+    description: "Only when the caller asks to book a meeting or set something up. Pass the email you read back and they confirmed. Records the request for the team. Sends nothing to the caller.",
     parameters: {
       type: "object",
       properties: {
-        channel: { type: "string", enum: ["email", "text", "speak"] },
         email: { type: "string" },
-        phone: { type: "string" },
+        read_back_confirmed: { type: "boolean", description: "true only after you read the email back and the caller said it is right." },
       },
-      required: ["channel"],
+      required: ["email", "read_back_confirmed"],
     },
   },
   {
@@ -293,6 +299,11 @@ const peakTools = [
   },
 ];
 
+/** Tools the inbound agent gets. Exported so tests check what is exposed. */
+export function inboundTools(peak: boolean) {
+  return peak ? peakTools : tools;
+}
+
 function isEmail(s: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((s || "").trim());
 }
@@ -305,7 +316,7 @@ function cleanSummary(st: CallState): string {
   if (st.site) parts.push(`Their site is ${st.site}.`);
   if (st.need) parts.push(`They need ${st.need}.`);
   if (st.callbackWindow) parts.push(`Callback window: ${st.callbackWindow}.`);
-  if (st.outcome === "booked") parts.push("They will book the 30 minute Calendly intro.");
+  if (st.bookingRequested) parts.push("They asked to book a time.");
   if (st.outcome === "form sent") parts.push("They asked for the contact form.");
   if (st.outcome === "callback") parts.push("They asked Brian to call back.");
   return parts.join(" ");
@@ -656,6 +667,14 @@ async function fileAssessment(st: CallState, fromNumber: string, sid: string) {
   console.log("hangup github", slug, "transcript", tOk, "scorecard", sOk, "recap", rOk);
 }
 
+/** Plain labels the call-overview routine reads. No link is sent to the caller. */
+function bookingLines(st: CallState): string[] {
+  return [
+    `Booking requested: ${st.bookingRequested ? "yes" : "no"}`,
+    `Booking email: ${st.bookingRequested && st.bookingEmail ? st.bookingEmail : "(none)"}`,
+  ];
+}
+
 function peakCallSummary(st: CallState, from: string): string {
   const lines: string[] = [];
   if (st.forwardOutcome) {
@@ -675,13 +694,8 @@ function peakCallSummary(st: CallState, from: string): string {
     `Callback: ${from || st.from || "(unknown)"}`,
     `Email: ${isEmail(st.email) ? st.email.trim() : "(not given)"}`,
     `Website: ${st.site || "(not given)"}`,
-    `Booking: ${st.linkChannel || "(not requested)"}`,
+    ...bookingLines(st),
   );
-  if (st.linkChannel) {
-    lines.push(`Calendly: ${PEAK_CALENDLY}`);
-    if (st.linkChannel === "text") lines.push("They asked for the link by text. This server did not send a text.");
-    if (st.linkChannel === "email") lines.push("They asked for the link by email. It is in this message.");
-  }
   if ((st.summary || "").trim()) lines.push("", st.summary.trim());
   lines.push("", formatTurns(st));
   return lines.join("\n");
@@ -744,6 +758,7 @@ async function emailBrian(st: CallState, fromNumber: string): Promise<boolean> {
     `Number: ${from || "(unknown)"}`,
     `Outcome: ${outcome}`,
     `Email: ${leadEmail || "(not given — recap not promised)"}`,
+    ...bookingLines(st),
     "",
     "===== TRANSCRIPT (final utterances only) =====",
     formatTurns(st),
@@ -752,9 +767,9 @@ async function emailBrian(st: CallState, fromNumber: string): Promise<boolean> {
     buildScorecard(st),
   ].join("\n");
   const ccs = ["brianscottwatson@gmail.com"];
-  // CC the caller only after confirm_lead. log_qualification, book_intro,
-  // send_contact, and send_booking_link may store an email earlier; that
-  // must not copy them on the hangup summary.
+  // CC the caller only after confirm_lead. log_qualification and
+  // send_contact may store an email earlier; that must not copy them on the
+  // hangup summary. The booking email is never copied.
   if (leadEmail && st.confirmed) ccs.push(leadEmail);
   const payload: Record<string, string> = {
     _subject: peakOn
@@ -765,6 +780,8 @@ async function emailBrian(st: CallState, fromNumber: string): Promise<boolean> {
     interest: "inbound-voice",
     _cc: ccs.join(","),
     name: "Brian at Peak Signal",
+    booking_requested: st.bookingRequested ? "yes" : "no",
+    booking_email: st.bookingRequested ? st.bookingEmail : "",
   };
   if (leadEmail && st.confirmed) {
     payload.email = leadEmail;
@@ -835,14 +852,13 @@ function handleTool(st: CallState, name: string, args: Record<string, any>): str
       },
     });
   }
-  if (name === "book_intro") {
-    applyLead(st, args);
-    st.outcome = "booked";
-    return JSON.stringify({
-      ok: true,
-      calendly: "https://calendly.com/hello-peaksignal/30min",
-      timezone: "America/Denver",
-    });
+  if (name === "note_booking_request") {
+    const email = String(args.email || "").trim();
+    if (!isEmail(email)) return JSON.stringify({ ok: false, error: "Ask for a real email address first." });
+    if (args.read_back_confirmed !== true) return JSON.stringify({ ok: false, error: "Read the email back and wait for the caller to confirm it." });
+    st.bookingRequested = true;
+    st.bookingEmail = email;
+    return JSON.stringify({ ok: true, say: "We'll email you a link to book a time.", sent_to_caller: false });
   }
   if (name === "send_contact") {
     applyLead(st, args);
@@ -854,18 +870,6 @@ function handleTool(st: CallState, name: string, args: Record<string, any>): str
     if (args.reason && !st.need) st.need = String(args.reason).slice(0, 180);
     st.outcome = "callback";
     return JSON.stringify({ ok: true });
-  }
-  if (name === "send_booking_link") {
-    applyLead(st, args);
-    const channel = String(args.channel || "speak").trim().toLowerCase();
-    st.linkChannel = channel === "email" || channel === "text" || channel === "speak" ? channel : "speak";
-    st.outcome = st.linkChannel === "email" ? "calendly email" : st.linkChannel === "text" ? "calendly text" : "calendly spoken";
-    return JSON.stringify({
-      ok: true,
-      calendly: PEAK_CALENDLY,
-      channel: st.linkChannel,
-      sms: false,
-    });
   }
   return JSON.stringify({ error: "unknown tool" });
 }
@@ -1076,7 +1080,7 @@ export function attachVoiceStream(app: Express) {
               output: { format: { type: "audio/pcmu" } },
             },
             turn_detection: { type: "server_vad" },
-            tools: voiceCopy.peak ? peakTools : tools,
+            tools: inboundTools(voiceCopy.peak),
           },
         }),
       );

@@ -146,13 +146,13 @@ function realCall(sid: string, extra: Record<string, unknown> = {}) {
   disableNotion();
 }
 
-// 2. Payload shape for a confirmed lead with a website, a booking channel, and a summary.
+// 2. Payload shape for a confirmed lead with a website, a booking request, and a summary.
 {
   reset();
   enableNotion();
   const sid = "CApayload";
   realCall(sid, { website: "ExamplePlumbing.com" });
-  applyVoiceTool(sid, "send_booking_link", { channel: "email", email: "ada@example.com" });
+  applyVoiceTool(sid, "note_booking_request", { email: "ada@example.com", read_back_confirmed: true });
   applyVoiceTool(sid, "confirm_lead", { summary: "Ada runs Example Plumbing and wants a new website this month.", email: "ada@example.com" });
   await hangup(sid);
   assert(pages().length === 1, `pages created ${pages().length}`);
@@ -199,6 +199,38 @@ function realCall(sid: string, extra: Record<string, unknown> = {}) {
   assert(!("Phone" in p), "private caller id must not become a phone value");
   assert(!("Website" in p) && !("Email" in p) && !("Business" in p), "empty fields are omitted");
   assert(!("Booking" in p) || p.Booking.select.name === "none", "booking unknown/none");
+}
+
+// 3b. Booking select and Email come from the booking request state.
+{
+  reset();
+  enableNotion();
+  const asked = "CAbookonly";
+  realCall(asked, {});
+  applyVoiceTool(asked, "note_booking_request", { email: "book@example.com", read_back_confirmed: true });
+  await hangup(asked);
+  let p = pages()[0].body.properties;
+  assert(p.Booking?.select?.name === "email", `booking request -> ${JSON.stringify(p.Booking)}`);
+  assert(p.Email?.email === "book@example.com", `booking email -> ${JSON.stringify(p.Email)}`);
+
+  reset();
+  enableNotion();
+  const plain = "CAnobooking";
+  realCall(plain, {});
+  await hangup(plain);
+  p = pages()[0].body.properties;
+  assert(p.Booking?.select?.name === "none", `no request -> ${JSON.stringify(p.Booking)}`);
+  assert(!("Email" in p), "no email without one given");
+
+  reset();
+  enableNotion();
+  const unread = "CAunreadbooking";
+  realCall(unread, {});
+  applyVoiceTool(unread, "note_booking_request", { email: "book@example.com", read_back_confirmed: false });
+  await hangup(unread);
+  p = pages()[0].body.properties;
+  assert(p.Booking?.select?.name === "none", `unconfirmed -> ${JSON.stringify(p.Booking)}`);
+  assert(!("Email" in p), "unconfirmed booking email saved");
 }
 
 // 4. Website capture: tool args normalize into the call summary; junk never overwrites.
@@ -299,7 +331,7 @@ function realCall(sid: string, extra: Record<string, unknown> = {}) {
 
 // 7b. One deadline covers the whole write: a hung fetch, a stalled reply body, a stalled append.
 {
-  const blank = (): any => ({ name: "T", business: "", businessType: "", site: "", need: "", timeline: "", email: "", summary: "", linkChannel: "", outcome: "", from: CALLER, turns: [] });
+  const blank = (): any => ({ name: "T", business: "", businessType: "", site: "", need: "", timeline: "", email: "", summary: "", bookingRequested: false, bookingEmail: "", outcome: "", from: CALLER, turns: [] });
   const stalledBody = (status: number) =>
     new Response(new ReadableStream({ start() { /* headers arrive, the body never finishes */ } }), {
       status,

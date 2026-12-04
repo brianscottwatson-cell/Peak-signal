@@ -33,7 +33,10 @@ export type NotionLeadState = {
   timeline: string;
   email: string;
   summary: string;
-  linkChannel: string;
+  /** Caller asked to book; the team emails a link after Brian approves. */
+  bookingRequested?: boolean;
+  /** Read-back-confirmed email for that link. */
+  bookingEmail?: string;
   outcome: string;
   from: string;
   startedAt?: number;
@@ -109,9 +112,14 @@ function validEmail(raw: string): string {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? value : "";
 }
 
-function bookingOption(st: NotionLeadState): "email" | "text" | "speak" | "none" | "" {
-  if (st.linkChannel === "email" || st.linkChannel === "text" || st.linkChannel === "speak") return st.linkChannel;
-  if (st.outcome === "booked") return ""; // booked with no channel recorded: unknown
+/**
+ * Booking select. The inbound agent no longer offers or sends links, so the
+ * value is the follow-up request: "email" when the caller asked to book and
+ * confirmed an email for the link, otherwise "none" once a caller spoke.
+ * "text" and "speak" are no longer produced.
+ */
+function bookingOption(st: NotionLeadState): "email" | "none" | "" {
+  if (st.bookingRequested && validEmail(st.bookingEmail || "")) return "email";
   return (st.turns || []).some((t) => t.role === "caller" && t.text.trim()) ? "none" : "";
 }
 
@@ -184,7 +192,7 @@ function buildProperties(st: NotionLeadState, from: string, sid: string, summary
   text("Timeline", st.timeline);
   text("Summary", summary);
   if (phone) props.Phone = { phone_number: phone };
-  const email = validEmail(st.email);
+  const email = validEmail(st.email) || (st.bookingRequested ? validEmail(st.bookingEmail || "") : "");
   if (email) props.Email = { email };
   const site = normalizeWebsite(st.site);
   if (site) props.Website = { url: site };

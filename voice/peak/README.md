@@ -185,7 +185,7 @@ Press-keys, hold, and IVR navigation, a live human joining the call, batch calli
 - `NOTION_LEADS_DB`: the database id.
 - `PEAK_TEST_NUMBERS`: optional comma list of test numbers (digits, `+1` optional). Those calls skip the Notion write only.
 
-With either of the first two missing the write is a no-op with one log line. A Notion error or timeout is logged and never reaches the call. Property types: Name title; Business, Need, Business type, Timeline, Summary, Call SID rich_text; Phone phone_number; Email email; Website url; Source, Status, Booking select; Call time date. The Client relation is never set. The transcript is the page body. `notion-lead.ts` imports `../brotli-guard`, the same layout as `peak-outbound.ts`.
+With either of the first two missing the write is a no-op with one log line. A Notion error or timeout is logged and never reaches the call. Property types: Name title; Business, Need, Business type, Timeline, Summary, Call SID rich_text; Phone phone_number; Email email; Website url; Source, Status, Booking select; Call time date. The Client relation is never set. The transcript is the page body. Booking is "email" when the caller asked to book and confirmed an email for the link (that email also fills Email if none was given), otherwise "none". "text" and "speak" are no longer produced; nothing is sent to the caller. `notion-lead.ts` imports `../brotli-guard`, the same layout as `peak-outbound.ts`.
 
 ## Tests
 

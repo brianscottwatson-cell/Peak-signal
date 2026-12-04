@@ -1,6 +1,6 @@
 /**
  * The hangup summary CCs the caller only after confirm_lead.
- * book_intro, send_contact, and send_booking_link must not bypass that.
+ * send_contact and note_booking_request must not bypass that.
  *
  * Run from the repo root:
  *   node --experimental-strip-types voice/peak/peak-cc.test.ts
@@ -106,9 +106,8 @@ async function unconfirmed(sid: string, tool: string, args: Record<string, unkno
   assert(!copied(mail[0]), `${tool} copied the caller ${JSON.stringify(mail[0])}`);
 }
 
-await unconfirmed("CAbook", "book_intro", { email: LEAD });
 await unconfirmed("CAcontact", "send_contact", { email: LEAD });
-await unconfirmed("CAlink", "send_booking_link", { channel: "email", email: LEAD });
+await unconfirmed("CAbooking", "note_booking_request", { email: LEAD, read_back_confirmed: true });
 
 const confirmed = "CAconfirm";
 await post("/api/voice", { CallSid: confirmed, From: CALLER, To: "+15555550100", Called: "+15555550100" });
@@ -120,7 +119,6 @@ const confirmResult = JSON.parse(applyVoiceTool(confirmed, "confirm_lead", {
   email: LEAD,
 }));
 assert(confirmResult.ok === true, JSON.stringify(confirmResult));
-applyVoiceTool(confirmed, "book_intro", { email: LEAD });
 recordCallerUtterance(confirmed, "Yes, that is right.");
 sent = await hangup(confirmed);
 assert(sent.length === 1, `confirm emails ${sent.length}`);
