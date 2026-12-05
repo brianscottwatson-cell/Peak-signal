@@ -89,3 +89,7 @@ What it shows:
 4. **A brittle test hurt.** The IndexNow test pinned 20 sitemap URLs, so every correct new page went red. It now compares to the sitemap.
 
 Prune rule (set before reading results): delete a kept doc unless some task's outcome is worse without it. By that rule `REPLIT_PUBLISH.md` and `ops/README.md` would go, but neither was exercised by a task here (Replit steps and Twilio wiring happen outside the repo), so they stay, slimmed, until a publish-task eval covers them.
+
+## Run 2 (gardening pass)
+
+Deleted the four stale paste guides: `voice/cht/REPLIT-AGENT-PASTE.md`, `voice/peak/REPLIT-AGENT-PASTE.md`, `seo/README.md`, `seo/REPLIT-ROBOTS-PASTE.md`. Nothing but this audit referenced them. The copy and mount steps live in `voice/cht/README.md` ("Mount"), `voice/peak/README.md` ("Copy into Replit") and `REPLIT_PUBLISH.md`. Rows above that name `seo/README.md` or `seo/REPLIT-ROBOTS-PASTE.md` describe run 1.
