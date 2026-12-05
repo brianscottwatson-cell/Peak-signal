@@ -46,6 +46,7 @@ export const PUBLISH_FILES = [
   "static-site/privacy.html",
   "static-site/robots.txt",
   "static-site/tailwind.css",
+  "static-site/contact-rules.mjs",
   "static-site/telecom-carrier-rules.mjs",
   "static-site/telecom-chat.js",
   "static-site/telecom-visitor-copy.mjs",

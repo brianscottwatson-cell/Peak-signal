@@ -1,3 +1,4 @@
+import { validEmail, validPhone } from "/contact-rules.mjs";
 import { COPY } from "/telecom-visitor-copy.mjs";
 import { createSubmitGate, validateAddress, vendorId } from "/telecom-carrier-rules.mjs";
 
@@ -135,8 +136,8 @@ function start() {
     if (answers.business.trim().length < 2) errors.push(COPY.validation.company);
     if (answers.firstName.trim().length < 1) errors.push(COPY.details.first);
     if (answers.lastName.trim().length < 1) errors.push(COPY.details.last);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(answers.contactEmail.trim())) errors.push(COPY.validation.email);
-    if (answers.contactPhone.replace(/\D/g, "").length < 10) errors.push(COPY.validation.phone);
+    if (!validEmail(answers.contactEmail.trim())) errors.push(COPY.validation.email);
+    if (!validPhone(answers.contactPhone)) errors.push(COPY.validation.phone);
     if (longPath(answers.path)) {
       if (!answers.suite.trim() && !answers.suiteNotNeeded) errors.push(COPY.details.suite);
       if (!answers.dateNeeded) errors.push(COPY.details.date);

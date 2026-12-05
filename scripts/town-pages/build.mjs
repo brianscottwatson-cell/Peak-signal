@@ -193,7 +193,7 @@ function trackingScript(t) {
     var contactError = document.getElementById("lead-${t.key}-contact-error");
     function show(el, on) { if (el) el.hidden = !on; }
     function hasEmail(value) { return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(String(value || "").trim()); }
-    function hasPhone(value) { return String(value || "").replace(/\\D/g, "").length >= 10; }
+    function hasPhone(value) { var n = String(value || "").replace(/\\D/g, "").length; return n >= 10 && n <= 11; }
     function contactOk() {
       var email = form.elements.namedItem("email");
       var phone = form.elements.namedItem("phone");
