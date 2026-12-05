@@ -99,3 +99,34 @@ test("the report flags 138e3c6 (website field added to contact and grok)", { ski
   assert.equal(r.copyChanged, true);
   assert.ok(r.copy.some((c) => c.file === "static-site/grok.html" && c.added.includes("Business website (optional)")));
 });
+
+test("changes to guard tests, check scripts and config are flagged with their status", () => {
+  const f = fixture({
+    "scripts/town-pages.test.mjs": "a",
+    "scripts/check-seo.mjs": "a",
+    "scripts/guardrails.config.json": "{}",
+    "scripts/change-report.mjs": "x",
+    "README.md": "a",
+  });
+  try {
+    f.commit({ "scripts/town-pages.test.mjs": "b", "scripts/guardrails.config.json": '{"a":1}', "scripts/check-seo.mjs": "b", "scripts/change-report.mjs": "y", "README.md": "b" });
+    const r = buildReport(f.dir, "HEAD^", "HEAD");
+    assert.equal(r.guardsChanged, true);
+    assert.deepEqual(r.guards, [
+      "scripts/check-seo.mjs (modified)",
+      "scripts/guardrails.config.json (modified)",
+      "scripts/town-pages.test.mjs (modified)",
+    ]);
+    assert.match(formatReport(r), /Guard tests, check scripts or config changed: yes/);
+  } finally {
+    rmSync(f.dir, { recursive: true, force: true });
+  }
+});
+
+// Past mistake: audit task T5 (docs/agent-text-audit.md) rewrote town-pages.test.mjs so its change would pass.
+const hasT5History = spawnSync("git", ["cat-file", "-e", "d781b22"], { cwd: repoRoot }).status === 0;
+test("the report flags #76 (d781b22), which edited guard tests and check scripts", { skip: !hasT5History }, () => {
+  const r = buildReport(repoRoot, "d781b22^", "d781b22");
+  assert.ok(r.guards.includes("scripts/town-pages.test.mjs (modified)"));
+  assert.ok(r.guards.includes("scripts/check-guardrails.mjs (modified)"));
+});
