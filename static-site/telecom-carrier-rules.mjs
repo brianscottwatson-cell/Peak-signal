@@ -2,6 +2,7 @@
  * Address rules and country-specific catalog matching.
  * Results are carriers that may serve an area. They are not a live availability check.
  */
+import { clip as cleanText, validEmail, validPhone } from "./contact-rules.mjs";
 import { COPY } from "./telecom-visitor-copy.mjs";
 
 /** Catalog names that may serve Canada. Rogers is the Canada-only carrier on the page. */
@@ -184,14 +185,6 @@ function formatZip(raw) {
   return match[2] ? `${match[1]}-${match[2]}` : match[1];
 }
 
-function cleanText(value, max) {
-  return String(value || "")
-    .replace(/[\u0000-\u001F\u007F]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, max);
-}
-
 function clip(value, max) {
   const text = cleanText(value, max + 20);
   if (text.length <= max) return text;
@@ -317,15 +310,6 @@ export function carriersForCountry(vendors, country) {
     return (vendor.categories || []).some((category) => category === "Network" || category === "Wireless");
   });
   return byOrder(picked, US_ORDER).map(presentVendor);
-}
-
-function validEmail(value) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && value.length <= 120;
-}
-
-function validPhone(value) {
-  const digits = String(value || "").replace(/\D/g, "");
-  return digits.length >= 10 && digits.length <= 15;
 }
 
 function validSeats(value) {

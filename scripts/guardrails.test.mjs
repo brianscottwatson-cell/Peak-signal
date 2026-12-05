@@ -12,6 +12,7 @@ import "./replit-publish-manifest.test.mjs";
 import "./openapi-route.test.mjs";
 import "./change-report.test.mjs";
 import "./allowlist-approvals.test.mjs";
+import "./contact-rules.test.mjs";
 
 const scriptsDir = dirname(fileURLToPath(import.meta.url));
 

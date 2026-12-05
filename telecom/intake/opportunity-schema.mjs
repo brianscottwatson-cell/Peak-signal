@@ -6,6 +6,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { EMAIL_PATTERN } from "../../static-site/contact-rules.mjs";
 
 const schemaPath = join(dirname(fileURLToPath(import.meta.url)), "../../data/loc8/opportunity.schema.json");
 
@@ -105,7 +106,7 @@ function checkFormat(data, format, path, errors) {
     return;
   }
   if (format === "email") {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data)) errors.push(`${path} must be an email`);
+    if (!EMAIL_PATTERN.test(data)) errors.push(`${path} must be an email`);
     return;
   }
   if (format === "date") {

@@ -15,6 +15,7 @@ import {
   validateOpportunity,
   validateQuote,
 } from "../static-site/telecom-carrier-rules.mjs";
+import { clip, phoneDigits, validEmail, validPhone } from "../static-site/contact-rules.mjs";
 import { COPY } from "../static-site/telecom-visitor-copy.mjs";
 import {
   PUBLIC_MESSAGE,
@@ -177,7 +178,7 @@ function fingerprint(value) {
     kind: value.kind,
     company: String(value.company || "").toLowerCase(),
     email: String(value.contactEmail || "").toLowerCase(),
-    phone: String(value.contactPhone || "").replace(/\D/g, ""),
+    phone: phoneDigits(value.contactPhone),
     address: String(value.formatted || "").toLowerCase(),
     vendorId: value.vendorId || "",
     offering: value.offering || "",
@@ -571,19 +572,6 @@ export function createTelecomChat(options = {}) {
     }, log);
     if (body?.services) return { status: 200, body: publicResponse(record.id) };
     return { status: 200, body: { ok: true, id: record.id, duplicate: false, notified } };
-  }
-
-  function clip(value, max) {
-    return String(value || "").replace(/[\u0000-\u001F\u007F]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
-  }
-
-  function validEmail(value) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && value.length <= 120;
-  }
-
-  function validPhone(value) {
-    const digits = String(value || "").replace(/\D/g, "");
-    return digits.length >= 10 && digits.length <= 15;
   }
 
   async function quoteRequest(body, req) {

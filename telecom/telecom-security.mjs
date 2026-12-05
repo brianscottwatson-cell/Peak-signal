@@ -1,3 +1,5 @@
+import { phoneDigits } from "../static-site/contact-rules.mjs";
+
 /**
  * Behavior for telecom quote intake. User text is data. Secrets stay on the server.
  */
@@ -71,7 +73,7 @@ export function maskEmail(email) {
 }
 
 export function maskPhone(phone) {
-  const digits = String(phone || "").replace(/\D/g, "");
+  const digits = phoneDigits(phone);
   if (digits.length < 4) return "***";
   return `***${digits.slice(-4)}`;
 }

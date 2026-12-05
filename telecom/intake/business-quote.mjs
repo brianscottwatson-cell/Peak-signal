@@ -16,6 +16,7 @@
  */
 import { createHash } from "node:crypto";
 import { validateAddress } from "../../static-site/telecom-carrier-rules.mjs";
+import { clip, phoneDigits, validEmail, validPhone } from "../../static-site/contact-rules.mjs";
 import { COPY } from "../../static-site/telecom-visitor-copy.mjs";
 import { loadOpportunitySchema, validateOpportunityDraft } from "./opportunity-schema.mjs";
 
@@ -86,14 +87,14 @@ export function acceptBusinessIntake(body, options = {}) {
   const last = clip(body?.lastName ?? body?.contactLastName, 60);
   const email = clip(body?.email ?? body?.contactEmail, 120);
   const phoneRaw = clip(body?.phone ?? body?.contactPhone, 40);
-  const phone = phoneRaw.replace(/\D/g, "");
+  const phone = phoneDigits(phoneRaw);
   if (business.length < 2) errors.push(INTAKE_FIELDS.business);
   if (first.length < 1) errors.push(INTAKE_FIELDS.first);
   if (last.length < 1) errors.push(INTAKE_FIELDS.last);
   if (!email && !phone) errors.push(COPY.validation.contact);
   else {
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push(COPY.validation.email);
-    if (phone && (phone.length < 10 || phone.length > 11)) errors.push(COPY.validation.phone);
+    if (email && !validEmail(email)) errors.push(COPY.validation.email);
+    if (phone && !validPhone(phone)) errors.push(COPY.validation.phone);
   }
 
   const address = validateAddress({
@@ -504,9 +505,6 @@ function noteText({ currentProvider, contractEnd, extra }) {
   return lines.join(" ");
 }
 
-function clip(value, max) {
-  return String(value || "").replace(/[\u0000-\u001F\u007F]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
-}
 
 function unique(list) {
   return [...new Set(list)];
