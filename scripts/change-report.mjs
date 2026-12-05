@@ -19,6 +19,8 @@ import { fileURLToPath } from "node:url";
 import { inspectHtml, normalizeLabel } from "./public-html.mjs";
 import { NEVER_PUBLISH, PUBLISH_DIRS, PUBLISH_FILES, SERVER_SOURCES } from "./replit-publish-manifest.mjs";
 
+/** Files that decide what passes CI. Editing one can weaken a guard, so a change must say so. */
+const GUARD_FILES = /^(\.github\/workflows\/.+|scripts\/(check-[^/]+\.mjs|[^/]+\.test\.mjs|guardrails\.config\.json|seo\.config\.json|allowlist-approvals\.mjs|replit-publish-manifest\.mjs|public-html\.mjs|telecom-agent\.mjs)|(telecom|voice|ops)\/.+\.test\.(mjs|ts))$/;
 const VERCEL_ONLY = new Set(["vercel.json", ".vercelignore"]);
 /** Served non-HTML files that carry public wording. */
 const PUBLIC_TEXT = /^(static-site\/(agents\.md|llms\.txt|llms-full\.txt|telecom-visitor-copy\.mjs|telecom\/catalog\.json)|seo\/robots\.txt)$/;
@@ -100,7 +102,8 @@ export function buildReport(root, base, head) {
       copy.push({ file, kind: "public text file", added: [], removed: [] });
     }
   }
-  return { base, head, servedChanged: served.length > 0, served, vercelOnly, copyChanged: copy.length > 0, copy };
+  const guards = changes.filter((c) => GUARD_FILES.test(c.file)).map((c) => `${c.file} (${{ A: "added", M: "modified", D: "deleted" }[c.status] || c.status})`);
+  return { base, head, guardsChanged: guards.length > 0, guards, servedChanged: served.length > 0, served, vercelOnly, copyChanged: copy.length > 0, copy };
 }
 
 const clip = (s) => (s.length > 90 ? `${s.slice(0, 87)}...` : s);
@@ -116,6 +119,8 @@ export function formatReport(r) {
     for (const s of c.added.slice(0, 3)) lines.push(`      + ${clip(s)}`);
     for (const s of c.removed.slice(0, 3)) lines.push(`      - ${clip(s)}`);
   }
+  lines.push(`Guard tests, check scripts or config changed: ${r.guardsChanged ? "yes (review the diff: a guard may be weakened)" : "no"}`);
+  for (const g of r.guards) lines.push(`  - ${g}`);
   return lines.join("\n");
 }
 
