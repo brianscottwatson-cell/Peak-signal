@@ -10,6 +10,7 @@ import assert from "node:assert/strict";
 import "./town-pages.test.mjs";
 import "./replit-publish-manifest.test.mjs";
 import "./openapi-route.test.mjs";
+import "./change-report.test.mjs";
 
 const scriptsDir = dirname(fileURLToPath(import.meta.url));
 
