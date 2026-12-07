@@ -2,6 +2,7 @@
   "key": "idaho-springs",
   "name": "Idaho Springs",
   "slug": "/ai-automation-idaho-springs-colorado",
+  "title": "AI Consulting & Websites in Idaho Springs, CO | Peak Signal",
   "meta": "Peak Signal helps Idaho Springs small service businesses with AI consulting, automation and websites. You approve every send.",
   "intro": [
     "Idaho Springs calls itself the place “Where the Gold Rush Began,” and its own history starts with an 1859 placer gold find at the meeting of Clear Creek and Chicago Creek. It is still the largest town in Clear Creek County, strung along the north side of I-70 about 30 miles west of Denver. That mix of history, canyon traffic and year-round neighbors means a small business here hears from people passing through and people down the street, often on the same afternoon.",
@@ -36,12 +37,16 @@
       }
     ]
   },
-  "proof": "Colorado Hot Tub saw +633% calls from Google and +272% website visits in one month (Aug vs. Jul 2026) after Peak Signal rebuilt its site and tuned its search presence and Google Business Profile. That was a site, search, phone and email build for one business, and results vary by business. Source: Google Business Profile performance report, August 2026 vs. July 2026.",
+  "proof": {
+    "period": "Period: one month, Aug vs. Jul 2026",
+    "text": "Peak Signal rebuilt the site and tuned its search presence and Google Business Profile. Results vary by business.",
+    "source": "Source: Google Business Profile performance report, August 2026 vs. July 2026."
+  },
   "start": {
     "h2": "How we would start",
     "blocks": [
       {
-        "p": "Most work begins with a free scoping call, where Peak Signal learns your business, your systems and your bottlenecks, then designs the fix. Book a call and it gets scoped with you. No timeline is promised on this page, because it depends on the business."
+        "p": "Start with a free scoping call. From there, an assessment maps your business, your systems and your bottlenecks, and Peak Signal designs the fix. No timeline is promised on this page, because it depends on the business."
       }
     ]
   },
@@ -53,7 +58,7 @@
     },
     {
       "q": "What is an assessment?",
-      "a": "An assessment begins with a free scoping call, where we learn your business, goals, systems, current technology and bottlenecks, then design a solution that gets you to the outcomes you want. Book a call and we'll scope it with you."
+      "a": "Start with a free scoping call. The assessment that follows is where we learn your business, goals, systems, current technology and bottlenecks, then design a solution that gets you to the outcomes you want."
     },
     {
       "q": "Does AI send emails without my OK?",

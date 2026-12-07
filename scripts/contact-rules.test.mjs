@@ -11,7 +11,7 @@ import { COPY } from "../static-site/telecom-visitor-copy.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel) => readFileSync(join(root, rel), "utf8");
 
-/** Pages whose inline script defines hasEmail and hasPhone: grok.html and the pages built by scripts/town-pages/build.mjs. */
+/** Pages whose inline script defines hasEmail and hasPhone: grok.html, plus any seo/landers page that grows a form. The generated town pages have no form, so today this is grok.html only. */
 const INLINE_PAGES = [
   "static-site/grok.html",
   ...readdirSync(join(root, "seo/landers"))
@@ -69,8 +69,8 @@ test("the server intake and the telecom.html script agree on every sample", () =
   }
 });
 
-test("the grok.html and town-page checks agree with the shared rule on every sample", () => {
-  assert.ok(INLINE_PAGES.length >= 7, "expected grok.html and the generated town pages");
+test("the grok.html inline checks agree with the shared rule on every sample", () => {
+  assert.ok(INLINE_PAGES.length >= 1, "expected grok.html");
   for (const rel of INLINE_PAGES) {
     const source = read(rel);
     const env = {};
@@ -98,8 +98,8 @@ const SHAPES = [
 /**
  * Files that still carry their own copy, and how many. A count that grows
  * fails; a count that shrinks fails too, so the entry gets deleted.
- * Inline page scripts cannot import a module without becoming one (the
- * generated town pages carry the grok.html script), and voice/ is copied into
+ * Inline page scripts cannot import a module without becoming one (grok.html
+ * keeps its own copy), and voice/ is copied into
  * the Replit app without static-site/. The tests above check the inline
  * copies against the shared rule instead.
  */

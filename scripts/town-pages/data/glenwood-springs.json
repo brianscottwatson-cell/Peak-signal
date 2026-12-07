@@ -2,9 +2,10 @@
   "key": "glenwood-springs",
   "name": "Glenwood Springs",
   "slug": "/ai-automation-glenwood-springs-colorado",
+  "title": "AI Consulting & Websites in Glenwood Springs | Peak Signal",
   "meta": "Peak Signal helps Glenwood Springs small service businesses with AI consulting, automation and websites. You approve every send.",
   "intro": [
-    "Glenwood Springs is the Garfield County seat, home to 9,963 people in the 2020 census, and it sits where the Roaring Fork and Colorado rivers meet. Off I-70 at Exit 116, west of Vail, visitors find the Glenwood Hot Springs pool on North River Street, Glenwood Caverns Adventure Park above town, and Glenwood Canyon's hiking, biking and rafting. Hanging Lake in the canyon requires a timed reservation for every hiker.",
+    "Glenwood Springs is the Garfield County seat, home to 9,963 people in the 2020 census, and it sits where the Roaring Fork and Colorado rivers meet. Off I-70 at Exit 116, between Aspen and Vail, visitors find the Glenwood Hot Springs pool on North River Street, Glenwood Caverns Adventure Park above town, and Glenwood Canyon's hiking, biking and rafting. Hanging Lake in the canyon requires a timed reservation for every hiker.",
     "A business in that setting answers the same practical questions all day: what time, how to get there, whether there is room, and what changed. Peak Signal helps small service businesses in Glenwood Springs keep those answers consistent across their website, phone and email, and cut down on the follow-up that piles up behind them. We work with Glenwood Springs businesses remotely, from Evergreen, and you approve what goes out."
   ],
   "services": {
@@ -36,12 +37,16 @@
       }
     ]
   },
-  "proof": "Colorado Hot Tub saw +633% calls from Google and +272% website visits in one month (Aug vs. Jul 2026) after Peak Signal rebuilt its site and tuned its search presence and Google Business Profile. That was a site, search, phone and email build for one business, and results vary by business. Source: Google Business Profile performance report, August 2026 vs. July 2026.",
+  "proof": {
+    "period": "Period: one month, Aug vs. Jul 2026",
+    "text": "Peak Signal rebuilt the site and tuned its search presence and Google Business Profile. Results vary by business.",
+    "source": "Source: Google Business Profile performance report, August 2026 vs. July 2026."
+  },
   "start": {
     "h2": "How we would start",
     "blocks": [
       {
-        "p": "Most work begins with a free scoping call, where Peak Signal learns your business, your systems and your bottlenecks, then designs the fix. Book a call and it gets scoped with you. No timeline is promised on this page, because it depends on the business."
+        "p": "Start with a free scoping call. From there, an assessment maps your business, your systems and your bottlenecks, and Peak Signal designs the fix. No timeline is promised on this page, because it depends on the business."
       }
     ]
   },
@@ -53,7 +58,7 @@
     },
     {
       "q": "What is an assessment?",
-      "a": "An assessment begins with a free scoping call, where we learn your business, goals, systems, current technology and bottlenecks, then design a solution that gets you to the outcomes you want. Book a call and we'll scope it with you."
+      "a": "Start with a free scoping call. The assessment that follows is where we learn your business, goals, systems, current technology and bottlenecks, then design a solution that gets you to the outcomes you want."
     },
     {
       "q": "Does AI send emails without my OK?",
@@ -72,7 +77,7 @@
       "a": "Rules and fees at places like Hanging Lake are set by the Forest Service and its reservation system, so your site should point people to the official source and be easy to update when something changes. Peak Signal builds websites so updates take seconds, and the voice agent can use the same wording."
     },
     {
-      "q": "Glenwood Springs is the Garfield County seat on I-70 west of Vail. How can a local trade or service business use AI for quotes and follow-up?",
+      "q": "Glenwood Springs is the Garfield County seat on I-70 between Aspen and Vail. How can a local trade or service business use AI for quotes and follow-up?",
       "a": "Quoting can turn job details and vendor pricing into a clean, branded quote that you review before it goes out. Follow-up on missed calls and open quotes can run automatically, and pricing exceptions stay with you."
     }
   ],
