@@ -2,6 +2,7 @@
   "key": "rifle",
   "name": "Rifle",
   "slug": "/ai-automation-rifle-colorado",
+  "title": "AI Consulting & Websites in Rifle, CO | Peak Signal",
   "meta": "Peak Signal helps Rifle small service businesses with AI consulting, automation and websites. You approve every send.",
   "intro": [
     "Rifle is the most populous community in Garfield County, with 10,437 residents in the 2020 census. It sits along Interstate 70 and the Colorado River as a regional center of the cattle-ranching industry, was founded in 1882 and incorporated in 1905. Oil and gas remains part of the local economy in western Garfield County, and Rifle Falls and Rifle Gap State Parks bring visitors through town on top of the neighbors and highway traffic a local business already serves.",
@@ -36,12 +37,16 @@
       }
     ]
   },
-  "proof": "Colorado Hot Tub saw +633% calls from Google and +272% website visits in one month (Aug vs. Jul 2026) after Peak Signal rebuilt its site and tuned its search presence and Google Business Profile. That was a site, search, phone and email build for one business, and results vary by business. Source: Google Business Profile performance report, August 2026 vs. July 2026.",
+  "proof": {
+    "period": "Period: one month, Aug vs. Jul 2026",
+    "text": "Peak Signal rebuilt the site and tuned its search presence and Google Business Profile. Results vary by business.",
+    "source": "Source: Google Business Profile performance report, August 2026 vs. July 2026."
+  },
   "start": {
     "h2": "How we would start",
     "blocks": [
       {
-        "p": "Most work begins with a free scoping call, where Peak Signal learns your business, your systems and your bottlenecks, then designs the fix. Book a call and it gets scoped with you. No timeline is promised on this page, because it depends on the business."
+        "p": "Start with a free scoping call. From there, an assessment maps your business, your systems and your bottlenecks, and Peak Signal designs the fix. No timeline is promised on this page, because it depends on the business."
       }
     ]
   },
@@ -53,7 +58,7 @@
     },
     {
       "q": "What is an assessment?",
-      "a": "An assessment begins with a free scoping call, where we learn your business, goals, systems, current technology and bottlenecks, then design a solution that gets you to the outcomes you want. Book a call and we'll scope it with you."
+      "a": "Start with a free scoping call. The assessment that follows is where we learn your business, goals, systems, current technology and bottlenecks, then design a solution that gets you to the outcomes you want."
     },
     {
       "q": "Does AI send emails without my OK?",

@@ -53,17 +53,16 @@ test("committed town pages match the shared town template and data", () => {
   assert.equal(res.status, 0, res.stderr + res.stdout);
 });
 
-test("town lead forms post to the known Formspree endpoint with a honeypot and hidden town fields", () => {
+test("town pages have no lead form", () => {
   for (const key of towns) {
     const html = page(key);
-    assert.match(html, new RegExp(`<form id="town-lead-form" action="${FORM}" method="POST"`));
-    assert.match(html, /name="_gotcha"/);
-    assert.match(html, new RegExp(`name="town" value="[^"]+"`));
-    assert.match(html, new RegExp(`name="page" value="/ai-automation-${key}-colorado"`));
-    assert.match(html, /name="source" value="town-page"/);
-    assert.doesNotMatch(html, /name="email"[^>]*required/);
-    assert.doesNotMatch(html, /name="phone"[^>]*required/);
-    assert.match(html, /Email or phone — at least one/);
+    assert.doesNotMatch(html, /<form/i, key);
+    assert.doesNotMatch(html, /formspree/i, key);
+    assert.doesNotMatch(html, /SMB Package/, key);
+    assert.doesNotMatch(html, /cht-carousel/, key);
+    assert.equal((html.match(/<script type="application\/ld\+json">/g) || []).length, 3, key);
+    const title = ((html.match(/<title>([^<]*)<\/title>/) || [])[1] || "").replace(/&amp;/g, "&");
+    assert.ok(title.length > 0 && title.length <= 60, `${key}: title is ${title.length} chars`);
   }
 });
 
@@ -73,7 +72,6 @@ test("town page analytics events carry a town param and do not fire LinkedIn con
     assert.match(html, new RegExp(`track\\("book_setup_call_click", \\{ town: town \\}`));
     assert.match(html, /track\("phone_click", \{ town: town \}/);
     assert.match(html, /track\("email_click", \{ town: town \}/);
-    assert.match(html, /track\("generate_lead", \{ town: town \}/);
     assert.match(html, new RegExp(`var town = "${key}"`));
     assert.match(html, /typeof gtag === "function"/);
     assert.doesNotMatch(html, /lintrk\("track"/);
@@ -84,11 +82,8 @@ test("town page analytics events carry a town param and do not fire LinkedIn con
 });
 
 test("town and homepage JSON-LD include makesOffer, contactPoint and potentialAction and parse", () => {
-  const files = [
-    ...towns.map((k) => join(root, "seo/landers", `ai-automation-${k}-colorado.html`)),
-    join(root, "static-site/index.html"),
-    join(root, "static-site/grok.html"),
-  ];
+  const townFiles = towns.map((k) => join(root, "seo/landers", `ai-automation-${k}-colorado.html`));
+  const files = [...townFiles, join(root, "static-site/index.html"), join(root, "static-site/grok.html")];
   for (const file of files) {
     const html = readFileSync(file, "utf8");
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -101,6 +96,11 @@ test("town and homepage JSON-LD include makesOffer, contactPoint and potentialAc
     assert.equal(biz.makesOffer?.["@type"], "Offer");
     assert.equal(biz.makesOffer?.itemOffered?.["@type"], "Service");
     const types = (biz.potentialAction || []).map((a) => a["@type"]);
+    if (townFiles.includes(file)) {
+      // Town pages have no form, so the only action is booking a call.
+      assert.deepEqual(types, ["ReserveAction"], file);
+      continue;
+    }
     assert.ok(types.includes("ReserveAction"), file);
     assert.ok(types.includes("CommunicateAction"), file);
     assert.ok(types.includes("ContactAction"), file);

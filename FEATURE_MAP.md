@@ -390,7 +390,6 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Key sections:
   - Breadcrumb
   - Hero and town intro
-  - The package
   - Case study
   - What Peak Signal does for Idaho Springs businesses
   - How we would start
@@ -400,13 +399,12 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - Areas we serve
 - CTAs:
   - Book a call → https://calendly.com/hello-peaksignal/30min
-  - See what's included → #package
   - Idaho Springs call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
 - In-page links:
   - AI services in Silverthorne → /ai-automation-silverthorne-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: https://formspree.io/f/mgobgrlr
-- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
+- Forms: none
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
 - Nav links:
   - The System → /#system
   - Offers → /#offers
@@ -433,7 +431,6 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Key sections:
   - Breadcrumb
   - Hero and town intro
-  - The package
   - Case study
   - What Peak Signal does for Silverthorne businesses
   - How we would start
@@ -443,13 +440,12 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - Areas we serve
 - CTAs:
   - Book a call → https://calendly.com/hello-peaksignal/30min
-  - See what's included → #package
   - Silverthorne call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
 - In-page links:
   - AI services in Idaho Springs → /ai-automation-idaho-springs-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: https://formspree.io/f/mgobgrlr
-- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
+- Forms: none
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
 - Nav links:
   - The System → /#system
   - Offers → /#offers
@@ -476,7 +472,6 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Key sections:
   - Breadcrumb
   - Hero and town intro
-  - The package
   - Case study
   - What Peak Signal does for Glenwood Springs businesses
   - How we would start
@@ -486,13 +481,12 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - Areas we serve
 - CTAs:
   - Book a call → https://calendly.com/hello-peaksignal/30min
-  - See what's included → #package
   - Glenwood Springs call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
 - In-page links:
   - AI services in Rifle → /ai-automation-rifle-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: https://formspree.io/f/mgobgrlr
-- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
+- Forms: none
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
 - Nav links:
   - The System → /#system
   - Offers → /#offers
@@ -519,7 +513,6 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Key sections:
   - Breadcrumb
   - Hero and town intro
-  - The package
   - Case study
   - What Peak Signal does for Rifle businesses
   - How we would start
@@ -529,13 +522,12 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - Areas we serve
 - CTAs:
   - Book a call → https://calendly.com/hello-peaksignal/30min
-  - See what's included → #package
   - Rifle call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
 - In-page links:
   - AI services in Glenwood Springs → /ai-automation-glenwood-springs-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: https://formspree.io/f/mgobgrlr
-- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
+- Forms: none
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
 - Nav links:
   - The System → /#system
   - Offers → /#offers
@@ -562,7 +554,6 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Key sections:
   - Breadcrumb
   - Hero and town intro
-  - The package
   - Case study
   - What Peak Signal does for Grand Junction businesses
   - How we would start
@@ -572,13 +563,12 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - Areas we serve
 - CTAs:
   - Book a call → https://calendly.com/hello-peaksignal/30min
-  - See what's included → #package
   - Grand Junction call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
 - In-page links:
   - AI services in Delta → /ai-automation-delta-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: https://formspree.io/f/mgobgrlr
-- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
+- Forms: none
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
 - Nav links:
   - The System → /#system
   - Offers → /#offers
@@ -605,7 +595,6 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Key sections:
   - Breadcrumb
   - Hero and town intro
-  - The package
   - Case study
   - What Peak Signal does for Delta businesses
   - How we would start
@@ -615,13 +604,12 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - Areas we serve
 - CTAs:
   - Book a call → https://calendly.com/hello-peaksignal/30min
-  - See what's included → #package
   - Delta call and email links → tel:+19706605088, mailto:hello.peaksignal@gmail.com
 - In-page links:
   - AI services in Grand Junction → /ai-automation-grand-junction-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: https://formspree.io/f/mgobgrlr
-- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList
+- Forms: none
+- JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
 - Nav links:
   - The System → /#system
   - Offers → /#offers

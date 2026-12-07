@@ -21,6 +21,24 @@
     "static-site/terms.html": "Terms · Peak Signal",
 
     // Guide title is the approved frontmatter title, which adds the "which fits" question the h1 leaves off.
-    "static-site/guides/ucaas-vs-traditional-business-phone-line.html": "UCaaS vs. a traditional business phone line: which fits a small business? | Peak Signal"
+    "static-site/guides/ucaas-vs-traditional-business-phone-line.html": "UCaaS vs. a traditional business phone line: which fits a small business? | Peak Signal",
+
+    // Town page: approved draft title (<=60 chars); the H1 stays the longer "AI Services for Small Businesses" line.
+    "seo/landers/ai-automation-idaho-springs-colorado.html": "AI Consulting & Websites in Idaho Springs, CO | Peak Signal",
+
+    // Town page: approved draft title (<=60 chars); the H1 stays the longer "AI Services for Small Businesses" line.
+    "seo/landers/ai-automation-silverthorne-colorado.html": "AI Consulting & Websites in Silverthorne, CO | Peak Signal",
+
+    // Town page: approved draft title (<=60 chars); the H1 stays the longer "AI Services for Small Businesses" line.
+    "seo/landers/ai-automation-glenwood-springs-colorado.html": "AI Consulting & Websites in Glenwood Springs | Peak Signal",
+
+    // Town page: approved draft title (<=60 chars); the H1 stays the longer "AI Services for Small Businesses" line.
+    "seo/landers/ai-automation-rifle-colorado.html": "AI Consulting & Websites in Rifle, CO | Peak Signal",
+
+    // Town page: approved draft title (<=60 chars); the H1 stays the longer "AI Services for Small Businesses" line.
+    "seo/landers/ai-automation-grand-junction-colorado.html": "AI Consulting & Websites in Grand Junction, CO | Peak Signal",
+
+    // Town page: approved draft title (<=60 chars); the H1 stays the longer "AI Services for Small Businesses" line.
+    "seo/landers/ai-automation-delta-colorado.html": "AI Consulting & Websites in Delta, CO | Peak Signal"
   }
 }
