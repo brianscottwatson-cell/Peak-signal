@@ -4,7 +4,35 @@
     "Brian at Peak Signal"
   ],
   "howToAllow": "Add the exact price token from the failure, such as \"$52\" or \"$1,200.00\", to priceAllowlist. A token allows only that exact string. brianAllowlist is the one exact from-line string, and it is allowed only in static-site/privacy.html and static-site/terms.html. pagePriceAllowlist maps one page file to the exact price tokens allowed on that page only; every other price on that page, and those tokens on any other page, still fail. Every entry also needs a record in allowlistApprovals: {list, page (pagePriceAllowlist only), value, reason, approvedBy, expires as YYYY-MM-DD}. scripts/allowlist-approvals.test.mjs fails on a missing record, a blank field, or a past expiry.",
-  "pagePriceAllowlist": {},
+  "pagePriceAllowlist": {
+    "static-site/index.html": [
+      "$2,500",
+      "$1,000",
+      "$5,000",
+      "$2,000",
+      "$10,000"
+    ],
+    "static-site/rebuild/pricing.html": [
+      "$2,500",
+      "$1,000",
+      "$5,000",
+      "$2,000",
+      "$10,000"
+    ],
+    "static-site/rebuild/ai-services.html": [
+      "$2,500",
+      "$1,000",
+      "$5,000",
+      "$2,000",
+      "$10,000"
+    ],
+    "static-site/rebuild/ai-services/ai-receptionist.html": [
+      "$2,500"
+    ],
+    "static-site/rebuild/ai-services/website-builds.html": [
+      "$5,000"
+    ]
+  },
   "allowlistApprovals": [
     {
       "list": "brianAllowlist",
@@ -12,6 +40,142 @@
       "reason": "Texting from-line in privacy.html and terms.html. #58 (dec9a4f) removed Brian from all other public copy and kept this line; the guardrail fails any other public Brian.",
       "approvedBy": "brian (pre-existing)",
       "expires": "2027-06-30"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/index.html",
+      "value": "$2,500",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/index.html",
+      "value": "$1,000",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/index.html",
+      "value": "$5,000",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/index.html",
+      "value": "$2,000",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/index.html",
+      "value": "$10,000",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/rebuild/pricing.html",
+      "value": "$2,500",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/rebuild/pricing.html",
+      "value": "$1,000",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/rebuild/pricing.html",
+      "value": "$5,000",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/rebuild/pricing.html",
+      "value": "$2,000",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/rebuild/pricing.html",
+      "value": "$10,000",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/rebuild/ai-services.html",
+      "value": "$2,500",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/rebuild/ai-services.html",
+      "value": "$1,000",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/rebuild/ai-services.html",
+      "value": "$5,000",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/rebuild/ai-services.html",
+      "value": "$2,000",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/rebuild/ai-services.html",
+      "value": "$10,000",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/rebuild/ai-services/ai-receptionist.html",
+      "value": "$2,500",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/rebuild/ai-services/website-builds.html",
+      "value": "$5,000",
+      "reason": "Phase 2 pricing from the Dec 9 2026 rebuild brief. Starter is $2,500 up front and $1,000 a month, Growth is $5,000 and $2,000 a month, Premium is $10,000 and $5,000 a month. A website build is $5,000 and a voice agent is $2,500, both one time. This page may show this exact amount.",
+      "approvedBy": "brian (phase 2 brief, Dec 9 2026)",
+      "expires": "2027-12-09"
     }
   ]
 }

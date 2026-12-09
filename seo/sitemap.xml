@@ -3,15 +3,11 @@
   <!-- lastmod is the git commit date of that page's source file. Update a URL when that page changes. -->
   <url>
     <loc>https://getpeaksignal.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://getpeaksignal.com/about</loc>
-    <lastmod>2026-12-02</lastmod>
-  </url>
-  <url>
-    <loc>https://getpeaksignal.com/ai-deployments</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://getpeaksignal.com/telecom</loc>
@@ -19,27 +15,27 @@
   </url>
   <url>
     <loc>https://getpeaksignal.com/contact</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://getpeaksignal.com/privacy</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://getpeaksignal.com/terms</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://getpeaksignal.com/ai-websites-evergreen-co</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://getpeaksignal.com/ai-automation-evergreen-colorado</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://getpeaksignal.com/ai-agents-small-business-evergreen</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://getpeaksignal.com/guides/rural-mountain-business-internet-colorado</loc>
@@ -55,30 +51,95 @@
   </url>
   <url>
     <loc>https://getpeaksignal.com/guides/what-an-ai-deployment-looks-like</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://getpeaksignal.com/ai-automation-idaho-springs-colorado</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://getpeaksignal.com/ai-automation-silverthorne-colorado</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://getpeaksignal.com/ai-automation-glenwood-springs-colorado</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://getpeaksignal.com/ai-automation-rifle-colorado</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://getpeaksignal.com/ai-automation-grand-junction-colorado</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://getpeaksignal.com/ai-automation-delta-colorado</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/ai-services</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/ai-services/ai-receptionist</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/ai-services/workflow-automation</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/ai-services/website-builds</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/ai-services/enterprise</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/technology-advisor</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/technology-advisor/business-internet</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/technology-advisor/business-phone</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/technology-advisor/cloud</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/pricing</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/free-scoping-call</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/thank-you</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/colorado</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/proof</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/proof/colorado-hot-tub</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://getpeaksignal.com/guides</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>
+

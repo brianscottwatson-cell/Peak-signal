@@ -2,8 +2,8 @@
   "key": "silverthorne",
   "name": "Silverthorne",
   "slug": "/ai-automation-silverthorne-colorado",
-  "title": "AI Consulting & Websites in Silverthorne, CO | Peak Signal",
-  "meta": "Peak Signal helps Silverthorne small service businesses with AI consulting, automation and websites. You approve every send.",
+  "title": "AI services in Silverthorne, CO | Peak Signal",
+  "meta": "Peak Signal helps Silverthorne businesses at the Outlets, along the Blue River, and in Summit County lodging. The scoping call is free.",
   "intro": [
     "Silverthorne calls itself the “year-round heart of Summit County.” The town sits between the Gore Range and the Continental Divide, and it began as a makeshift camp for workers building Dillon Reservoir in the early 1960s before settling in as a stop along I-70. It was incorporated in 1967 and counted 4,402 residents in 2020. Today the Outlets at Silverthorne sit just off the interstate, about an hour from Denver, with three villages along the Blue River.",
     "That history shapes how a Silverthorne business gets its customers. Some are neighbors who call again and again; others are one-time travelers who need an answer fast. Peak Signal helps small service businesses here sort out which is which and build the follow-up that fits. We work with Silverthorne businesses remotely, from Evergreen, and you approve what goes out."
@@ -93,7 +93,9 @@
     ]
   },
   "near": [
-    "idaho-springs"
+    "idaho-springs",
+    "glenwood-springs",
+    "evergreen"
   ],
   "jsonld": {
     "business": {

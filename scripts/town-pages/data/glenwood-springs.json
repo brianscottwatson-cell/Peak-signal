@@ -2,8 +2,8 @@
   "key": "glenwood-springs",
   "name": "Glenwood Springs",
   "slug": "/ai-automation-glenwood-springs-colorado",
-  "title": "AI Consulting & Websites in Glenwood Springs | Peak Signal",
-  "meta": "Peak Signal helps Glenwood Springs small service businesses with AI consulting, automation and websites. You approve every send.",
+  "title": "AI services in Glenwood Springs, CO | Peak Signal",
+  "meta": "Peak Signal helps Glenwood Springs businesses on Grand Avenue and in the Roaring Fork Valley. AI services and technology advice. The scoping call is free.",
   "intro": [
     "Glenwood Springs is the Garfield County seat, home to 9,963 people in the 2020 census, and it sits where the Roaring Fork and Colorado rivers meet. Off I-70 at Exit 116, between Aspen and Vail, visitors find the Glenwood Hot Springs pool on North River Street, Glenwood Caverns Adventure Park above town, and Glenwood Canyon's hiking, biking and rafting. Hanging Lake in the canyon requires a timed reservation for every hiker.",
     "A business in that setting answers the same practical questions all day: what time, how to get there, whether there is room, and what changed. Peak Signal helps small service businesses in Glenwood Springs keep those answers consistent across their website, phone and email, and cut down on the follow-up that piles up behind them. We work with Glenwood Springs businesses remotely, from Evergreen, and you approve what goes out."
@@ -93,7 +93,10 @@
     ]
   },
   "near": [
-    "rifle"
+    "rifle",
+    "silverthorne",
+    "grand-junction",
+    "idaho-springs"
   ],
   "jsonld": {
     "business": {

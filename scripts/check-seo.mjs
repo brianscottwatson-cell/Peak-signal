@@ -131,6 +131,15 @@ function indexedHtmlFiles(root) {
     const rel = `static-site/${name}`;
     if (existsSync(join(root, rel))) files.push(rel);
   }
+  function walkHtml(dir, prefix) {
+    if (!existsSync(dir)) return;
+    for (const name of readdirSync(dir, { withFileTypes: true })) {
+      const rel = `${prefix}/${name.name}`;
+      if (name.isDirectory()) walkHtml(join(dir, name.name), rel);
+      else if (name.name.endsWith(".html")) files.push(rel);
+    }
+  }
+  walkHtml(join(root, "static-site", "rebuild"), "static-site/rebuild");
   const guideDir = join(root, "static-site", "guides");
   if (existsSync(guideDir)) {
     for (const name of readdirSync(guideDir).sort()) {

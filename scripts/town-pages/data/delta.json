@@ -2,10 +2,10 @@
   "key": "delta",
   "name": "Delta",
   "slug": "/ai-automation-delta-colorado",
-  "title": "AI Consulting & Websites in Delta, CO | Peak Signal",
-  "meta": "Peak Signal helps Delta small service businesses with AI consulting, automation and websites. You approve every send.",
+  "title": "AI services in Delta, CO | Peak Signal",
+  "meta": "Peak Signal helps Delta businesses on Main Street and the farms, orchards, and suppliers of Delta County. The scoping call is free.",
   "intro": [
-    "Delta is a home-rule city, the Delta County seat and the county's most populous municipality, with 9,035 residents in the 2020 census. It sits where the Gunnison and Uncompahgre Rivers meet, and it is home to the U.S. Forest Service headquarters for the Grand Mesa, Gunnison and Uncompahgre National Forests. The 2022 Agriculture Census counted 1,511 farms in Delta County. Nearby, Cedaredge is known for apples, peaches and wine, and Crawford has long been known as a cow town. Fort Uncompahgre, a reconstructed trading post, is part of the town's history.",
+    "Delta is a home-rule city, the Delta County seat and the county's most populous municipality, with 9,035 residents in the 2020 census. It sits where the Gunnison and Uncompahgre Rivers meet, and it is home to the U.S. Forest Service headquarters for the Grand Mesa, Gunnison and Uncompahgre National Forests. The 2022 Agriculture Census counted 1,511 farms in Delta County. Nearby, Cedaredge is known for apples, peaches and wine, and Crawford has long been known as a cow town.",
     "Around those farms, orchards and ranches sit the suppliers and service shops that keep them running: quoting, orders, scheduling and the follow-up that piles up in harvest weeks and in the slow ones. Peak Signal helps small service businesses in Delta cut down on that repeat work without throwing out the software they already use. We work with Delta businesses remotely, from Evergreen, and you approve what goes out under your name."
   ],
   "services": {
@@ -93,7 +93,9 @@
     ]
   },
   "near": [
-    "grand-junction"
+    "grand-junction",
+    "rifle",
+    "glenwood-springs"
   ],
   "jsonld": {
     "business": {

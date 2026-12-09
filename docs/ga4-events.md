@@ -9,6 +9,9 @@ The site sends these through the existing `gtag` snippet (`static-site/lead.js`)
 | `generate_lead` | A short lead form is accepted by Formspree, the contact form is submitted, or a telecom quote is saved | `form_id`, `page`, `town`, `transport_type` |
 | `click_to_call` | A click on any `tel:` link | `form_id` (empty), `page`, `town`, `link_url`, `transport_type` |
 | `book_call` | A click on a `calendly.com` link (`booking_status=click`), or a Calendly `calendly.event_scheduled` postMessage (`booking_status=scheduled`) | `form_id` (empty), `page`, `town`, `link_url`, `booking_status`, `transport_type` |
+| `demo_call_click` | A click on a link with `data-ps-event="demo_call"` (the "Hear our voice agent" control). That click does not also send `click_to_call`. | `link_url`, `link_location` |
+| `scoping_cta_click` | A click on a link with `data-ps-event="scoping"` | `link_url`, `link_location` |
+| `pricing_tier_click` | A click on a link with `data-ps-event="pricing_tier"` | `link_url`, `tier` |
 
 `page` is the path (`/`, `/contact`, `/ai-automation-delta-colorado`). `town` is `homepage` on `/`, the town key on `/ai-automation-<town>-colorado` (for example `delta`), `grok` on `/grok`, and empty on other pages. `transport_type` is `beacon` so the hit can leave with the click.
 

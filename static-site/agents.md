@@ -8,6 +8,7 @@ Peak Signal is an AI services company and reseller in Evergreen, Colorado, servi
 - **Websites and local search:** site builds, search, and Google Business Profile tuning.
 - **AI deployments for teams:** a forward deployed engineer works remotely with your team and sets up an AI operating system as the backbone of your business. https://getpeaksignal.com/ai-deployments
 - **Business telecom, internet, voice, and cloud sourcing:** business phone, UCaaS, and connectivity, sourced for you, then kept running. https://getpeaksignal.com/telecom
+- **Public lanes:** AI services at https://getpeaksignal.com/ai-services and technology advice at https://getpeaksignal.com/technology-advisor. Pricing is at https://getpeaksignal.com/pricing. The old AI deployments address redirects to https://getpeaksignal.com/ai-services/enterprise.
 
 ## Results
 
