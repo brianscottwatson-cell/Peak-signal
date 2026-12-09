@@ -1,0 +1,377 @@
+/**
+ * Lead measurement for getpeaksignal.com.
+ * Events (mark as key events in GA4 property 565908050, measurement ID G-KKCMQKGMM3):
+ *   generate_lead, click_to_call, book_call
+ * Parameters on every event: form_id, page, town, transport_type.
+ * See docs/ga4-events.md.
+ *
+ * Add ?ps_debug=1 to print each event in the console and in a panel on the page.
+ */
+import { clip, validEmail, validPhone } from "./contact-rules.mjs";
+
+export const ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid"];
+const STORE = "ps_attr";
+
+export const MESSAGES = {
+  name: "Enter your name.",
+  business: "Enter the business name.",
+  email: "Enter an email address.",
+  phone: "Enter a phone number with at least 10 digits.",
+  help: "Select what you want help with.",
+  consent: "Check the box: Peak Signal may contact me about this request.",
+  sent: "Thanks. Peak Signal has your note.",
+  failed: "We could not send that. Try again.",
+};
+
+export function pagePath(pathname) {
+  let path = String(pathname || "/");
+  try {
+    path = decodeURIComponent(path);
+  } catch {
+    /* keep the raw path */
+  }
+  const query = path.indexOf("?");
+  if (query >= 0) path = path.slice(0, query);
+  if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+  if (!path.startsWith("/")) path = `/${path}`;
+  return path || "/";
+}
+
+export function townFromPath(pathname) {
+  const path = pagePath(pathname);
+  const town = /^\/ai-automation-([a-z0-9-]+)-colorado$/.exec(path);
+  if (town) return town[1];
+  if (path === "/") return "homepage";
+  if (path === "/grok") return "grok";
+  return "";
+}
+
+export function eventForHref(href) {
+  const raw = String(href || "").trim();
+  if (!raw) return null;
+  if (/^tel:/i.test(raw)) return "click_to_call";
+  try {
+    const url = new URL(raw, "https://getpeaksignal.com");
+    if (url.protocol === "tel:") return "click_to_call";
+    const host = url.hostname.toLowerCase();
+    if (host === "calendly.com" || host.endsWith(".calendly.com")) return "book_call";
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+export function normalizeWebsite(value) {
+  const v = String(value || "").trim();
+  if (v && !/^[a-z][a-z0-9+.-]*:\/\//i.test(v) && /^[^\s@]+\.[^\s@]+$/.test(v)) return `https://${v}`;
+  return v;
+}
+
+/** First-touch UTM and gclid for this tab. URL fills only keys not already stored. */
+export function readAttribution(search, storedJson) {
+  let stored = {};
+  try {
+    const parsed = JSON.parse(storedJson || "{}");
+    if (parsed && typeof parsed === "object") stored = parsed;
+  } catch {
+    stored = {};
+  }
+  const params = new URLSearchParams(String(search || "").replace(/^\?/, ""));
+  const values = {};
+  let changed = false;
+  for (const key of ATTR_KEYS) {
+    const kept = typeof stored[key] === "string" ? stored[key] : "";
+    const incoming = (params.get(key) || "").trim().slice(0, 200);
+    const next = kept || incoming;
+    if (next) values[key] = next;
+    if (next !== kept) changed = true;
+  }
+  return { values, changed, json: JSON.stringify(values) };
+}
+
+export function calendlyScheduled(origin, data) {
+  let host = "";
+  try {
+    host = new URL(origin).hostname.toLowerCase();
+  } catch {
+    return null;
+  }
+  if (host !== "calendly.com" && !host.endsWith(".calendly.com")) return null;
+  let payload = data;
+  if (typeof payload === "string") {
+    try {
+      payload = JSON.parse(payload);
+    } catch {
+      return null;
+    }
+  }
+  if (!payload || payload.event !== "calendly.event_scheduled") return null;
+  const uri = payload.payload && payload.payload.event && payload.payload.event.uri;
+  return { link_url: uri ? String(uri) : "" };
+}
+
+function named(form, name) {
+  if (!form.elements || !form.elements.namedItem) return null;
+  return form.elements.namedItem(name);
+}
+
+export function fieldProblems(form) {
+  const name = clip(named(form, "name")?.value, 120);
+  const business = clip(named(form, "business_name")?.value, 160);
+  const email = clip(named(form, "email")?.value, 120);
+  const phone = clip(named(form, "phone")?.value, 32);
+  const help = clip(named(form, "help_with")?.value, 80);
+  const consent = named(form, "consent");
+  const problems = [];
+  if (!name) problems.push(MESSAGES.name);
+  if (!business) problems.push(MESSAGES.business);
+  if (!validEmail(email)) problems.push(MESSAGES.email);
+  if (!validPhone(phone)) problems.push(MESSAGES.phone);
+  if (!help) problems.push(MESSAGES.help);
+  if (!consent || !consent.checked) problems.push(MESSAGES.consent);
+  return problems;
+}
+
+function debugOn(win) {
+  try {
+    const search = win.location && win.location.search ? win.location.search : "";
+    if (/(?:^|[?&])ps_debug=1(?:&|$)/.test(search)) return true;
+    return win.localStorage && win.localStorage.getItem("ps_debug") === "1";
+  } catch {
+    return false;
+  }
+}
+
+function formatParams(params) {
+  const parts = ["form_id", "page", "town"].map((key) => `${key}=${params[key] || ""}`);
+  if (params.link_url) parts.push(`link_url=${params.link_url}`);
+  if (params.booking_status) parts.push(`booking_status=${params.booking_status}`);
+  parts.push(`transport_type=${params.transport_type || "beacon"}`);
+  return parts.join(" ");
+}
+
+function remember(win, doc, name, params) {
+  const list = (win.__PEAK_EVENTS = win.__PEAK_EVENTS || []);
+  list.push({ event: name, params });
+  if (!debugOn(win)) return;
+  if (win.console && win.console.info) win.console.info("[peak-signal]", name, params);
+  if (!doc || !doc.body || !doc.createElement) return;
+  let panel = doc.getElementById && doc.getElementById("ps-debug-log");
+  if (!panel) {
+    panel = doc.createElement("pre");
+    panel.id = "ps-debug-log";
+    panel.setAttribute("aria-hidden", "true");
+    panel.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;max-height:38vh;overflow:auto;z-index:9999;margin:0;background:#09090b;color:#e4e4e7;border:1px solid #3f3f46;border-radius:12px;padding:8px 12px;font:12px/1.45 ui-monospace,monospace;white-space:pre-wrap";
+    doc.body.appendChild(panel);
+  }
+  panel.textContent += `${name} ${formatParams(params)}\n`;
+}
+
+function send(win, doc, name, extra) {
+  const path = pagePath(win.location && win.location.pathname);
+  const params = {
+    form_id: extra && extra.form_id != null ? String(extra.form_id) : "",
+    page: extra && extra.page != null ? String(extra.page) : path,
+    town: extra && extra.town != null ? String(extra.town) : townFromPath(path),
+    transport_type: "beacon",
+  };
+  if (extra && extra.link_url) params.link_url = String(extra.link_url);
+  if (extra && extra.booking_status) params.booking_status = String(extra.booking_status);
+  remember(win, doc, name, params);
+  if (typeof win.gtag === "function") {
+    try {
+      win.gtag("event", name, params);
+    } catch {
+      /* the debug log still has the event */
+    }
+  }
+}
+
+function loadAttribution(win) {
+  let raw = "{}";
+  try {
+    raw = (win.sessionStorage && win.sessionStorage.getItem(STORE)) || "{}";
+  } catch {
+    raw = "{}";
+  }
+  const attr = readAttribution(win.location && win.location.search, raw);
+  if (attr.changed) {
+    try {
+      win.sessionStorage.setItem(STORE, attr.json);
+    } catch {
+      /* the hidden fields still get this page's URL params */
+    }
+  }
+  return attr.values;
+}
+
+function fillHidden(form, win, values) {
+  const path = pagePath(win.location && win.location.pathname);
+  const page = named(form, "page");
+  const town = named(form, "town");
+  if (page) page.value = path;
+  if (town && !String(town.value || "").trim()) town.value = townFromPath(path);
+  for (const key of ATTR_KEYS) {
+    const input = named(form, key);
+    if (input && !String(input.value || "").trim() && values[key]) input.value = values[key];
+  }
+}
+
+function decorateCalendly(anchor, values) {
+  try {
+    const url = new URL(anchor.href);
+    const host = url.hostname.toLowerCase();
+    if (host !== "calendly.com" && !host.endsWith(".calendly.com")) return;
+    for (const key of ATTR_KEYS) {
+      if (values[key] && !url.searchParams.get(key)) url.searchParams.set(key, values[key]);
+    }
+    anchor.href = url.toString();
+  } catch {
+    /* leave the link unchanged */
+  }
+}
+
+function show(el, on) {
+  if (!el) return;
+  el.hidden = !on;
+  if (el.setAttribute) {
+    if (on) el.removeAttribute("hidden");
+    else el.setAttribute("hidden", "");
+  }
+}
+
+function prepareFields(form) {
+  const website = named(form, "website");
+  if (website) website.value = normalizeWebsite(clip(website.value, 200));
+  for (const [name, max] of [
+    ["name", 120],
+    ["business_name", 160],
+    ["email", 120],
+    ["phone", 32],
+    ["message", 2000],
+    ["help_with", 80],
+  ]) {
+    const input = named(form, name);
+    if (input && input.type !== "checkbox") input.value = clip(input.value, max);
+  }
+}
+
+function formIdOf(form) {
+  return form.getAttribute("data-ps-form-id") || (named(form, "form_id") && named(form, "form_id").value) || "";
+}
+
+function townOf(form, win) {
+  const input = named(form, "town");
+  const written = input && String(input.value || "").trim();
+  if (written) return written;
+  return townFromPath(win.location && win.location.pathname);
+}
+
+export function install(doc, win) {
+  if (!doc || !win || win.__peakLeadInstalled) return;
+  win.__peakLeadInstalled = true;
+  win.__PEAK_EVENTS = win.__PEAK_EVENTS || [];
+  const attribution = loadAttribution(win);
+  const forms = doc.querySelectorAll ? doc.querySelectorAll("form") : [];
+  for (const form of forms) fillHidden(form, win, attribution);
+
+  win.peakSignalTrack = function peakSignalTrack(name, extra) {
+    send(win, doc, name, extra || {});
+  };
+
+  doc.addEventListener("click", (event) => {
+    const node = event.target;
+    const anchor = node && node.closest ? node.closest("a") : null;
+    if (!anchor) return;
+    const href = anchor.getAttribute("href") || "";
+    const kind = eventForHref(href);
+    if (!kind) return;
+    if (kind === "book_call") decorateCalendly(anchor, attribution);
+    send(win, doc, kind, {
+      form_id: "",
+      link_url: anchor.href || href,
+      booking_status: kind === "book_call" ? "click" : "",
+    });
+  });
+
+  win.addEventListener("message", (event) => {
+    const scheduled = calendlyScheduled(event.origin, event.data);
+    if (!scheduled) return;
+    send(win, doc, "book_call", {
+      form_id: "",
+      link_url: scheduled.link_url,
+      booking_status: "scheduled",
+    });
+  });
+
+  doc.addEventListener("submit", (event) => {
+    const form = event.target;
+    if (!form || !form.getAttribute || form.getAttribute("data-ps-lead") == null) return;
+    const mode = form.getAttribute("data-ps-lead");
+    fillHidden(form, win, attribution);
+    prepareFields(form);
+    const trap = named(form, "_gotcha");
+    if (trap && String(trap.value || "").trim()) {
+      event.preventDefault();
+      if (mode === "ajax") {
+        show(form, false);
+        show(doc.getElementById(`${form.id}-success`), true);
+      }
+      return;
+    }
+    const id = formIdOf(form);
+    const town = townOf(form, win);
+    if (mode !== "ajax") {
+      send(win, doc, "generate_lead", { form_id: id, town });
+      return;
+    }
+    event.preventDefault();
+    const invalid = doc.getElementById(`${form.id}-invalid`);
+    const failed = doc.getElementById(`${form.id}-error`);
+    const success = doc.getElementById(`${form.id}-success`);
+    const problems = fieldProblems(form);
+    if (problems.length) {
+      if (invalid) invalid.textContent = problems.join(" ");
+      show(invalid, true);
+      show(failed, false);
+      if (invalid && invalid.focus) invalid.focus();
+      return;
+    }
+    show(invalid, false);
+    show(failed, false);
+    const button = form.querySelector ? form.querySelector('[type="submit"]') : null;
+    if (button) button.disabled = true;
+    const body = new FormData();
+    for (const name of ["_subject", "_gotcha", "form_id", "page", "town", ...ATTR_KEYS, "name", "business_name", "email", "phone", "website", "help_with", "message", "consent"]) {
+      const input = named(form, name);
+      if (!input) continue;
+      if ((input.type || input.getAttribute?.("type")) === "checkbox") {
+        if (input.checked) body.append(name, input.value || "yes");
+        continue;
+      }
+      body.append(name, input.value || "");
+    }
+    const fetchImpl = win.fetch;
+    Promise.resolve()
+      .then(() => fetchImpl(form.action || form.getAttribute("action"), {
+        method: "POST",
+        body,
+        headers: { Accept: "application/json" },
+      }))
+      .then((res) => {
+        if (!res || !res.ok) throw new Error("form");
+        send(win, doc, "generate_lead", { form_id: id, town });
+        show(form, false);
+        show(success, true);
+        if (success && success.focus) success.focus();
+      })
+      .catch(() => {
+        show(failed, true);
+        if (button) button.disabled = false;
+      });
+  });
+}
+
+if (typeof document !== "undefined" && typeof document.querySelectorAll === "function") {
+  install(document, globalThis);
+}

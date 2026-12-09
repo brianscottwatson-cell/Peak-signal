@@ -5,6 +5,7 @@
 !static-site/guides/
 !static-site/guides/*.html
 !static-site/telecom-chat.js
+!static-site/lead.js
 !static-site/contact-rules.mjs
 !static-site/telecom-visitor-copy.mjs
 !static-site/telecom-carrier-rules.mjs

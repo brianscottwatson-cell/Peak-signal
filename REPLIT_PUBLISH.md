@@ -25,7 +25,7 @@ That manifest is the only copy list. CI (`--check`) fails if a served file, or a
 4. Rebuild the api-server, then Publish Autoscale.
 5. Check (each should print `200`):
    ```
-   for p in / about telecom guides/what-an-ai-deployment-looks-like ai-automation-delta-colorado tailwind.css llms.txt agents.md telecom/catalog.json images/telecom/ringcentral.webp 561e3578a4683d5290c4773ae1de5a76.txt; do curl -sS -o /dev/null -w "%{http_code} $p\n" "https://getpeaksignal.com/${p#/}"; done
+   for p in / about telecom guides/what-an-ai-deployment-looks-like ai-automation-delta-colorado tailwind.css lead.js llms.txt agents.md telecom/catalog.json images/telecom/ringcentral.webp 561e3578a4683d5290c4773ae1de5a76.txt; do curl -sS -o /dev/null -w "%{http_code} $p\n" "https://getpeaksignal.com/${p#/}"; done
    curl -sI -H 'Host: www.getpeaksignal.com' https://getpeaksignal.com/telecom   # expect 301 to the apex
    ```
 6. From a machine that can reach the public site: `node scripts/indexnow-ping.mjs --publish`. Without `--publish` it only prints the body. Do not add this command to GitHub Actions.

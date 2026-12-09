@@ -13,6 +13,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { leadFormSection } from "../lead-form.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const dataDir = join(root, "scripts/town-pages/data");
@@ -127,25 +128,7 @@ function enrichBusiness(t, url, service) {
   return { business, service: svc };
 }
 
-function trackingScript(t) {
-  const town = JSON.stringify(t.key);
-  return `<script>
-  (function () {
-    var town = ${town};
-    function track(name, params) {
-      if (typeof gtag === "function") gtag("event", name, params);
-    }
-    document.addEventListener("click", function (event) {
-      var a = event.target && event.target.closest ? event.target.closest("a") : null;
-      if (!a) return;
-      var href = a.getAttribute("href") || "";
-      if (href.indexOf("calendly.com") !== -1) track("book_setup_call_click", { town: town });
-      else if (href.indexOf("tel:") === 0) track("phone_click", { town: town });
-      else if (href.indexOf("mailto:") === 0) track("email_click", { town: town });
-    });
-  })();
-</script>`;
-}
+const leadScript = `<script type="module" src="/lead.js"></script>`;
 
 
 const towns = readdirSync(dataDir).filter((f) => f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(join(dataDir, f), "utf8")));
@@ -325,6 +308,7 @@ ${gtag}
         </div>
         ${btn(BOOK, "Book a call", "shrink-0")}
       </div>
+      ${leadFormSection({ formId: `town-${t.key}`, page: t.slug, town: t.key })}
       ${bookMore}
     </section>
 
@@ -343,7 +327,7 @@ ${gtag}
 
   ${footer}
 ${navScript}
-${trackingScript(t)}
+${leadScript}
 ${linkedin}
 ${cloudflare}
 </body>

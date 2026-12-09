@@ -44,6 +44,7 @@ const routes = {
   "/robots.txt": "static-site/robots.txt",
   "/google166e848c42566a74.html": "static-site/google166e848c42566a74.html",
   "/tailwind.css": "static-site/tailwind.css",
+  "/lead.js": "static-site/lead.js",
   "/images/cht-before-after.webp": "static-site/images/cht-before-after.webp",
   "/sitemap.xml": "seo/sitemap.xml",
   "/ai-websites-evergreen-co": "seo/landers/ai-websites-evergreen-co.html",
