@@ -57,6 +57,7 @@
     { "source": "/images/cht-before-after.webp", "destination": "/static-site/images/cht-before-after.webp" },
     { "source": "/images/telecom/:file", "destination": "/static-site/images/telecom/:file" },
     { "source": "/telecom-chat.js", "destination": "/static-site/telecom-chat.js" },
+    { "source": "/lead.js", "destination": "/static-site/lead.js" },
     { "source": "/contact-rules.mjs", "destination": "/static-site/contact-rules.mjs" },
     { "source": "/telecom-visitor-copy.mjs", "destination": "/static-site/telecom-visitor-copy.mjs" },
     { "source": "/telecom-carrier-rules.mjs", "destination": "/static-site/telecom-carrier-rules.mjs" },
@@ -95,6 +96,10 @@
     },
     {
       "source": "/telecom-chat.js",
+      "headers": [{ "key": "Content-Type", "value": "text/javascript; charset=utf-8" }]
+    },
+    {
+      "source": "/lead.js",
       "headers": [{ "key": "Content-Type", "value": "text/javascript; charset=utf-8" }]
     }
   ]

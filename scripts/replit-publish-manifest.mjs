@@ -41,6 +41,7 @@ export const PUBLISH_FILES = [
   "static-site/images/grok/GrokBot-Wordmark-Wht.png",
   "static-site/images/peak-signal-logo.svg",
   "static-site/index.html",
+  "static-site/lead.js",
   "static-site/llms-full.txt",
   "static-site/llms.txt",
   "static-site/privacy.html",

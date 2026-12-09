@@ -200,6 +200,10 @@ staticSiteRouter.get("/telecom-chat.js", (_req: Request, res: Response) => {
   sendScript(res, "telecom-chat.js");
 });
 
+staticSiteRouter.get("/lead.js", (_req: Request, res: Response) => {
+  sendScript(res, "lead.js");
+});
+
 staticSiteRouter.get("/contact-rules.mjs", (_req: Request, res: Response) => {
   sendScript(res, "contact-rules.mjs");
 });

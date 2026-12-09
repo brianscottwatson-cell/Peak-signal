@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 // CI's unit-test step lists this file. These imports run the town-page and
 // publish-manifest suites there too (the push token cannot edit workflows).
 import "./town-pages.test.mjs";
+import "./lead.test.mjs";
 import "./replit-publish-manifest.test.mjs";
 import "./openapi-route.test.mjs";
 import "./change-report.test.mjs";

@@ -53,11 +53,18 @@ test("committed town pages match the shared town template and data", () => {
   assert.equal(res.status, 0, res.stderr + res.stdout);
 });
 
-test("town pages have no lead form", () => {
+test("town pages have one short lead form and keep the existing schema blocks", () => {
   for (const key of towns) {
     const html = page(key);
-    assert.doesNotMatch(html, /<form/i, key);
-    assert.doesNotMatch(html, /formspree/i, key);
+    assert.equal((html.match(/<form\b/gi) || []).length, 1, key);
+    assert.match(html, new RegExp(`action="${FORM}" method="POST"`), key);
+    assert.match(html, new RegExp(`data-ps-form-id="town-${key}"`), key);
+    assert.match(html, new RegExp(`name="town" value="${key}"`), key);
+    assert.match(html, new RegExp(`name="page" value="/ai-automation-${key}-colorado"`), key);
+    assert.match(html, /name="_gotcha"/, key);
+    assert.match(html, /name="gclid"/, key);
+    assert.match(html, /name="help_with"/, key);
+    assert.equal((html.match(/src="\/lead\.js"/g) || []).length, 1, key);
     assert.doesNotMatch(html, /SMB Package/, key);
     assert.doesNotMatch(html, /cht-carousel/, key);
     assert.equal((html.match(/<script type="application\/ld\+json">/g) || []).length, 3, key);
@@ -66,14 +73,11 @@ test("town pages have no lead form", () => {
   }
 });
 
-test("town page analytics events carry a town param and do not fire LinkedIn conversions", () => {
+test("town pages load the shared lead script and do not fire LinkedIn conversions", () => {
   for (const key of towns) {
     const html = page(key);
-    assert.match(html, new RegExp(`track\\("book_setup_call_click", \\{ town: town \\}`));
-    assert.match(html, /track\("phone_click", \{ town: town \}/);
-    assert.match(html, /track\("email_click", \{ town: town \}/);
-    assert.match(html, new RegExp(`var town = "${key}"`));
-    assert.match(html, /typeof gtag === "function"/);
+    assert.doesNotMatch(html, /book_setup_call_click/, key);
+    assert.doesNotMatch(html, /phone_click/, key);
     assert.doesNotMatch(html, /lintrk\("track"/);
     assert.equal((html.match(/gtag\/js\?id=G-KKCMQKGMM3/g) || []).length, 1);
     assert.equal((html.match(/_linkedin_partner_id = "10477556"/g) || []).length, 1);
@@ -97,7 +101,7 @@ test("town and homepage JSON-LD include makesOffer, contactPoint and potentialAc
     assert.equal(biz.makesOffer?.itemOffered?.["@type"], "Service");
     const types = (biz.potentialAction || []).map((a) => a["@type"]);
     if (townFiles.includes(file)) {
-      // Town pages have no form, so the only action is booking a call.
+      // The lead form is not added to schema. Booking stays the only action.
       assert.deepEqual(types, ["ReserveAction"], file);
       continue;
     }

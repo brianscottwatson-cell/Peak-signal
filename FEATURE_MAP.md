@@ -10,13 +10,14 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /
 - Source file: static-site/index.html
-- Purpose: Homepage for AI-first modernization, with the Foundation, Solutions, Colorado Hot Tub case study, FAQ, and a booked call.
+- Purpose: Homepage for AI-first modernization, with the Foundation, Solutions, Colorado Hot Tub case study, FAQ, a short note form, and a booked call.
 - H1: Modernize your business.
 - Key sections:
   - Foundation
   - Solutions
   - Case study
   - Frequently Asked Questions
+  - Send a note
   - Book a call
 - CTAs:
   - Book a call → https://calendly.com/hello-peaksignal/30min
@@ -24,7 +25,9 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - coloradohottubllc.com → https://coloradohottubllc.com/
   - AI Deployments → /ai-deployments
   - privacy policy → /privacy
-- Forms: none
+- Forms: https://formspree.io/f/mgobgrlr
+  - Method: POST
+  - Submit: Send
 - JSON-LD @types: ProfessionalService, Person, FAQPage
 - Nav links:
   - Peak Signal → /
@@ -356,6 +359,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - Simple stack story
   - Example flows
   - FAQ
+  - Send a note
 - CTAs:
   - Map your first automation → /contact
   - Contact Peak Signal → /contact
@@ -368,7 +372,9 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - AI automation Evergreen → /ai-automation-evergreen-colorado
   - AI agents Evergreen → /ai-agents-small-business-evergreen
   - AI Deployments → /ai-deployments
-- Forms: none
+- Forms: https://formspree.io/f/mgobgrlr
+  - Method: POST
+  - Submit: Send
 - JSON-LD @types: ProfessionalService, Person
 - Nav links:
   - Capture → /ai-websites-evergreen-co
@@ -395,6 +401,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - How we would start
   - Questions Idaho Springs owners ask
   - Book a call
+  - Send a note
   - Nearby towns
   - Areas we serve
 - CTAs:
@@ -403,7 +410,9 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - In-page links:
   - AI services in Silverthorne → /ai-automation-silverthorne-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: none
+- Forms: https://formspree.io/f/mgobgrlr
+  - Method: POST
+  - Submit: Send
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
 - Nav links:
   - The System → /#system
@@ -436,6 +445,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - How we would start
   - Questions Silverthorne owners ask
   - Book a call
+  - Send a note
   - Nearby towns
   - Areas we serve
 - CTAs:
@@ -444,7 +454,9 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - In-page links:
   - AI services in Idaho Springs → /ai-automation-idaho-springs-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: none
+- Forms: https://formspree.io/f/mgobgrlr
+  - Method: POST
+  - Submit: Send
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
 - Nav links:
   - The System → /#system
@@ -477,6 +489,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - How we would start
   - Questions Glenwood Springs owners ask
   - Book a call
+  - Send a note
   - Nearby towns
   - Areas we serve
 - CTAs:
@@ -485,7 +498,9 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - In-page links:
   - AI services in Rifle → /ai-automation-rifle-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: none
+- Forms: https://formspree.io/f/mgobgrlr
+  - Method: POST
+  - Submit: Send
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
 - Nav links:
   - The System → /#system
@@ -518,6 +533,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - How we would start
   - Questions Rifle owners ask
   - Book a call
+  - Send a note
   - Nearby towns
   - Areas we serve
 - CTAs:
@@ -526,7 +542,9 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - In-page links:
   - AI services in Glenwood Springs → /ai-automation-glenwood-springs-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: none
+- Forms: https://formspree.io/f/mgobgrlr
+  - Method: POST
+  - Submit: Send
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
 - Nav links:
   - The System → /#system
@@ -559,6 +577,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - How we would start
   - Questions Grand Junction owners ask
   - Book a call
+  - Send a note
   - Nearby towns
   - Areas we serve
 - CTAs:
@@ -567,7 +586,9 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - In-page links:
   - AI services in Delta → /ai-automation-delta-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: none
+- Forms: https://formspree.io/f/mgobgrlr
+  - Method: POST
+  - Submit: Send
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
 - Nav links:
   - The System → /#system
@@ -600,6 +621,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - How we would start
   - Questions Delta owners ask
   - Book a call
+  - Send a note
   - Nearby towns
   - Areas we serve
 - CTAs:
@@ -608,7 +630,9 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - In-page links:
   - AI services in Grand Junction → /ai-automation-grand-junction-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: none
+- Forms: https://formspree.io/f/mgobgrlr
+  - Method: POST
+  - Submit: Send
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
 - Nav links:
   - The System → /#system
