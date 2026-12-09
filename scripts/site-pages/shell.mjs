@@ -44,6 +44,7 @@ const NAV_LINKS = [
   ["/colorado", "Towns"],
   ["/guides", "Guides"],
   ["/about", "About"],
+  ["/contact", "Contact"],
 ];
 
 function linkList(cls) {
