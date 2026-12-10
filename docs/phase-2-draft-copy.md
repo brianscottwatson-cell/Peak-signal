@@ -1,5 +1,6 @@
+Brian approved this wording on Dec 10, 2026 (Approve ship87). The banner "Draft copy. Wording on this page is pending approval." is no longer on the site. The lines below are the approved page text. Two placeholder labels that say a name is still waiting on permission are unchanged.
+
 ### Home
-- Draft copy. Wording on this page is pending approval.
 - The two lanes
 - Pricing
 - How it works
@@ -9,7 +10,6 @@
 - Hear our voice agent: call 970-660-5088
 
 ### AI services
-- Draft copy. Wording on this page is pending approval.
 - AI services for Colorado businesses
 - We set up a voice agent, the follow-up around it, and a website that matches what the phone says. You approve anything that is sent in the business name.
 - Book a free scoping call
@@ -49,7 +49,6 @@
 - What does Peak Signal do? Peak Signal helps businesses in two ways. We set up AI on the tools a business already uses, including a voice agent, follow-up, and websites. We also advise on business internet, phone, and cloud. The scoping call is free. An assessment and a strategy follow that call. What does a free scoping call cover? The call is a conversation about how the business runs today: who calls, what happens after a missed call, the website, and the internet and phone lines. After the call, we do an assessment and write a strategy. The scoping call is the free step. Does AI send email or text without approval? No. Drafts wait for someone at the business to approve them. A message goes out on its own only if the business turns that on. Does this replace the software a business already uses? In most cases, no. We connect the email, files, customer list, and phone the business already has. The accounts stay with the business. Can I hear the voice agent before a scoping call? Yes. Call 970-660-5088 and ask to hear the voice agent. That call is the same number as our main line. It is a demo of how a voice agent picks up, not a promise about your business. Book a free scoping call Tell us what is getting in the way. We reply by phone or email. You can also call the voice agent and hear it pick up. Book a free scoping call
 
 ### Voice agent
-- Draft copy. Wording on this page is pending approval.
 - A voice agent for business calls
 - It picks up when the shop cannot, answers the questions you have approved, and sends a summary. Call 970-660-5088 to hear ours.
 - Book a free scoping call
@@ -64,7 +63,6 @@
 - What is a voice agent? A voice agent answers the business phone, handles questions you have approved, and sends a summary of the call. A person still handles anything you want back. How do I hear one? Call 970-660-5088. That number reaches Peak Signal, and you can ask to hear the voice agent. What does the one-time setup cost? The voice agent setup is $2,500 one time. Monthly care, if you want it, is part of a plan on the pricing page. A single workflow is not included in that figure. Does AI send email or text without approval? No. Drafts wait for someone at the business to approve them. A message goes out on its own only if the business turns that on. What does a free scoping call cover? The call is a conversation about how the business runs today: who calls, what happens after a missed call, the website, and the internet and phone lines. After the call, we do an assessment and write a strategy. The scoping call is the free step. Book a free scoping call Tell us what is getting in the way. We reply by phone or email. You can also call the voice agent and hear it pick up. Book a free scoping call
 
 ### Workflows
-- Draft copy. Wording on this page is pending approval.
 - Workflow automation for service businesses
 - Follow-up, reminders, and draft quotes, using the email and files you already have. You approve what goes out.
 - Book a free scoping call
@@ -78,7 +76,6 @@
 - What is a workflow here? A workflow is one repeated path, such as a missed-call follow-up or a draft quote. We scope it on the call. We do not publish a price for a single workflow. Will it send to my customers on its own? Only if you turn that on. The default is a draft that waits for someone at the business. Does this replace the software a business already uses? In most cases, no. We connect the email, files, customer list, and phone the business already has. The accounts stay with the business. What does a free scoping call cover? The call is a conversation about how the business runs today: who calls, what happens after a missed call, the website, and the internet and phone lines. After the call, we do an assessment and write a strategy. The scoping call is the free step. Where do the monthly plans fit? Starter, Growth, and Premium include a set of workflows scoped on the call, plus monthly care, on a 12-month term. The amounts are on the pricing page. Book a free scoping call Tell us what is getting in the way. We reply by phone or email. You can also call the voice agent and hear it pick up. Book a free scoping call
 
 ### Website builds
-- Draft copy. Wording on this page is pending approval.
 - Website builds for service businesses
 - A site that states what you do, where you are, and how to call. Updates should not take a project. A website build is $5,000 one time.
 - Book a free scoping call
@@ -94,7 +91,6 @@
 - What does the website build cost? A website build is $5,000 one time. Monthly care, if you want it, is part of a plan on the pricing page. Do you promise a search ranking? No. We build a clear site and can tune a Google Business Profile. Rankings are not promised. Results vary. Can the phone and the site say the same thing? Yes. The voice agent can use the same approved answers as the site, so callers and visitors are not told two different things. What does a free scoping call cover? The call is a conversation about how the business runs today: who calls, what happens after a missed call, the website, and the internet and phone lines. After the call, we do an assessment and write a strategy. The scoping call is the free step. Does this replace the software a business already uses? In most cases, no. We connect the email, files, customer list, and phone the business already has. The accounts stay with the business. Book a free scoping call Tell us what is getting in the way. We reply by phone or email. You can also call the voice agent and hear it pick up. Book a free scoping call
 
 ### Enterprise
-- Draft copy. Wording on this page is pending approval.
 - Enterprise projects
 - A custom AI project for a larger team: more locations, a wider set of workflows, and a named point of contact. The price is scoped, not listed.
 - Book a free scoping call
@@ -110,7 +106,6 @@
 - Who is Enterprise for? A business with more than one location, a larger staff, or a rollout that does not fit Starter, Growth, or Premium. We say so on the scoping call if a smaller plan fits. What does it cost? Enterprise is custom. We do not publish a starting price. The scoping call is free, and a proposal follows the assessment and strategy. Does this replace our software? In most cases, no. We connect the tools the team already uses. Accounts stay with the business. Does AI send email or text without approval? No. Drafts wait for someone at the business to approve them. A message goes out on its own only if the business turns that on. What does a free scoping call cover? The call is a conversation about how the business runs today: who calls, what happens after a missed call, the website, and the internet and phone lines. After the call, we do an assessment and write a strategy. The scoping call is the free step. Book a free scoping call Tell us what is getting in the way. We reply by phone or email. You can also call the voice agent and hear it pick up. Book a free scoping call
 
 ### Technology advisor
-- Draft copy. Wording on this page is pending approval.
 - Technology advice for internet, phone, and cloud
 - There is no bill from Peak Signal to the client for this advice. When a business switches internet, phone, or cloud service, the provider pays Peak Signal. You still pay the provider for the service you choose. The scoping call is free.
 - Book a free scoping call
@@ -138,7 +133,6 @@
 - What does a free scoping call cover? The call is a conversation about how the business runs today: who calls, what happens after a missed call, the website, and the internet and phone lines. After the call, we do an assessment and write a strategy. The scoping call is the free step. How is the technology advice paid for? There is no bill from Peak Signal to the client for the advice. When a business switches internet, phone, or cloud service, the provider pays Peak Signal. The scoping call is free. Do you list which internet company serves my town? Not on these pages. What is available changes by address. On a scoping call we check the service address and tell you what we find. Is the advice a separate bill? There is no bill from Peak Signal to the client for the advice. If you switch a service, the provider pays Peak Signal. You still pay the provider for the service you choose. Can Peak Signal order service without me? No. We explain the options. You decide what to buy, and you sign with the provider. Book a free scoping call Tell us what is getting in the way. We reply by phone or email. You can also call the voice agent and hear it pick up. Book a free scoping call
 
 ### Business internet
-- Draft copy. Wording on this page is pending approval.
 - Business internet
 - Peak Signal checks business internet at the service address. Availability changes by address. There is no bill from Peak Signal for the advice.
 - Book a free scoping call
@@ -154,7 +148,6 @@
 - Can you tell me the internet companies in my town? Not as a list that applies to every address. We check the service address on a scoping call. What if the connection drops? We can talk through a backup on the scoping call. What is possible depends on the address. We do not promise uptime. How is the technology advice paid for? There is no bill from Peak Signal to the client for the advice. When a business switches internet, phone, or cloud service, the provider pays Peak Signal. The scoping call is free. What does a free scoping call cover? The call is a conversation about how the business runs today: who calls, what happens after a missed call, the website, and the internet and phone lines. After the call, we do an assessment and write a strategy. The scoping call is the free step. Book a free scoping call Tell us what is getting in the way. We reply by phone or email. You can also call the voice agent and hear it pick up. Book a free scoping call
 
 ### Business phone
-- Draft copy. Wording on this page is pending approval.
 - Business phone
 - Peak Signal advises on business phone systems, including a move off aging copper lines. There is no bill from Peak Signal for the advice.
 - Book a free scoping call
@@ -170,7 +163,6 @@
 - My phone company is retiring a copper line. What now? Bring the address and the current bill to a scoping call. We will say what kinds of replacement are worth pricing. We do not pick the provider for you on this page. Is a voice agent the same as a phone system? No. A phone system is how the calls are delivered. A voice agent answers calls. They can be used together. The voice agent has its own setup price. How is the technology advice paid for? There is no bill from Peak Signal to the client for the advice. When a business switches internet, phone, or cloud service, the provider pays Peak Signal. The scoping call is free. What does a free scoping call cover? The call is a conversation about how the business runs today: who calls, what happens after a missed call, the website, and the internet and phone lines. After the call, we do an assessment and write a strategy. The scoping call is the free step. Book a free scoping call Tell us what is getting in the way. We reply by phone or email. You can also call the voice agent and hear it pick up. Book a free scoping call
 
 ### Cloud
-- Draft copy. Wording on this page is pending approval.
 - Cloud software for a business
 - Peak Signal advises on the cloud file, email, and meeting tools a business already uses. There is no bill from Peak Signal for the advice.
 - Book a free scoping call
@@ -184,7 +176,6 @@
 - Do I have to change my email? Not as a rule. The assessment says whether the current email can stay. Accounts stay with the business. Is cloud advice part of an AI plan? It can be. The AI plans are priced separately on the pricing page. This advice, on its own, has no bill from Peak Signal. How is the technology advice paid for? There is no bill from Peak Signal to the client for the advice. When a business switches internet, phone, or cloud service, the provider pays Peak Signal. The scoping call is free. What does a free scoping call cover? The call is a conversation about how the business runs today: who calls, what happens after a missed call, the website, and the internet and phone lines. After the call, we do an assessment and write a strategy. The scoping call is the free step. Book a free scoping call Tell us what is getting in the way. We reply by phone or email. You can also call the voice agent and hear it pick up. Book a free scoping call
 
 ### Pricing
-- Draft copy. Wording on this page is pending approval.
 - Pricing
 - Plans scale by locations, workflows, and how much support you want. Monthly plans are a 12-month term. The scoping call is free.
 - Book a free scoping call
@@ -210,7 +201,6 @@
 - Hear our voice agent: call 970-660-5088
 
 ### Free scoping call
-- Draft copy. Wording on this page is pending approval.
 - A free scoping call
 - Tell us how the business runs. We will say whether AI services, technology advice, or both are worth a next step. The call is free.
 - Book a free scoping call
@@ -235,7 +225,6 @@
 - No. Drafts wait for someone at the business to approve them. A message goes out on its own only if the business turns that on.
 
 ### Thank you
-- Draft copy. Wording on this page is pending approval.
 - Thanks, we will call or email you
 - We have the note if you used the form. If you want to talk now, call or pick a time.
 - Call 970-660-5088
@@ -247,7 +236,6 @@
 - The call is a conversation about how the business runs today: who calls, what happens after a missed call, the website, and the internet and phone lines. After the call, we do an assessment and write a strategy. The scoping call is the free step.
 
 ### Colorado
-- Draft copy. Wording on this page is pending approval.
 - Colorado towns we serve
 - Each town page is written for that place: the business district, the kind of businesses there, and what we do. These are the seven live towns.
 - Book a free scoping call
@@ -266,7 +254,6 @@
 - What does Peak Signal do? Peak Signal helps businesses in two ways. We set up AI on the tools a business already uses, including a voice agent, follow-up, and websites. We also advise on business internet, phone, and cloud. The scoping call is free. An assessment and a strategy follow that call. What does a free scoping call cover? The call is a conversation about how the business runs today: who calls, what happens after a missed call, the website, and the internet and phone lines. After the call, we do an assessment and write a strategy. The scoping call is the free step. Are more towns listed? These seven towns have pages. We have not added more town pages in this set. If your town is not listed, the scoping call still works. We work from Evergreen and by phone. Book a free scoping call Tell us what is getting in the way. We reply by phone or email. You can also call the voice agent and hear it pick up. Book a free scoping call
 
 ### Proof
-- Draft copy. Wording on this page is pending approval.
 - Work we can show
 - We publish a result only when the numbers and the name are approved. One case study is live.
 - Book a free scoping call
@@ -279,7 +266,6 @@
 - Placeholder, pending approval A second Colorado business may be named later. We are not naming it here, and we are not publishing a result number for it. An internal address-check build is in the same state: no name, no result number. Questions What changed for Colorado Hot Tub? Calls were up 633% and website visits were up 272% in August 2026 compared with July 2026. The source is the Google Business Profile performance report. Results vary by business. Are other clients named? Not on this page. A second example is waiting on permission. Until then it is not named, and no result number is claimed for it. Book a free scoping call Tell us what is getting in the way. We reply by phone or email. You can also call the voice agent and hear it pick up. Book a free scoping call
 
 ### Colorado Hot Tub
-- Draft copy. Wording on this page is pending approval.
 - Colorado Hot Tub, one month of results
 - Calls +633% and website visits +272%, August 2026 compared with July 2026. Results vary by business.
 - Book a free scoping call
@@ -307,7 +293,6 @@
 - Hear our voice agent: call 970-660-5088
 
 ### Guides index
-- Draft copy. Wording on this page is pending approval.
 - Guides for businesses
 - Plain-language notes on AI projects, internet, and phone. These four are the guides on the site today.
 - Book a free scoping call
@@ -325,7 +310,6 @@
 - Home
 - Colorado
 - Evergreen
-- Draft copy. Wording on this page is pending approval.
 - AI services and technology advice for businesses in Evergreen, CO
 - Peak Signal helps Evergreen businesses with a voice agent, follow-up, websites, and advice on internet and phone. Main Street, Bergen Park, El Rancho, and Kittredge are different places. The scoping call is free.
 - Book a free scoping call
@@ -359,7 +343,6 @@
 - Home
 - Colorado
 - Idaho Springs
-- Draft copy. Wording on this page is pending approval.
 - AI services and technology advice for businesses in Idaho Springs, CO
 - Peak Signal helps Idaho Springs businesses on Miner Street and in Clear Creek County. AI services and technology advice. The scoping call is free.
 - Book a free scoping call
@@ -393,7 +376,6 @@
 - Home
 - Colorado
 - Silverthorne
-- Draft copy. Wording on this page is pending approval.
 - AI services and technology advice for businesses in Silverthorne, CO
 - Peak Signal helps Silverthorne businesses at the Outlets, along the Blue River, and in Summit County lodging. The scoping call is free.
 - Book a free scoping call
@@ -427,7 +409,6 @@
 - Home
 - Colorado
 - Glenwood Springs
-- Draft copy. Wording on this page is pending approval.
 - AI services and technology advice for businesses in Glenwood Springs, CO
 - Peak Signal helps Glenwood Springs businesses on Grand Avenue and in the Roaring Fork Valley. AI services and technology advice. The scoping call is free.
 - Book a free scoping call
@@ -462,7 +443,6 @@
 - Home
 - Colorado
 - Rifle
-- Draft copy. Wording on this page is pending approval.
 - AI services and technology advice for businesses in Rifle, CO
 - Peak Signal helps Rifle businesses on Railroad Avenue, in the energy and ranch trades, and around Rifle Falls. The scoping call is free.
 - Book a free scoping call
@@ -496,7 +476,6 @@
 - Home
 - Colorado
 - Grand Junction
-- Draft copy. Wording on this page is pending approval.
 - AI services and technology advice for businesses in Grand Junction, CO
 - Peak Signal helps Grand Junction businesses on Main Street, Horizon Drive, and North Avenue. AI services and technology advice. The scoping call is free.
 - Book a free scoping call
@@ -531,7 +510,6 @@
 - Home
 - Colorado
 - Delta
-- Draft copy. Wording on this page is pending approval.
 - AI services and technology advice for businesses in Delta, CO
 - Peak Signal helps Delta businesses on Main Street and the farms, orchards, and suppliers of Delta County. The scoping call is free.
 - Book a free scoping call

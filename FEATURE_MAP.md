@@ -847,7 +847,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /ai-services
 - Source file: static-site/rebuild/ai-services.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: AI services for Colorado businesses
 - Forms: https://formspree.io/f/mgobgrlr
 
@@ -855,7 +855,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /ai-services/ai-receptionist
 - Source file: static-site/rebuild/ai-services/ai-receptionist.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: A voice agent for business calls
 - Forms: https://formspree.io/f/mgobgrlr
 
@@ -863,7 +863,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /ai-services/workflow-automation
 - Source file: static-site/rebuild/ai-services/workflow-automation.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Workflow automation for service businesses
 - Forms: https://formspree.io/f/mgobgrlr
 
@@ -871,7 +871,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /ai-services/website-builds
 - Source file: static-site/rebuild/ai-services/website-builds.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Website builds for service businesses
 - Forms: https://formspree.io/f/mgobgrlr
 
@@ -879,7 +879,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /ai-services/enterprise
 - Source file: static-site/rebuild/ai-services/enterprise.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Enterprise projects
 - Forms: https://formspree.io/f/mgobgrlr
 
@@ -887,7 +887,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /technology-advisor
 - Source file: static-site/rebuild/technology-advisor.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Technology advice for internet, phone, and cloud
 - Forms: https://formspree.io/f/mgobgrlr
 
@@ -895,7 +895,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /technology-advisor/business-internet
 - Source file: static-site/rebuild/technology-advisor/business-internet.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Business internet
 - Forms: https://formspree.io/f/mgobgrlr
 
@@ -903,7 +903,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /technology-advisor/business-phone
 - Source file: static-site/rebuild/technology-advisor/business-phone.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Business phone
 - Forms: https://formspree.io/f/mgobgrlr
 
@@ -911,7 +911,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /technology-advisor/cloud
 - Source file: static-site/rebuild/technology-advisor/cloud.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Cloud software for a business
 - Forms: https://formspree.io/f/mgobgrlr
 
@@ -919,7 +919,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /pricing
 - Source file: static-site/rebuild/pricing.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Pricing
 - Forms: https://formspree.io/f/mgobgrlr
 
@@ -927,7 +927,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /free-scoping-call
 - Source file: static-site/rebuild/free-scoping-call.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: A free scoping call
 - Forms: https://formspree.io/f/mgobgrlr
 
@@ -935,7 +935,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /thank-you
 - Source file: static-site/rebuild/thank-you.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Thanks, we will call or email you
 - Forms: https://formspree.io/f/mgobgrlr
 
@@ -943,7 +943,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /colorado
 - Source file: static-site/rebuild/colorado.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Colorado towns we serve
 - Forms: https://formspree.io/f/mgobgrlr
 
@@ -951,7 +951,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /proof
 - Source file: static-site/rebuild/proof.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Work we can show
 - Forms: https://formspree.io/f/mgobgrlr
 
@@ -959,7 +959,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /proof/colorado-hot-tub
 - Source file: static-site/rebuild/proof/colorado-hot-tub.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Colorado Hot Tub, one month of results
 - Forms: https://formspree.io/f/mgobgrlr
 
@@ -967,7 +967,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /guides
 - Source file: static-site/rebuild/guides.html
-- Purpose: Phase 2 draft page. Public wording is pending approval.
+- Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Guides for businesses
 - Forms: https://formspree.io/f/mgobgrlr
 

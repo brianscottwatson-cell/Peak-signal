@@ -15,10 +15,6 @@ const TOWNS = [
 
 const townLinks = TOWNS.map(([href, name]) => `<a href="${href}" class="px-4 py-2 rounded-xl border border-zinc-700 text-zinc-200 hover:text-white">${name}</a>`).join("\n          ");
 
-function draft() {
-  return `<p class="ps-draft">Draft copy. Wording on this page is pending approval.</p>`;
-}
-
 function h2(id, text) {
   return `<h2${id ? ` id="${id}"` : ""} class="font-display text-3xl sm:text-4xl font-semibold tracking-tighter mb-6">${text}</h2>`;
 }
@@ -52,7 +48,6 @@ const priceTeaser = `<div class="ps-cards ps-3">
 
 function hero(h1, sub, second) {
   return `<section class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 pb-12">
-      ${draft()}
       <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter leading-tight max-w-3xl">${h1}</h1>
       <p class="max-w-2xl text-lg text-zinc-300 mt-6">${sub}</p>
       <div class="flex flex-wrap gap-3 mt-8">
@@ -70,7 +65,6 @@ const homeFaqs = [...SHARED_FAQ, ADVISOR_PAY_FAQ];
 
 const homeMain = `
     <section class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 pb-16">
-      ${draft()}
       <nav aria-label="On this page" class="flex flex-wrap gap-4 text-sm mb-6">
         <a href="#system" class="underline text-zinc-300">The two lanes</a>
         <a href="#offers" class="underline text-zinc-300">Pricing</a>
@@ -658,7 +652,6 @@ add({
   ],
   main: `
     <section class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-16 pb-16">
-      ${draft()}
       <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter">Thanks, we will call or email you</h1>
       <p class="text-lg text-zinc-300 mt-6 max-w-2xl">We have the note if you used the form. If you want to talk now, call or pick a time.</p>
       <div class="flex flex-wrap gap-3 mt-8">
