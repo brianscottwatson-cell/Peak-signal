@@ -90,14 +90,9 @@ staticSiteRouter.get("/contact", (_req: Request, res: Response) => {
 
 staticSiteRouter.get("/contact.html", redirectClean("/contact"));
 
-// Launch-hold page (noindex, not in sitemap or llms.txt). build.mjs must copy grok.html and images/grok/GrokBot-Wordmark-Wht.png.
-staticSiteRouter.get("/grok", (_req: Request, res: Response) => {
-  const html = load("grok.html");
-  if (!html) return res.status(404).type("text").send("grok missing");
-  res.type("html").send(html);
-});
-
-staticSiteRouter.get("/grok.html", redirectClean("/grok"));
+// /grok sold a separate setup page. It now goes to the AI services hub in one hop.
+staticSiteRouter.get("/grok", redirectClean("/ai-services"));
+staticSiteRouter.get("/grok.html", redirectClean("/ai-services"));
 
 // Official Grok Bot wordmark, served byte-identical. Allow-listed filename only.
 staticSiteRouter.get("/images/grok/:file", (req: Request, res: Response) => {
@@ -135,13 +130,36 @@ staticSiteRouter.get("/about", (_req: Request, res: Response) => {
 
 staticSiteRouter.get("/about.html", redirectClean("/about"));
 
-staticSiteRouter.get("/ai-deployments", (_req: Request, res: Response) => {
-  const html = load("ai-deployments.html");
-  if (!html) return res.status(404).type("text").send("ai-deployments missing");
-  res.type("html").send(html);
-});
+staticSiteRouter.get("/ai-deployments", redirectClean("/ai-services/enterprise"));
+staticSiteRouter.get("/ai-deployments.html", redirectClean("/ai-services/enterprise"));
 
-staticSiteRouter.get("/ai-deployments.html", redirectClean("/ai-deployments"));
+const REBUILD_PAGES: Record<string, string> = {
+  "/ai-services": "rebuild/ai-services.html",
+  "/ai-services/ai-receptionist": "rebuild/ai-services/ai-receptionist.html",
+  "/ai-services/workflow-automation": "rebuild/ai-services/workflow-automation.html",
+  "/ai-services/website-builds": "rebuild/ai-services/website-builds.html",
+  "/ai-services/enterprise": "rebuild/ai-services/enterprise.html",
+  "/technology-advisor": "rebuild/technology-advisor.html",
+  "/technology-advisor/business-internet": "rebuild/technology-advisor/business-internet.html",
+  "/technology-advisor/business-phone": "rebuild/technology-advisor/business-phone.html",
+  "/technology-advisor/cloud": "rebuild/technology-advisor/cloud.html",
+  "/pricing": "rebuild/pricing.html",
+  "/free-scoping-call": "rebuild/free-scoping-call.html",
+  "/thank-you": "rebuild/thank-you.html",
+  "/colorado": "rebuild/colorado.html",
+  "/proof": "rebuild/proof.html",
+  "/proof/colorado-hot-tub": "rebuild/proof/colorado-hot-tub.html",
+  "/guides": "rebuild/guides.html",
+};
+
+for (const [route, file] of Object.entries(REBUILD_PAGES)) {
+  staticSiteRouter.get(route, (_req: Request, res: Response) => {
+    const html = load(file);
+    if (!html) return res.status(404).type("text").send("page missing");
+    res.type("html").send(html);
+  });
+  staticSiteRouter.get(`${route}.html`, redirectClean(route));
+}
 
 staticSiteRouter.get("/telecom", (_req: Request, res: Response) => {
   const html = load("telecom.html");

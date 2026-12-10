@@ -38,6 +38,15 @@ function styledLocally(html) {
 }
 
 const pages = readdirSync(join(root, "static-site")).filter((name) => name.endsWith(".html") && name !== "google166e848c42566a74.html");
+function walkHtml(dir, prefix, out) {
+  if (!existsSync(dir)) return;
+  for (const name of readdirSync(dir, { withFileTypes: true })) {
+    const rel = prefix ? `${prefix}/${name.name}` : name.name;
+    if (name.isDirectory()) walkHtml(join(dir, name.name), rel, out);
+    else if (name.name.endsWith(".html")) out.push(rel);
+  }
+}
+walkHtml(join(root, "static-site", "rebuild"), "rebuild", pages);
 const guideDir = join(root, "static-site", "guides");
 if (existsSync(guideDir)) {
   for (const name of readdirSync(guideDir).sort()) if (name.endsWith(".html")) pages.push(`guides/${name}`);

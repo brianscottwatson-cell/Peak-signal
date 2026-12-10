@@ -1,0 +1,81 @@
+{
+  "key": "evergreen",
+  "name": "Evergreen",
+  "slug": "/ai-automation-evergreen-colorado",
+  "title": "AI services in Evergreen, CO | Peak Signal",
+  "meta": "Peak Signal helps Evergreen businesses with a voice agent, follow-up, websites, and advice on internet and phone. Main Street, Bergen Park, El Rancho, and Kittredge are different places. The scoping call is free.",
+  "intro": [
+    "Evergreen is a census-designated place in Jefferson County, in the foothills west of Denver. The business district people name first is downtown Main Street. Bergen Park, along Bergen Parkway, is the shopping area south of downtown. El Rancho sits by the I-70 interchange, and Kittredge is the community down CO-74. CO-74 is the road through town. I-70, a short drive north, is how weekday traffic reaches Denver and how weekend traffic reaches the mountains.",
+    "Many businesses here split the day between a counter and a truck. A call that comes in while someone is on CO-74 is a different problem from a call at a Main Street desk. Peak Signal is based in Evergreen and works with businesses here in person or by phone. The scoping call is free. An assessment and a strategy follow that call. You approve what goes out under the business name."
+  ],
+  "proof": {
+    "period": "Period: one month, Aug vs. Jul 2026",
+    "text": "Peak Signal rebuilt the site and tuned its search presence and Google Business Profile. Results vary by business.",
+    "source": "Source: Google Business Profile performance report, August 2026 vs. July 2026."
+  },
+  "near": [
+    "idaho-springs",
+    "silverthorne",
+    "glenwood-springs"
+  ],
+  "jsonld": {
+    "business": {
+      "@context": "https://schema.org",
+      "@type": [
+        "ProfessionalService",
+        "LocalBusiness"
+      ],
+      "@id": "https://getpeaksignal.com/#business",
+      "name": "Peak Signal",
+      "url": "https://getpeaksignal.com/",
+      "telephone": "+1-970-660-5088",
+      "email": "hello.peaksignal@gmail.com",
+      "description": "Peak Signal helps Evergreen businesses with a voice agent, follow-up, websites, and advice on internet and phone. Main Street, Bergen Park, El Rancho, and Kittredge are different places. The scoping call is free.",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Evergreen",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Colorado"
+          }
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Jefferson County, Colorado"
+        }
+      ]
+    },
+    "service": {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "AI services and technology advice in Evergreen, CO",
+      "serviceType": [
+        "Voice agent",
+        "Workflow automation",
+        "Website builds",
+        "Business internet advice",
+        "Business phone advice"
+      ],
+      "url": "https://getpeaksignal.com/ai-automation-evergreen-colorado",
+      "provider": {
+        "@id": "https://getpeaksignal.com/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Evergreen",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Colorado"
+          }
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Jefferson County, Colorado"
+        }
+      ],
+      "description": "Peak Signal helps Evergreen businesses with a voice agent, follow-up, websites, and advice on internet and phone. Main Street, Bergen Park, El Rancho, and Kittredge are different places. The scoping call is free."
+    }
+  }
+}

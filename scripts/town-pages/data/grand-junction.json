@@ -2,11 +2,11 @@
   "key": "grand-junction",
   "name": "Grand Junction",
   "slug": "/ai-automation-grand-junction-colorado",
-  "title": "AI Consulting & Websites in Grand Junction, CO | Peak Signal",
-  "meta": "Peak Signal helps Grand Junction small service businesses with AI consulting, automation and websites. You approve every send.",
+  "title": "AI services in Grand Junction, CO | Peak Signal",
+  "meta": "Peak Signal helps Grand Junction businesses on Main Street, Horizon Drive, and North Avenue. AI services and technology advice. The scoping call is free.",
   "intro": [
     "Grand Junction is the largest city on Colorado's Western Slope: 65,560 people in the 2020 census, and a metro area of more than 162,000 residents as of 2025. It is the Mesa County seat, takes its name from the meeting of the Colorado and Gunnison rivers, and sits where I-70, U.S. 50 and U.S. 6 come together. Its largest employers are the school district, hospitals, Mesa County and Colorado Mesa University, while tourism and agriculture, from orchards and wineries to Colorado National Monument and Grand Mesa, round out the economy.",
-    "Around those big institutions sit thousands of small service businesses that run on the owner's time. Peak Signal helps them put AI to work on follow-up, scheduling, quotes and their website. We work with Grand Junction businesses remotely, from Evergreen, and you approve everything that goes out under your name."
+    "Around those big institutions sit thousands of small service businesses that run on the time of the people who work there. Peak Signal helps them put AI to work on follow-up, scheduling, quotes and their website. We work with Grand Junction businesses remotely, from Evergreen, and you approve everything that goes out under your name."
   ],
   "services": {
     "h2": "What Peak Signal does for Grand Junction businesses",
@@ -93,7 +93,9 @@
     ]
   },
   "near": [
-    "delta"
+    "delta",
+    "rifle",
+    "glenwood-springs"
   ],
   "jsonld": {
     "business": {

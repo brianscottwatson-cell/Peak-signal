@@ -1,160 +1,505 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="bg-zinc-950">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI Harness & Integrations in Evergreen, CO | Peak Signal</title>
-  <meta name="description" content="AI Harness and integrations for Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote. Your tools plug into one unified AI system." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://getpeaksignal.com/ai-automation-evergreen-colorado" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="AI Harness & Integrations in Evergreen, CO | Peak Signal" />
-  <meta property="og:description" content="AI Harness and integrations for Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote. Your tools plug into one unified AI system." />
-  <meta property="og:url" content="https://getpeaksignal.com/ai-automation-evergreen-colorado" />
-  <meta property="og:site_name" content="Peak Signal" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="AI Harness & Integrations in Evergreen, CO | Peak Signal" />
-  <meta name="twitter:description" content="AI Harness and integrations for Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote. Your tools plug into one unified AI system." />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI services in Evergreen, CO | Peak Signal</title>
+  <meta name="description" content="Peak Signal helps Evergreen businesses with a voice agent, follow-up, websites, and advice on internet and phone. Main Street, Bergen Park, El Rancho, and Kittredge are different places. The scoping call is free.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://getpeaksignal.com/ai-automation-evergreen-colorado">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI services in Evergreen, CO | Peak Signal">
+  <meta property="og:description" content="Peak Signal helps Evergreen businesses with a voice agent, follow-up, websites, and advice on internet and phone. Main Street, Bergen Park, El Rancho, and Kittredge are different places. The scoping call is free.">
+  <meta property="og:url" content="https://getpeaksignal.com/ai-automation-evergreen-colorado">
+  <meta property="og:site_name" content="Peak Signal">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI services in Evergreen, CO | Peak Signal">
+  <meta name="twitter:description" content="Peak Signal helps Evergreen businesses with a voice agent, follow-up, websites, and advice on internet and phone. Main Street, Bergen Park, El Rancho, and Kittredge are different places. The scoping call is free.">
+  <link rel="icon" href="/images/peak-signal-logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600&display=swap">
+  <link rel="stylesheet" href="/tailwind.css">
   <style>
-:root { --bg:#0B0D0C; --panel:#121513; --line:#242a26; --text:#E8EBE9; --muted:#9AA39C; --accent:#3B82F6; }
-* { box-sizing:border-box; }
-html,body { margin:0; background:var(--bg); color:var(--text); font-family:Inter,Helvetica,system-ui,sans-serif; line-height:1.55; }
-a { color:var(--accent); }
-.wrap { max-width:720px; margin:0 auto; padding:24px 16px 64px; }
-header.site { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:28px; flex-wrap:wrap; }
-.logo { font-weight:600; color:var(--text); text-decoration:none; }
-nav { display:flex; flex-wrap:wrap; gap:8px 14px; max-width:100%; }
-nav a { color:var(--muted); text-decoration:none; font-size:13px; }
-h1 { font-size:28px; line-height:1.2; letter-spacing:-.02em; margin:0 0 12px; }
-h2 { font-size:18px; margin:28px 0 10px; }
-p,li { color:var(--muted); font-size:15px; }
-.lead { font-size:16px; color:var(--text); }
-.cta { display:inline-block; margin-top:16px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; font-size:14px; padding:12px 16px; border-radius:10px; }
-.card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; margin:16px 0; }
-.links a { display:inline-block; margin:4px 12px 4px 0; font-size:13px; }
-footer { margin-top:40px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
-</style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Peak Signal",
-    "url": "https://getpeaksignal.com/",
-    "telephone": "+1-970-660-5088",
-    "areaServed": ["Evergreen, CO", "Golden, CO", "Conifer, CO", "Bailey, CO", "Morrison, CO", "Genesee, CO", "the Colorado foothills", "the I-70 mountain towns", "the Western Slope", "Colorado"],
-    "description": "AI Harness and integrations for Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote. Your tools plug into one unified AI system."
-  }
-  </script>
-<style>
-  header.site{position:relative;}
-  .ps-nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;padding:0;border:1px solid #3f3f46;border-radius:12px;background:transparent;color:#fff;cursor:pointer;flex:0 0 auto}
-  .ps-nav-toggle:focus-visible{outline:2px solid #3B82F6;outline-offset:3px}
-  .ps-nav-toggle svg{display:block}
-  .ps-nav-toggle .ps-icon-close{display:none}
-  .ps-nav-toggle[aria-expanded="true"] .ps-icon-open{display:none}
-  .ps-nav-toggle[aria-expanded="true"] .ps-icon-close{display:block}
-  .ps-nav-panel{display:none;flex-basis:100%;width:100%;max-width:100%;padding:4px 0 8px;box-sizing:border-box}
-  .ps-nav-panel a{display:flex;align-items:center;min-height:44px;padding:8px 4px;color:#e4e4e7;text-decoration:none;font-size:1rem;line-height:1.3}
-  .ps-nav-panel a.font-medium,.ps-nav-panel a[aria-current="page"]{color:#fff;font-weight:600}
-  .ps-nav-panel[hidden]{display:none !important}
-  @media (max-width:767px){
-    .ps-nav-toggle{display:inline-flex}
-    #ps-desktop-nav{display:none !important}
-    .ps-nav-panel:not([hidden]){display:block}
-    .ps-nav-book{flex:0 0 auto;width:auto;margin-left:auto;order:2}
-    .ps-nav-book > a{display:inline-flex;width:auto;padding:8px 14px;font-size:13px}
-    .ps-nav-toggle{margin-left:8px;order:3}
-    .ps-nav-panel{position:absolute;left:0;right:0;top:100%;flex-basis:auto;width:100%;margin:0;padding:8px 16px 16px;background:#09090B;border-bottom:1px solid #27272A;box-shadow:0 16px 40px rgba(0,0,0,.45);z-index:60}
-  }
-  @media (min-width:768px){
-    .ps-nav-toggle,.ps-nav-panel{display:none !important}
-  }
-</style>
+html { scroll-padding-top: 9rem; }
+    @media (min-width: 768px) { html { scroll-padding-top: 7rem; } }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 600; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #3B82F6; outline-offset: 3px; }
+    .ps-split { display: grid; gap: 2rem; align-items: start; }
+    @media (min-width: 960px) { .ps-split { grid-template-columns: 1.15fr .85fr; } }
+    .ps-cards { display: grid; gap: 1.25rem; }
+    @media (min-width: 768px) { .ps-cards.ps-2 { grid-template-columns: 1fr 1fr; } .ps-cards.ps-3 { grid-template-columns: 1fr 1fr 1fr; } }
+    .ps-card { background: #18181b; border: 1px solid #27272a; border-radius: 24px; padding: 1.5rem; }
+    .ps-stat { background: #18181b; border: 1px solid #27272a; border-top: 3px solid #3b82f6; border-radius: 24px; padding: 1.25rem 1.4rem; }
+    .ps-scroll { overflow-x: auto; }
+    .ps-table { width: 100%; border-collapse: collapse; min-width: 44rem; font-size: .95rem; }
+    .ps-table th, .ps-table td { text-align: left; vertical-align: top; border-bottom: 1px solid #27272a; padding: .75rem .7rem; }
+    .ps-table th { color: #fafafa; font-weight: 600; }
+    .ps-draft { color: #fde68a; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 1rem; }
+    .ps-sticky-call { display: none; }
+    @media (max-width: 767px) {
+      .ps-sticky-call { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #09090b; border-top: 1px solid #27272a; padding: 10px 16px; }
+      body { padding-bottom: 72px; }
+    }
+    .ps-steps { display: grid; gap: 1rem; list-style: none; padding: 0; margin: 0; }
+    @media (min-width: 768px) { .ps-steps { grid-template-columns: 1fr 1fr 1fr; } }
+    .ps-list { margin: 0; padding: 0 0 0 1.25rem; }
+    .ps-list li { margin: 0.35rem 0; }
+  </style>
+  <style>
+.ps-nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;padding:0;border:1px solid #3f3f46;border-radius:12px;background:transparent;color:#fff;cursor:pointer;flex:0 0 auto}
+    .ps-nav-toggle:focus-visible{outline:2px solid #3B82F6;outline-offset:3px}
+    .ps-nav-toggle svg{display:block}
+    .ps-nav-toggle .ps-icon-close{display:none}
+    .ps-nav-toggle[aria-expanded="true"] .ps-icon-open{display:none}
+    .ps-nav-toggle[aria-expanded="true"] .ps-icon-close{display:block}
+    .ps-nav-panel{display:none;flex-basis:100%;width:100%;max-width:100%;padding:4px 0 8px;box-sizing:border-box}
+    .ps-nav-panel a{display:flex;align-items:center;min-height:44px;padding:8px 4px;color:#e4e4e7;text-decoration:none;font-size:1rem;line-height:1.3}
+    .ps-nav-panel[hidden]{display:none !important}
+    @media (max-width:767px){
+      .ps-nav-toggle{display:inline-flex}
+      #ps-desktop-nav{display:none !important}
+      .ps-nav-panel:not([hidden]){display:block}
+      .ps-nav-book{flex:0 0 auto;width:auto;margin-left:auto;order:2}
+      .ps-nav-book > a{display:inline-flex;width:auto;padding:8px 14px;font-size:13px}
+      .ps-nav-toggle{margin-left:8px;order:3}
+      .ps-nav-panel{position:absolute;left:0;right:0;top:100%;flex-basis:auto;width:100%;margin:0;padding:8px 16px 16px;background:#09090B;border-bottom:1px solid #27272A;box-shadow:0 16px 40px rgba(0,0,0,.45);z-index:60}
+    }
+    @media (min-width:768px){
+      .ps-nav-toggle,.ps-nav-panel{display:none !important}
+    }
+    .tp-grad { background: linear-gradient(135deg, #002868 0%, #001a4a 60%, #000e2e 100%); }
+    .tp-hero { background: radial-gradient(900px 420px at 85% 0%, rgba(0, 40, 104, .55), transparent 70%); }
+    .tp-stat { background: #18181B; border: 1px solid #27272A; border-top: 3px solid #3B82F6; border-radius: 24px; padding: 22px 24px; }
+    @media (max-width: 767px) {
+      /* One-row header: logo, a compact Book a call, then the menu button. */
+      nav .ps-nav-book { flex: 0 0 auto; width: auto; margin-left: auto; order: 2; }
+      nav .ps-nav-book > a { display: inline-flex; width: auto; padding: 8px 14px; font-size: 13px; }
+      nav .ps-nav-toggle { margin-left: 8px; order: 3; }
+      /* Overlay the page instead of growing the sticky header and pushing the hero. */
+      nav .ps-nav-panel {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        flex-basis: auto;
+        width: 100%;
+        margin: 0;
+        padding: 8px 16px 16px;
+        background: #09090B;
+        border-bottom: 1px solid #27272A;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+        z-index: 60;
+      }
+    }
+  </style>
 <noscript><style>@media (max-width:767px){#ps-mobile-nav[hidden]{display:block !important}}</style></noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "ProfessionalService",
+    "LocalBusiness"
+  ],
+  "@id": "https://getpeaksignal.com/#business",
+  "name": "Peak Signal",
+  "url": "https://getpeaksignal.com/",
+  "telephone": "+1-970-660-5088",
+  "email": "hello.peaksignal@gmail.com",
+  "description": "Peak Signal helps Evergreen businesses with a voice agent, follow-up, websites, and advice on internet and phone. Main Street, Bergen Park, El Rancho, and Kittredge are different places. The scoping call is free.",
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Evergreen",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Colorado"
+      }
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Jefferson County, Colorado"
+    }
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+1-970-660-5088",
+    "email": "hello.peaksignal@gmail.com",
+    "contactType": "customer service",
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Evergreen",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Colorado"
+        }
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Jefferson County, Colorado"
+      }
+    ],
+    "availableLanguage": "English"
+  },
+  "makesOffer": {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "@id": "https://getpeaksignal.com/ai-automation-evergreen-colorado#service",
+      "name": "AI services and technology advice in Evergreen, CO",
+      "serviceType": [
+        "Voice agent",
+        "Workflow automation",
+        "Website builds",
+        "Business internet advice",
+        "Business phone advice"
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Evergreen",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Colorado"
+          }
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Jefferson County, Colorado"
+        }
+      ]
+    }
+  },
+  "potentialAction": [
+    {
+      "@type": "ReserveAction",
+      "name": "Book a call",
+      "target": {
+        "@type": "EntryPoint",
+        "url": "https://calendly.com/hello-peaksignal/30min",
+        "urlTemplate": "https://calendly.com/hello-peaksignal/30min"
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "AI services and technology advice in Evergreen, CO",
+  "serviceType": [
+    "Voice agent",
+    "Workflow automation",
+    "Website builds",
+    "Business internet advice",
+    "Business phone advice"
+  ],
+  "url": "https://getpeaksignal.com/ai-automation-evergreen-colorado",
+  "provider": {
+    "@id": "https://getpeaksignal.com/#business"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Evergreen",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Colorado"
+      }
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Jefferson County, Colorado"
+    }
+  ],
+  "description": "Peak Signal helps Evergreen businesses with a voice agent, follow-up, websites, and advice on internet and phone. Main Street, Bergen Park, El Rancho, and Kittredge are different places. The scoping call is free.",
+  "@id": "https://getpeaksignal.com/ai-automation-evergreen-colorado#service"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Downtown Evergreen is Main Street, and Bergen Park is a separate district. Does one setup fit both?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not automatically. The scoping call asks which address customers use and where the crew actually is during the day. Main Street and Bergen Parkway are both Evergreen, and they are not the same stop."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "El Rancho is by I-70 and Kittredge is down CO-74. Can one voice agent cover more than one of those?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can, if you want one set of approved answers. We still write the answers around the address and the hours you actually keep. We do not assume the interchange and Kittredge get the same calls."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Evergreen businesses see neighbors all week and mountain traffic on the weekend. What should the call sort out first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Which calls are from people who already know you, and which are from people passing through on CO-74 or I-70. The answers, the hours, and the follow-up are often different."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Peak Signal do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Peak Signal helps businesses in two ways. We set up AI on the tools a business already uses, including a voice agent, follow-up, and websites. We also advise on business internet, phone, and cloud. The scoping call is free. An assessment and a strategy follow that call."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a free scoping call cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The call is a conversation about how the business runs today: who calls, what happens after a missed call, the website, and the internet and phone lines. After the call, we do an assessment and write a strategy. The scoping call is the free step."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does AI send email or text without approval?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Drafts wait for someone at the business to approve them. A message goes out on its own only if the business turns that on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this replace the software a business already uses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In most cases, no. We connect the email, files, customer list, and phone the business already has. The accounts stay with the business."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://getpeaksignal.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Colorado",
+      "item": "https://getpeaksignal.com/colorado"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Evergreen",
+      "item": "https://getpeaksignal.com/ai-automation-evergreen-colorado"
+    }
+  ]
+}
+  </script>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-KKCMQKGMM3"></script><script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-KKCMQKGMM3');</script><!-- End Google tag -->
-<link rel="icon" href="/images/peak-signal-logo.svg" type="image/svg+xml" />
 </head>
-<body>
-  <div class="wrap">
-    <header class="site">
-      <a class="logo" href="/">Peak Signal</a>
-      <nav id="ps-desktop-nav">
-        <a href="/ai-websites-evergreen-co">Website</a>
-        <a href="/ai-automation-evergreen-colorado">AI Harness</a>
-        <a href="/ai-agents-small-business-evergreen">Voice &amp; Email</a>
-        <a href="/ai-deployments">AI Deployments</a>
-        <a href="/telecom">Telecom</a>
-        <a href="/contact">Contact</a>
-      </nav>
+<body class="bg-zinc-950 text-zinc-200">
+  <nav class="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-lg sticky top-0 z-50">
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+      <a href="/" class="flex items-center gap-x-2 shrink-0" aria-label="Peak Signal home">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 17L8.5 8.5L12 13L15.5 8.5L21 17" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 17H21" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="font-display text-xl sm:text-2xl font-semibold tracking-tighter">Peak Signal</span>
+      </a>
       <button type="button" class="ps-nav-toggle" aria-expanded="false" aria-controls="ps-mobile-nav" aria-label="Open menu">
         <svg class="ps-icon-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <svg class="ps-icon-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
-      <div id="ps-mobile-nav" class="ps-nav-panel" hidden>
-        <a href="/ai-websites-evergreen-co">Website</a>
-        <a href="/ai-automation-evergreen-colorado">AI Harness</a>
-        <a href="/ai-agents-small-business-evergreen">Voice &amp; Email</a>
-        <a href="/ai-deployments">AI Deployments</a>
-        <a href="/telecom">Telecom</a>
-        <a href="/contact">Contact</a>
+      <div id="ps-desktop-nav" class="hidden md:flex flex-wrap items-center gap-x-6 gap-y-2 lg:gap-x-8 text-sm">
+        <a href="/ai-services" class="hover:text-white transition-colors">AI services</a>
+        <a href="/technology-advisor" class="hover:text-white transition-colors">Technology advisor</a>
+        <a href="/pricing" class="hover:text-white transition-colors">Pricing</a>
+        <a href="/colorado" class="hover:text-white transition-colors">Towns</a>
+        <a href="/guides" class="hover:text-white transition-colors">Guides</a>
+        <a href="/about" class="hover:text-white transition-colors">About</a>
+        <a href="/contact" class="hover:text-white transition-colors">Contact</a>
       </div>
-    </header>
-    <main>
-      <h1>AI Harness &amp; Integrations in Evergreen, CO</h1>
-      
-<p class="lead">Automate repetitive admin without enterprise complexity — built for Evergreen and foothills shops by Peak Signal.</p>
-<p><a class="cta" href="/contact">Map your first automation</a></p>
+      <div class="ps-nav-book flex items-center gap-2 sm:gap-3 w-full sm:w-auto sm:ml-auto">
+        <a href="tel:+19706605088" data-ps-location="header" class="hidden md:flex items-center px-3 py-2.5 text-sm font-medium text-zinc-100 hover:text-white">Call 970-660-5088</a>
+        <a href="/free-scoping-call" data-ps-event="scoping" data-ps-location="header" class="flex-1 sm:flex-none text-center px-3 sm:px-5 py-2.5 text-sm font-medium bg-white text-zinc-950 hover:bg-zinc-100 transition-colors rounded-xl whitespace-nowrap">Book a free scoping call</a>
+      </div>
+      <div id="ps-mobile-nav" class="ps-nav-panel" hidden>
+        <a href="/ai-services" class="hover:text-white transition-colors">AI services</a>
+        <a href="/technology-advisor" class="hover:text-white transition-colors">Technology advisor</a>
+        <a href="/pricing" class="hover:text-white transition-colors">Pricing</a>
+        <a href="/colorado" class="hover:text-white transition-colors">Towns</a>
+        <a href="/guides" class="hover:text-white transition-colors">Guides</a>
+        <a href="/about" class="hover:text-white transition-colors">About</a>
+        <a href="/contact" class="hover:text-white transition-colors">Contact</a>
+        <a href="tel:+19706605088" data-ps-location="header" class="hover:text-white transition-colors">Call 970-660-5088</a>
+      </div>
+    </div>
+  </nav>
 
-<h2>The pain</h2>
-<p>Missed follow-ups. Spreadsheet chaos. After-hours leads that go cold while you’re on a job. Automation should fix that — not add another dashboard you ignore.</p>
+  <main>
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-6">
+      <nav aria-label="Breadcrumb" class="text-sm text-zinc-300">
+        <ol class="flex flex-wrap items-center gap-x-2">
+          <li><a href="/" class="hover:text-white">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/colorado" class="hover:text-white">Colorado</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Evergreen</li>
+        </ol>
+      </nav>
+    </div>
 
-<div class="card">
-<h2 style="margin-top:0">What we automate (AI Harness)</h2>
-<p>Lead follow-up, reminders, status updates, and handoffs. <a href="/ai-automation-evergreen-colorado">AI Harness</a> gives the intelligence layer a holistic view of what you do, who your customers are, and how things work, then plugs your email, drive, CRM, phone system, and any other tools into one unified AI system. Quoting turns job details and vendor pricing into a clean, branded, high-fidelity quote in minutes instead of hours. You review it before it goes out.</p>
-</div>
+    <section class="tp-hero max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-10" aria-labelledby="town-h1">
+      <div class="max-w-3xl">
+        <p class="ps-draft">Draft copy. Wording on this page is pending approval.</p>
+        <h1 id="town-h1" class="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tighter leading-none mb-6">AI services and technology advice for businesses in Evergreen, CO</h1>
+        <p class="max-w-2xl text-lg sm:text-xl text-zinc-300">Peak Signal helps Evergreen businesses with a voice agent, follow-up, websites, and advice on internet and phone. Main Street, Bergen Park, El Rancho, and Kittredge are different places. The scoping call is free.</p>
+        <div class="flex flex-wrap items-center gap-4 mt-8">
+          <a href="/free-scoping-call" data-ps-event="scoping" data-ps-location="town" class="inline-flex items-center justify-center px-8 py-4 bg-white text-zinc-950 font-medium rounded-2xl hover:bg-zinc-100 transition-colors text-lg">Book a free scoping call</a>
+          <a href="tel:+19706605088" data-ps-location="town" class="inline-flex items-center justify-center px-8 py-4 border border-zinc-600 text-zinc-100 font-medium rounded-2xl text-lg">(970) 660-5088</a>
+        </div>
+      </div>
+    </section>
 
-<h2>Where the website &amp; phone fit</h2>
-<p>Demand starts on a clear <a href="/ai-websites-evergreen-co">Website</a>. It continues with <a href="/ai-agents-small-business-evergreen">Voice</a>, an AI agent that answers when you can't. Automation keeps the thread alive. Everything feeds itself through one intelligence layer.</p>
+    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 pb-16" aria-label="About Evergreen">
+      <div class="max-w-3xl space-y-4">
+        <p class="text-lg text-zinc-200 leading-relaxed">Evergreen is a census-designated place in Jefferson County, in the foothills west of Denver. The business district people name first is downtown Main Street. Bergen Park, along Bergen Parkway, is the shopping area south of downtown. El Rancho sits by the I-70 interchange, and Kittredge is the community down CO-74. CO-74 is the road through town. I-70, a short drive north, is how weekday traffic reaches Denver and how weekend traffic reaches the mountains.</p>
+        <p class="text-zinc-300 leading-relaxed">Many businesses here split the day between a counter and a truck. A call that comes in while someone is on CO-74 is a different problem from a call at a Main Street desk. Peak Signal is based in Evergreen and works with businesses here in person or by phone. The scoping call is free. An assessment and a strategy follow that call. You approve what goes out under the business name.</p>
+      </div>
+    </section>
 
-<h2>Simple stack story</h2>
-<p>We implement systems that match how you already work — email, forms, phone — not a rip-and-replace “AI platform.”</p>
+    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="who-heading">
+      <h2 id="who-heading" class="font-display text-3xl sm:text-4xl font-semibold tracking-tighter mb-6">Who we help in Evergreen</h2>
+      <div class="grid md:grid-cols-3 gap-6"><article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8"><h3 class="font-display text-xl font-semibold mb-3 text-zinc-100">Trades around Main Street and Bergen Park</h3><p class="text-zinc-300">Plumbers, electricians, and other home-service businesses book work from downtown Evergreen and from Bergen Parkway, then drive it. The phone rings while the truck is on CO-74.</p></article>
+        <article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8"><h3 class="font-display text-xl font-semibold mb-3 text-zinc-100">Shops and studios on Main Street</h3><p class="text-zinc-300">Downtown Evergreen is the Main Street district. Hours, services, and a phone number have to match what a weekend visitor and a weekday neighbor both expect.</p></article>
+        <article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8"><h3 class="font-display text-xl font-semibold mb-3 text-zinc-100">El Rancho and Kittredge</h3><p class="text-zinc-300">El Rancho sits by the I-70 interchange. Kittredge is down CO-74. A business in either place is not the same lookup, or the same drive, as a Main Street suite.</p></article></div>
+    </section>
 
-<h2>Example flows</h2>
-<ul>
-<li>Missed-call follow-up so the lead isn’t left on voicemail forever</li>
-<li>Quote follow-up after a site or walkthrough</li>
-<li>Appointment reminders before the visit</li>
-</ul>
+    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="connect-heading">
+      <h2 id="connect-heading" class="font-display text-3xl sm:text-4xl font-semibold tracking-tighter mb-4">Internet and phone in Evergreen</h2>
+      <ul class="ps-list max-w-3xl text-zinc-300"><li>A Main Street address, a suite on Bergen Parkway, and a Kittredge address are different service addresses.</li>
+          <li>CO-74 and the side roads off it are not the same as a Denver office park, even though Denver is a short drive.</li>
+          <li>We do not list carriers on this page. What is available changes by address. On a scoping call we check the service address.</li></ul>
+    </section>
 
-<h2>FAQ</h2>
-<p><strong>What tools?</strong> Whatever fits the shop. We wire the workflow; we don’t sell shiny software for its own sake.</p>
-<p><strong>Monthly vs project?</strong> Both happen. Baseline first, then retain where it saves hours.</p>
-<p><strong>What stays human?</strong> Judgments, pricing exceptions, and anything that needs the owner’s voice.</p>
+    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="lanes-heading">
+      <h2 id="lanes-heading" class="font-display text-3xl sm:text-4xl font-semibold tracking-tighter mb-4">Two ways we can help</h2>
+      <p class="text-zinc-300 max-w-3xl mb-6">A business on Main Street and a crew that spends the day on CO-74 do not lose calls in the same way. The scoping call starts with which one you are.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8">
+          <h3 class="font-display text-2xl mb-3">AI services</h3>
+          <ul class="ps-list text-zinc-300">
+            <li>A voice agent for calls the business cannot pick up</li>
+            <li>Follow-up you approve before anything is sent</li>
+            <li>A website that states services, hours, and how to call</li>
+          </ul>
+          <p class="mt-4"><a href="/ai-services" class="underline text-zinc-100">AI services</a></p>
+        </article>
+        <article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8">
+          <h3 class="font-display text-2xl mb-3">Technology advisor</h3>
+          <ul class="ps-list text-zinc-300">
+            <li>Business internet, checked at the service address</li>
+            <li>Business phone, including a plan for aging lines</li>
+            <li>Cloud tools, with no bill from Peak Signal for the advice</li>
+          </ul>
+          <p class="mt-4"><a href="/technology-advisor" class="underline text-zinc-100">Technology advisor</a></p>
+        </article>
+      </div>
+    </section>
 
-<p><a class="cta" href="/contact">Contact Peak Signal</a></p>
+    <section id="case-study" class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="case-study-heading">
+      <div class="max-w-3xl bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-10">
+        <p class="text-xs font-medium tracking-[2px] uppercase text-[#60A5FA]">Case study</p>
+        <h2 id="case-study-heading" class="font-display text-3xl sm:text-4xl font-semibold tracking-tighter mt-3 mb-6">Colorado Hot Tub, one month</h2>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="tp-stat"><p class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter text-white">+633%</p><p class="text-[#60A5FA] mt-2 font-medium">Calls</p></div>
+          <div class="tp-stat"><p class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter text-white">+272%</p><p class="text-[#60A5FA] mt-2 font-medium">Website visits</p></div>
+        </div>
+        <p class="text-zinc-200 font-medium mt-6">One month: August 2026 compared with July 2026.</p>
+        <p class="text-zinc-300 leading-relaxed mt-3">Peak Signal rebuilt the site and tuned its search presence and Google Business Profile. Results vary by business. Period: one month, Aug vs. Jul 2026</p>
+        <p class="text-sm text-zinc-300 mt-3">Source: Google Business Profile performance report, August 2026 vs. July 2026.</p>
+        <p class="mt-4"><a href="/proof/colorado-hot-tub" class="underline text-zinc-100">Full case study</a></p>
+        
+      </div>
+    </section>
 
-      <p class="links">
-        <a href="/ai-websites-evergreen-co">Website in Evergreen</a>
-        <a href="/ai-automation-evergreen-colorado">AI automation Evergreen</a>
-        <a href="/ai-agents-small-business-evergreen">AI agents Evergreen</a>
-        <a href="/ai-websites-evergreen-co">Website</a>
-        <a href="/ai-agents-small-business-evergreen">Voice &amp; Email</a>
-        <a href="/ai-automation-evergreen-colorado">AI Harness</a>
-        <a href="/contact">Contact</a>
-        <a href="/ai-deployments">AI Deployments</a>
-      </p>
-      <h2>Areas we serve</h2>
-      <p class="links">
-        <a href="/ai-automation-evergreen-colorado">Evergreen</a>
-        <a href="/ai-automation-idaho-springs-colorado">Idaho Springs</a>
-        <a href="/ai-automation-silverthorne-colorado">Silverthorne</a>
-        <a href="/ai-automation-glenwood-springs-colorado">Glenwood Springs</a>
-        <a href="/ai-automation-rifle-colorado">Rifle</a>
-        <a href="/ai-automation-grand-junction-colorado">Grand Junction</a>
-        <a href="/ai-automation-delta-colorado">Delta</a>
-      </p>
-<section class="ps-lead" id="ps-lead" aria-labelledby="ps-lead-town-evergreen-heading">
+    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="price-heading">
+      <h2 id="price-heading" class="font-display text-3xl sm:text-4xl font-semibold tracking-tighter mb-4">Pricing</h2>
+      <p class="text-zinc-300 max-w-3xl">Starter, Growth, Premium, and Enterprise are on the <a href="/pricing" class="underline text-zinc-100">pricing page</a>. Monthly plans are a 12-month term. This town page does not repeat the amounts.</p>
+    </section>
+
+    <section id="faq" class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="font-display text-3xl sm:text-4xl font-semibold tracking-tighter mb-8">Questions from Evergreen businesses</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8">
+          <h3 class="font-display text-xl font-semibold mb-3 text-zinc-100">Downtown Evergreen is Main Street, and Bergen Park is a separate district. Does one setup fit both?</h3>
+          <p class="text-zinc-300">Not automatically. The scoping call asks which address customers use and where the crew actually is during the day. Main Street and Bergen Parkway are both Evergreen, and they are not the same stop.</p>
+        </article>
+        <article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8">
+          <h3 class="font-display text-xl font-semibold mb-3 text-zinc-100">El Rancho is by I-70 and Kittredge is down CO-74. Can one voice agent cover more than one of those?</h3>
+          <p class="text-zinc-300">It can, if you want one set of approved answers. We still write the answers around the address and the hours you actually keep. We do not assume the interchange and Kittredge get the same calls.</p>
+        </article>
+        <article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8">
+          <h3 class="font-display text-xl font-semibold mb-3 text-zinc-100">Evergreen businesses see neighbors all week and mountain traffic on the weekend. What should the call sort out first?</h3>
+          <p class="text-zinc-300">Which calls are from people who already know you, and which are from people passing through on CO-74 or I-70. The answers, the hours, and the follow-up are often different.</p>
+        </article>
+        <article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8">
+          <h3 class="font-display text-xl font-semibold mb-3 text-zinc-100">What does Peak Signal do?</h3>
+          <p class="text-zinc-300">Peak Signal helps businesses in two ways. We set up AI on the tools a business already uses, including a voice agent, follow-up, and websites. We also advise on business internet, phone, and cloud. The scoping call is free. An assessment and a strategy follow that call.</p>
+        </article>
+        <article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8">
+          <h3 class="font-display text-xl font-semibold mb-3 text-zinc-100">What does a free scoping call cover?</h3>
+          <p class="text-zinc-300">The call is a conversation about how the business runs today: who calls, what happens after a missed call, the website, and the internet and phone lines. After the call, we do an assessment and write a strategy. The scoping call is the free step.</p>
+        </article>
+        <article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8">
+          <h3 class="font-display text-xl font-semibold mb-3 text-zinc-100">Does AI send email or text without approval?</h3>
+          <p class="text-zinc-300">No. Drafts wait for someone at the business to approve them. A message goes out on its own only if the business turns that on.</p>
+        </article>
+        <article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8">
+          <h3 class="font-display text-xl font-semibold mb-3 text-zinc-100">Does this replace the software a business already uses?</h3>
+          <p class="text-zinc-300">In most cases, no. We connect the email, files, customer list, and phone the business already has. The accounts stay with the business.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 pb-16" aria-labelledby="nearby-heading">
+      <h2 id="nearby-heading" class="font-display text-3xl sm:text-4xl font-semibold tracking-tighter mb-3 text-xl">Other towns</h2>
+      <p class="text-zinc-300 mb-4 max-w-3xl">Idaho Springs is the close neighbor, up I-70 in Clear Creek County. Silverthorne and Glenwood Springs are farther west on the same highway.</p>
+      <div class="flex flex-wrap gap-3 text-sm">
+        <a href="/ai-automation-idaho-springs-colorado" class="px-4 py-2 rounded-xl border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-600 transition-colors">Idaho Springs</a>
+        <a href="/ai-automation-silverthorne-colorado" class="px-4 py-2 rounded-xl border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-600 transition-colors">Silverthorne</a>
+        <a href="/ai-automation-glenwood-springs-colorado" class="px-4 py-2 rounded-xl border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-600 transition-colors">Glenwood Springs</a>
+      </div>
+    </section>
+
+    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="book-heading">
+      <div class="tp-grad border border-zinc-800 rounded-3xl p-8 sm:p-14 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <div class="max-w-2xl">
+          <h2 id="book-heading" class="font-display text-3xl sm:text-4xl font-semibold tracking-tighter text-white">Talk with Peak Signal about Evergreen</h2>
+          <p class="text-lg text-[#BFDBFE] mt-3">Call (970) 660-5088, email hello.peaksignal@gmail.com, or send the form. The scoping call is free.</p>
+          <p class="flex flex-wrap gap-x-8 gap-y-2 mt-5 text-white font-medium">
+            <a href="tel:+19706605088" data-ps-location="town" class="hover:underline">(970) 660-5088</a>
+            <a href="mailto:hello.peaksignal@gmail.com" class="hover:underline">hello.peaksignal@gmail.com</a>
+          </p>
+        </div>
+        <a href="/free-scoping-call" data-ps-event="scoping" data-ps-location="town" class="inline-flex items-center justify-center px-8 py-4 bg-white text-zinc-950 font-medium rounded-2xl hover:bg-zinc-100 transition-colors text-lg shrink-0">Book a free scoping call</a>
+      </div>
+      <section class="ps-lead" id="ps-lead" aria-labelledby="ps-lead-town-evergreen-heading">
 <style>
 .ps-lead, .ps-lead * { box-sizing: border-box; }
 .ps-lead { max-width: 40rem; margin: 0; color: #e4e4e7; color-scheme: dark; font-family: Inter, Helvetica, system-ui, sans-serif; }
@@ -238,16 +583,33 @@ footer { margin-top:40px; padding-top:20px; border-top:1px solid var(--line); co
 <p id="ps-lead-town-evergreen-success" class="ps-lead-success" hidden role="status" tabindex="-1">Thanks. Peak Signal has your note.</p>
 <p id="ps-lead-town-evergreen-error" class="ps-lead-error" hidden role="alert">We could not send that. Try again.</p>
 </section>
-    </main>
-    <footer>
-      Peak Signal · 970-660-5088 · Evergreen and the Colorado foothills, the I-70 mountain towns and the Western Slope, plus remote · <a href="/">getpeaksignal.com</a> · <a href="/telecom">Telecom</a>
-    </footer>
-  </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-800 py-8">
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 text-sm text-zinc-400 flex flex-col md:flex-row justify-between items-center gap-y-4 text-center md:text-left">
+      <div>
+        Peak Signal · businesses in Evergreen and across Colorado
+        · <a href="tel:+19706605088" data-ps-location="footer" class="hover:text-zinc-300">970-660-5088</a>
+        · <a href="mailto:hello.peaksignal@gmail.com" class="hover:text-zinc-300">hello.peaksignal@gmail.com</a>
+      </div>
+      <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+        <a href="/ai-services" class="hover:text-zinc-300">AI services</a>
+        <a href="/technology-advisor" class="hover:text-zinc-300">Technology advisor</a>
+        <a href="/pricing" class="hover:text-zinc-300">Pricing</a>
+        <a href="/colorado" class="hover:text-zinc-300">Towns</a>
+        <a href="/about" class="hover:text-zinc-300">About</a>
+        <a href="/contact" class="hover:text-zinc-300">Contact</a>
+        <a href="/privacy" class="hover:text-zinc-300">Privacy</a>
+        <a href="/terms" class="hover:text-zinc-300">Terms</a>
+      </div>
+    </div>
+  </footer>
 <script>
   (function () {
     var btn = document.querySelector(".ps-nav-toggle");
     var panel = document.getElementById("ps-mobile-nav");
-    var nav = btn && (btn.closest("header") || btn.closest("nav"));
+    var nav = btn && btn.closest("nav");
     if (!btn || !panel || !nav) return;
     function open() { return btn.getAttribute("aria-expanded") === "true"; }
     function setOpen(next) {
@@ -278,8 +640,8 @@ footer { margin-top:40px; padding-top:20px; border-top:1px solid var(--line); co
     });
   })();
 </script>
+<script type="module" src="/lead.js"></script>
 <!-- LinkedIn Insight Tag --><script type="text/javascript">_linkedin_partner_id = "10477556"; window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || []; window._linkedin_data_partner_ids.push(_linkedin_partner_id);</script><script type="text/javascript">(function(l) { if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])}; window.lintrk.q=[]} var s = document.getElementsByTagName("script")[0]; var b = document.createElement("script"); b.type = "text/javascript";b.async = true; b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js"; s.parentNode.insertBefore(b, s);})(window.lintrk);</script><noscript><img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=10477556&fmt=gif" /></noscript><!-- End LinkedIn Insight Tag -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6a067e22aec645c6b9e360ce149ae7ad"}'></script><!-- End Cloudflare Web Analytics -->
-<script type="module" src="/lead.js"></script>
 </body>
 </html>

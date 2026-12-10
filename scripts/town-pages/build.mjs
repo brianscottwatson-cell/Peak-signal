@@ -14,6 +14,8 @@ import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { leadFormSection } from "../lead-form.mjs";
+import { SHARED_FAQ } from "../site-pages/shared-faq.mjs";
+import { TOWN_LOCAL } from "./local.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const dataDir = join(root, "scripts/town-pages/data");
@@ -153,30 +155,37 @@ function render(t) {
   if (typeof t.title !== "string" || !t.title.trim()) throw new Error(`${t.key}: title missing`);
   if (t.title.length > 60) throw new Error(`${t.key}: title is ${t.title.length} chars (max 60)`);
   const url = `${SITE}${t.slug}`;
-  const h1 = `AI Services for Small Businesses in ${t.name}, CO`;
-  const title = t.title;
+  const local = TOWN_LOCAL[t.key];
+  if (!local) throw new Error(`${t.key}: missing scripts/town-pages/local.mjs entry`);
+  const h1 = `AI services and technology advice for businesses in ${t.name}, CO`;
+  const title = `AI services in ${t.name}, CO | Peak Signal`;
+  if (t.title !== title) throw new Error(`${t.key}: title must be ${JSON.stringify(title)}`);
   const near = t.near.map((k) => byKey.get(k)).filter(Boolean);
   const others = towns.filter((x) => x.key !== t.key);
   const { business, service } = enrichBusiness(t, url, t.jsonld.service);
+  const faqs = [...local.faqs, ...SHARED_FAQ];
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: t.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
-  const crumbName = `AI Services in ${t.name}, CO`;
-  const services = t.services.blocks
-    .map((b) => (b.h3 ? `<h3 class="font-display text-xl font-semibold text-zinc-100 mt-8 mb-2">${inline(b.h3)}</h3>` : `<p class="text-zinc-400 leading-relaxed">${inline(b.p)}</p>`))
-    .join("\n          ");
-  const start = t.start.blocks.map((b) => `<p class="text-zinc-400 leading-relaxed max-w-3xl">${inline(b.p)}</p>`).join("\n        ");
-  const faq = t.faq
+  const crumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Colorado", item: `${SITE}/colorado` },
+      { "@type": "ListItem", position: 3, name: t.name, item: url },
+    ],
+  };
+  const faq = faqs
     .map((f) => `<article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8">
           <h3 class="font-display text-xl font-semibold mb-3 text-zinc-100">${inline(f.q)}</h3>
-          <p class="text-zinc-400">${inline(f.a)}</p>
+          <p class="text-zinc-300">${inline(f.a)}</p>
         </article>`)
     .join("\n        ");
-  const bookLead = t.book.blocks[0].p;
-  const bookMore = t.book.blocks.slice(1).map((b) => `<p class="text-zinc-400 mt-6 max-w-3xl">${inline(b.p)}</p>`).join("\n      ");
-
+  const who = local.who.map((b) => `<article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8"><h3 class="font-display text-xl font-semibold mb-3 text-zinc-100">${inline(b.h3)}</h3><p class="text-zinc-300">${inline(b.p)}</p></article>`).join("\n        ");
+  const connect = local.connect.map((p) => `<li>${inline(p)}</li>`).join("\n          ");
   return `<!DOCTYPE html>
 <html lang="en" class="bg-zinc-950">
 <head>
@@ -230,6 +239,7 @@ ${noscript}
 ${jsonld(business)}
 ${jsonld(service)}
 ${jsonld(faqLd)}
+${jsonld(crumbLd)}
 ${gtag}
 </head>
 <body class="bg-zinc-950 text-zinc-200">
@@ -237,91 +247,119 @@ ${gtag}
 
   <main>
     <div class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-6">
-      <nav aria-label="Breadcrumb" class="text-sm text-zinc-400">
+      <nav aria-label="Breadcrumb" class="text-sm text-zinc-300">
         <ol class="flex flex-wrap items-center gap-x-2">
           <li><a href="/" class="hover:text-white">Home</a></li>
           <li aria-hidden="true">/</li>
-          <li aria-current="page">${esc(crumbName)}</li>
+          <li><a href="/colorado" class="hover:text-white">Colorado</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">${esc(t.name)}</li>
         </ol>
       </nav>
     </div>
 
     <section class="tp-hero max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-10" aria-labelledby="town-h1">
       <div class="max-w-3xl">
-        <p class="text-sm font-medium tracking-[3px] text-[#60A5FA] mb-4">PEAK SIGNAL · AI SERVICES</p>
-        <h1 id="town-h1" class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tighter leading-none mb-6">${esc(h1)}</h1>
-        <p class="max-w-2xl text-lg sm:text-xl text-zinc-400">${esc(t.meta)}</p>
-        <div class="flex flex-wrap items-center gap-6 mt-8">
-          ${btn(BOOK, "Book a call")}
+        <p class="ps-draft">Draft copy. Wording on this page is pending approval.</p>
+        <h1 id="town-h1" class="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tighter leading-none mb-6">${esc(h1)}</h1>
+        <p class="max-w-2xl text-lg sm:text-xl text-zinc-300">${esc(t.meta)}</p>
+        <div class="flex flex-wrap items-center gap-4 mt-8">
+          <a href="/free-scoping-call" data-ps-event="scoping" data-ps-location="town" class="inline-flex items-center justify-center px-8 py-4 bg-white text-zinc-950 font-medium rounded-2xl hover:bg-zinc-100 transition-colors text-lg">Book a free scoping call</a>
+          <a href="tel:${PHONE_TEL}" data-ps-location="town" class="inline-flex items-center justify-center px-8 py-4 border border-zinc-600 text-zinc-100 font-medium rounded-2xl text-lg">${PHONE_DISPLAY}</a>
         </div>
       </div>
     </section>
 
-    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 pb-16" aria-label="About Peak Signal in ${attr(t.name)}">
+    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 pb-16" aria-label="About ${attr(t.name)}">
       <div class="max-w-3xl space-y-4">
-        ${t.intro.map((p, i) => `<p class="${i === 0 ? "text-lg text-zinc-200" : "text-zinc-400"} leading-relaxed">${inline(p)}</p>`).join("\n        ")}
+        ${t.intro.map((p, i) => `<p class="${i === 0 ? "text-lg text-zinc-200" : "text-zinc-300"} leading-relaxed">${inline(p)}</p>`).join("\n        ")}
+      </div>
+    </section>
+
+    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="who-heading">
+      ${h2("who-heading", `Who we help in ${t.name}`, " mb-6")}
+      <div class="grid md:grid-cols-3 gap-6">${who}</div>
+    </section>
+
+    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="connect-heading">
+      ${h2("connect-heading", `Internet and phone in ${t.name}`, " mb-4")}
+      <ul class="ps-list max-w-3xl text-zinc-300">${connect}</ul>
+    </section>
+
+    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="lanes-heading">
+      ${h2("lanes-heading", "Two ways we can help", " mb-4")}
+      <p class="text-zinc-300 max-w-3xl mb-6">${inline(local.laneNote)}</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8">
+          <h3 class="font-display text-2xl mb-3">AI services</h3>
+          <ul class="ps-list text-zinc-300">
+            <li>A voice agent for calls the business cannot pick up</li>
+            <li>Follow-up you approve before anything is sent</li>
+            <li>A website that states services, hours, and how to call</li>
+          </ul>
+          <p class="mt-4"><a href="/ai-services" class="underline text-zinc-100">AI services</a></p>
+        </article>
+        <article class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8">
+          <h3 class="font-display text-2xl mb-3">Technology advisor</h3>
+          <ul class="ps-list text-zinc-300">
+            <li>Business internet, checked at the service address</li>
+            <li>Business phone, including a plan for aging lines</li>
+            <li>Cloud tools, with no bill from Peak Signal for the advice</li>
+          </ul>
+          <p class="mt-4"><a href="/technology-advisor" class="underline text-zinc-100">Technology advisor</a></p>
+        </article>
       </div>
     </section>
 
     <section id="case-study" class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="case-study-heading">
       <div class="max-w-3xl bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-10">
         <p class="text-xs font-medium tracking-[2px] uppercase text-[#60A5FA]">Case study</p>
-        ${h2("case-study-heading", "Case study: Colorado Hot Tub", " mt-3 mb-6")}
+        ${h2("case-study-heading", "Colorado Hot Tub, one month", " mt-3 mb-6")}
         <div class="grid grid-cols-2 gap-4">
-          <div class="tp-stat"><p class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter text-white">+633%</p><p class="text-[#60A5FA] mt-2 font-medium">Calls from Google</p></div>
+          <div class="tp-stat"><p class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter text-white">+633%</p><p class="text-[#60A5FA] mt-2 font-medium">Calls</p></div>
           <div class="tp-stat"><p class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter text-white">+272%</p><p class="text-[#60A5FA] mt-2 font-medium">Website visits</p></div>
         </div>
-        <p class="text-zinc-200 font-medium mt-6">${esc(t.proof.period)}</p>
-        <p class="text-zinc-400 leading-relaxed mt-3">${esc(t.proof.text)}</p>
-        <p class="text-sm text-zinc-400 mt-3">${esc(t.proof.source)}</p>
+        <p class="text-zinc-200 font-medium mt-6">One month: August 2026 compared with July 2026.</p>
+        <p class="text-zinc-300 leading-relaxed mt-3">${esc(t.proof.text)} ${esc(t.proof.period)}</p>
+        <p class="text-sm text-zinc-300 mt-3">${esc(t.proof.source)}</p>
+        <p class="mt-4"><a href="/proof/colorado-hot-tub" class="underline text-zinc-100">Full case study</a></p>
+        ${t.key === "grand-junction" ? `<p class="text-zinc-300 mt-4">A Grand Junction example is not on this page. We will not name a local business, or claim a local result, until we have permission.</p>` : ""}
       </div>
     </section>
 
-    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="services-heading">
-      <div class="max-w-3xl">
-        ${h2("services-heading", t.services.h2, " mb-2")}
-        ${services}
-      </div>
-    </section>
-
-    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="start-heading">
-      ${h2("start-heading", t.start.h2, " mb-5")}
-        ${start}
+    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="price-heading">
+      ${h2("price-heading", "Pricing", " mb-4")}
+      <p class="text-zinc-300 max-w-3xl">Starter, Growth, Premium, and Enterprise are on the <a href="/pricing" class="underline text-zinc-100">pricing page</a>. Monthly plans are a 12-month term. This town page does not repeat the amounts.</p>
     </section>
 
     <section id="faq" class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="faq-heading">
-      ${h2("faq-heading", t.faqHeading, " mb-8")}
+      ${h2("faq-heading", `Questions from ${t.name} businesses`, " mb-8")}
       <div class="grid md:grid-cols-2 gap-6">
         ${faq}
+      </div>
+    </section>
+
+    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 pb-16" aria-labelledby="nearby-heading">
+      ${h2("nearby-heading", "Other towns", " mb-3 text-xl")}
+      <p class="text-zinc-300 mb-4 max-w-3xl">${inline(local.nearLead)}</p>
+      <div class="flex flex-wrap gap-3 text-sm">
+        ${near.map((x) => chip(x)).join("\n        ")}
       </div>
     </section>
 
     <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800" aria-labelledby="book-heading">
       <div class="tp-grad border border-zinc-800 rounded-3xl p-8 sm:p-14 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
         <div class="max-w-2xl">
-          ${h2("book-heading", t.book.h2, " text-white")}
-          <p class="text-lg text-[#BFDBFE] mt-3">${esc(bookLead)}</p>
+          ${h2("book-heading", `Talk with Peak Signal about ${t.name}`, " text-white")}
+          <p class="text-lg text-[#BFDBFE] mt-3">Call ${PHONE_DISPLAY}, email ${EMAIL}, or send the form. The scoping call is free.</p>
           <p class="flex flex-wrap gap-x-8 gap-y-2 mt-5 text-white font-medium">
-            <a href="tel:${PHONE_TEL}" class="hover:underline">${PHONE_DISPLAY}</a>
+            <a href="tel:${PHONE_TEL}" data-ps-location="town" class="hover:underline">${PHONE_DISPLAY}</a>
             <a href="mailto:${EMAIL}" class="hover:underline">${EMAIL}</a>
           </p>
         </div>
-        ${btn(BOOK, "Book a call", "shrink-0")}
+        <a href="/free-scoping-call" data-ps-event="scoping" data-ps-location="town" class="inline-flex items-center justify-center px-8 py-4 bg-white text-zinc-950 font-medium rounded-2xl hover:bg-zinc-100 transition-colors text-lg shrink-0">Book a free scoping call</a>
       </div>
       ${leadFormSection({ formId: `town-${t.key}`, page: t.slug, town: t.key })}
-      ${bookMore}
-    </section>
-
-    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 pb-16" aria-labelledby="areas-heading">
-      <h2 id="nearby-heading" class="font-display text-xl font-semibold text-zinc-100 mb-3">Nearby towns</h2>
-      <div class="flex flex-wrap gap-3 text-sm mb-10">
-        ${near.map((x) => chip(x).replace(">" + esc(x.name) + "<", ">AI services in " + esc(x.name) + "<")).join("\n        ")}
-      </div>
-      <h2 id="areas-heading" class="font-display text-xl font-semibold text-zinc-100 mb-3">Areas we serve</h2>
-      <div class="flex flex-wrap gap-3 text-sm">
-        <a href="/ai-automation-evergreen-colorado" class="px-4 py-2 rounded-xl border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-600 transition-colors">Evergreen</a>
-        ${others.map(chip).join("\n        ")}
-      </div>
     </section>
   </main>
 

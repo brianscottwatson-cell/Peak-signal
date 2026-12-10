@@ -2,8 +2,8 @@
 // Each entry needs its own comment. The value is the exact <title> text.
 {
   "titleAllowlist": {
-    // Homepage leads with the brand. The h1 is the second clause.
-    "static-site/index.html": "Peak Signal • Modernize your business",
+    // Title is the homepage h1 plus the brand.
+    "static-site/index.html": "AI services and technology advice for Colorado businesses | Peak Signal",
 
     // "<h1> | Peak Signal" would repeat the brand. This title names the town.
     "static-site/about.html": "About Peak Signal • Evergreen, Colorado",
@@ -23,22 +23,25 @@
     // Guide title is the approved frontmatter title, which adds the "which fits" question the h1 leaves off.
     "static-site/guides/ucaas-vs-traditional-business-phone-line.html": "UCaaS vs. a traditional business phone line: which fits a small business? | Peak Signal",
 
-    // Town page: approved draft title (<=60 chars); the H1 stays the longer "AI Services for Small Businesses" line.
-    "seo/landers/ai-automation-idaho-springs-colorado.html": "AI Consulting & Websites in Idaho Springs, CO | Peak Signal",
+    // Short title. The H1 names both lanes and stays longer than 60 characters.
+    "seo/landers/ai-automation-evergreen-colorado.html": "AI services in Evergreen, CO | Peak Signal",
 
-    // Town page: approved draft title (<=60 chars); the H1 stays the longer "AI Services for Small Businesses" line.
-    "seo/landers/ai-automation-silverthorne-colorado.html": "AI Consulting & Websites in Silverthorne, CO | Peak Signal",
+    // Short title. The H1 names both lanes and stays longer than 60 characters.
+    "seo/landers/ai-automation-idaho-springs-colorado.html": "AI services in Idaho Springs, CO | Peak Signal",
 
-    // Town page: approved draft title (<=60 chars); the H1 stays the longer "AI Services for Small Businesses" line.
-    "seo/landers/ai-automation-glenwood-springs-colorado.html": "AI Consulting & Websites in Glenwood Springs | Peak Signal",
+    // Short title. The H1 names both lanes and stays longer than 60 characters.
+    "seo/landers/ai-automation-silverthorne-colorado.html": "AI services in Silverthorne, CO | Peak Signal",
 
-    // Town page: approved draft title (<=60 chars); the H1 stays the longer "AI Services for Small Businesses" line.
-    "seo/landers/ai-automation-rifle-colorado.html": "AI Consulting & Websites in Rifle, CO | Peak Signal",
+    // Short title. The H1 names both lanes and stays longer than 60 characters.
+    "seo/landers/ai-automation-glenwood-springs-colorado.html": "AI services in Glenwood Springs, CO | Peak Signal",
 
-    // Town page: approved draft title (<=60 chars); the H1 stays the longer "AI Services for Small Businesses" line.
-    "seo/landers/ai-automation-grand-junction-colorado.html": "AI Consulting & Websites in Grand Junction, CO | Peak Signal",
+    // Short title. The H1 names both lanes and stays longer than 60 characters.
+    "seo/landers/ai-automation-rifle-colorado.html": "AI services in Rifle, CO | Peak Signal",
 
-    // Town page: approved draft title (<=60 chars); the H1 stays the longer "AI Services for Small Businesses" line.
-    "seo/landers/ai-automation-delta-colorado.html": "AI Consulting & Websites in Delta, CO | Peak Signal"
+    // Short title. The H1 names both lanes and stays longer than 60 characters.
+    "seo/landers/ai-automation-grand-junction-colorado.html": "AI services in Grand Junction, CO | Peak Signal",
+
+    // Short title. The H1 names both lanes and stays longer than 60 characters.
+    "seo/landers/ai-automation-delta-colorado.html": "AI services in Delta, CO | Peak Signal"
   }
 }

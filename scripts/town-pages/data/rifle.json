@@ -2,10 +2,10 @@
   "key": "rifle",
   "name": "Rifle",
   "slug": "/ai-automation-rifle-colorado",
-  "title": "AI Consulting & Websites in Rifle, CO | Peak Signal",
-  "meta": "Peak Signal helps Rifle small service businesses with AI consulting, automation and websites. You approve every send.",
+  "title": "AI services in Rifle, CO | Peak Signal",
+  "meta": "Peak Signal helps Rifle businesses on Railroad Avenue, in the energy and ranch trades, and around Rifle Falls. The scoping call is free.",
   "intro": [
-    "Rifle is the most populous community in Garfield County, with 10,437 residents in the 2020 census. It sits along Interstate 70 and the Colorado River as a regional center of the cattle-ranching industry, was founded in 1882 and incorporated in 1905. Oil and gas remains part of the local economy in western Garfield County, and Rifle Falls and Rifle Gap State Parks bring visitors through town on top of the neighbors and highway traffic a local business already serves.",
+    "Rifle is the most populous community in Garfield County, with 10,437 residents in the 2020 census. It sits along Interstate 70 and the Colorado River as a regional center of the cattle-ranching industry. Oil and gas remains part of the local economy in western Garfield County, and Rifle Falls and Rifle Gap State Parks bring visitors through town on top of the neighbors and highway traffic a local business already serves.",
     "That mix of ranch work, energy work and interstate traffic means a contractor, a ranch supplier or a field-service shop in Rifle often juggles job details, quotes and follow-up from the truck as much as from a desk. Peak Signal helps those small service businesses turn that repeat paperwork into less of a second job. We work with Rifle businesses remotely, from Evergreen, and you approve what goes out under your name."
   ],
   "services": {
@@ -93,7 +93,9 @@
     ]
   },
   "near": [
-    "glenwood-springs"
+    "glenwood-springs",
+    "grand-junction",
+    "delta"
   ],
   "jsonld": {
     "business": {

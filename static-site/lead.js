@@ -177,6 +177,8 @@ function send(win, doc, name, extra) {
   };
   if (extra && extra.link_url) params.link_url = String(extra.link_url);
   if (extra && extra.booking_status) params.booking_status = String(extra.booking_status);
+  if (extra && extra.link_location) params.link_location = String(extra.link_location);
+  if (extra && extra.tier) params.tier = String(extra.tier);
   remember(win, doc, name, params);
   if (typeof win.gtag === "function") {
     try {
@@ -284,6 +286,25 @@ export function install(doc, win) {
     const anchor = node && node.closest ? node.closest("a") : null;
     if (!anchor) return;
     const href = anchor.getAttribute("href") || "";
+    const custom = anchor.getAttribute("data-ps-event");
+    const location = anchor.getAttribute("data-ps-location") || "";
+    if (custom === "demo_call") {
+      send(win, doc, "demo_call_click", { form_id: "", link_url: anchor.href || href, link_location: location });
+      return;
+    }
+    if (custom === "scoping") {
+      send(win, doc, "scoping_cta_click", { form_id: "", link_url: anchor.href || href, link_location: location });
+      return;
+    }
+    if (custom === "pricing_tier") {
+      send(win, doc, "pricing_tier_click", {
+        form_id: "",
+        link_url: anchor.href || href,
+        link_location: location,
+        tier: anchor.getAttribute("data-ps-tier") || "",
+      });
+      return;
+    }
     const kind = eventForHref(href);
     if (!kind) return;
     if (kind === "book_call") decorateCalendly(anchor, attribution);
@@ -291,6 +312,7 @@ export function install(doc, win) {
       form_id: "",
       link_url: anchor.href || href,
       booking_status: kind === "book_call" ? "click" : "",
+      link_location: location,
     });
   });
 

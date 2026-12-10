@@ -67,7 +67,8 @@ test("town pages have one short lead form and keep the existing schema blocks", 
     assert.equal((html.match(/src="\/lead\.js"/g) || []).length, 1, key);
     assert.doesNotMatch(html, /SMB Package/, key);
     assert.doesNotMatch(html, /cht-carousel/, key);
-    assert.equal((html.match(/<script type="application\/ld\+json">/g) || []).length, 3, key);
+    assert.equal((html.match(/<script type="application\/ld\+json">/g) || []).length, 4, key);
+    assert.match(html, /"@type": "BreadcrumbList"/, key);
     const title = ((html.match(/<title>([^<]*)<\/title>/) || [])[1] || "").replace(/&amp;/g, "&");
     assert.ok(title.length > 0 && title.length <= 60, `${key}: title is ${title.length} chars`);
   }

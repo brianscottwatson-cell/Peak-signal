@@ -11,7 +11,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Route: /
 - Source file: static-site/index.html
 - Purpose: Homepage for AI-first modernization, with the Foundation, Solutions, Colorado Hot Tub case study, FAQ, a short note form, and a booked call.
-- H1: Modernize your business.
+- H1: AI services and technology advice for Colorado businesses
 - Key sections:
   - Foundation
   - Solutions
@@ -351,7 +351,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Route: /ai-automation-evergreen-colorado
 - Source file: seo/landers/ai-automation-evergreen-colorado.html
 - Purpose: Landing page for follow-up automation in Evergreen.
-- H1: AI Harness & Integrations in Evergreen, CO
+- H1: AI services and technology advice for businesses in Evergreen, CO
 - Key sections:
   - The pain
   - What we automate (Keep)
@@ -392,7 +392,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Route: /ai-automation-idaho-springs-colorado
 - Source file: seo/landers/ai-automation-idaho-springs-colorado.html
 - Purpose: Town landing page for AI services for small businesses in Idaho Springs. Built by scripts/town-pages/build.mjs from scripts/town-pages/data/idaho-springs.json.
-- H1: AI Services for Small Businesses in Idaho Springs, CO
+- H1: AI services and technology advice for businesses in Idaho Springs, CO
 - Key sections:
   - Breadcrumb
   - Hero and town intro
@@ -436,7 +436,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Route: /ai-automation-silverthorne-colorado
 - Source file: seo/landers/ai-automation-silverthorne-colorado.html
 - Purpose: Town landing page for AI services for small businesses in Silverthorne. Built by scripts/town-pages/build.mjs from scripts/town-pages/data/silverthorne.json.
-- H1: AI Services for Small Businesses in Silverthorne, CO
+- H1: AI services and technology advice for businesses in Silverthorne, CO
 - Key sections:
   - Breadcrumb
   - Hero and town intro
@@ -480,7 +480,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Route: /ai-automation-glenwood-springs-colorado
 - Source file: seo/landers/ai-automation-glenwood-springs-colorado.html
 - Purpose: Town landing page for AI services for small businesses in Glenwood Springs. Built by scripts/town-pages/build.mjs from scripts/town-pages/data/glenwood-springs.json.
-- H1: AI Services for Small Businesses in Glenwood Springs, CO
+- H1: AI services and technology advice for businesses in Glenwood Springs, CO
 - Key sections:
   - Breadcrumb
   - Hero and town intro
@@ -524,7 +524,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Route: /ai-automation-rifle-colorado
 - Source file: seo/landers/ai-automation-rifle-colorado.html
 - Purpose: Town landing page for AI services for small businesses in Rifle. Built by scripts/town-pages/build.mjs from scripts/town-pages/data/rifle.json.
-- H1: AI Services for Small Businesses in Rifle, CO
+- H1: AI services and technology advice for businesses in Rifle, CO
 - Key sections:
   - Breadcrumb
   - Hero and town intro
@@ -568,7 +568,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Route: /ai-automation-grand-junction-colorado
 - Source file: seo/landers/ai-automation-grand-junction-colorado.html
 - Purpose: Town landing page for AI services for small businesses in Grand Junction. Built by scripts/town-pages/build.mjs from scripts/town-pages/data/grand-junction.json.
-- H1: AI Services for Small Businesses in Grand Junction, CO
+- H1: AI services and technology advice for businesses in Grand Junction, CO
 - Key sections:
   - Breadcrumb
   - Hero and town intro
@@ -612,7 +612,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Route: /ai-automation-delta-colorado
 - Source file: seo/landers/ai-automation-delta-colorado.html
 - Purpose: Town landing page for AI services for small businesses in Delta. Built by scripts/town-pages/build.mjs from scripts/town-pages/data/delta.json.
-- H1: AI Services for Small Businesses in Delta, CO
+- H1: AI services and technology advice for businesses in Delta, CO
 - Key sections:
   - Breadcrumb
   - Hero and town intro
@@ -842,6 +842,134 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - Contact → /contact
   - Privacy → /privacy
   - Terms → /terms
+
+## /ai-services
+
+- Route: /ai-services
+- Source file: static-site/rebuild/ai-services.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: AI services for Colorado businesses
+- Forms: https://formspree.io/f/mgobgrlr
+
+## /ai-services/ai-receptionist
+
+- Route: /ai-services/ai-receptionist
+- Source file: static-site/rebuild/ai-services/ai-receptionist.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: A voice agent for business calls
+- Forms: https://formspree.io/f/mgobgrlr
+
+## /ai-services/workflow-automation
+
+- Route: /ai-services/workflow-automation
+- Source file: static-site/rebuild/ai-services/workflow-automation.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: Workflow automation for service businesses
+- Forms: https://formspree.io/f/mgobgrlr
+
+## /ai-services/website-builds
+
+- Route: /ai-services/website-builds
+- Source file: static-site/rebuild/ai-services/website-builds.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: Website builds for service businesses
+- Forms: https://formspree.io/f/mgobgrlr
+
+## /ai-services/enterprise
+
+- Route: /ai-services/enterprise
+- Source file: static-site/rebuild/ai-services/enterprise.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: Enterprise projects
+- Forms: https://formspree.io/f/mgobgrlr
+
+## /technology-advisor
+
+- Route: /technology-advisor
+- Source file: static-site/rebuild/technology-advisor.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: Technology advice for internet, phone, and cloud
+- Forms: https://formspree.io/f/mgobgrlr
+
+## /technology-advisor/business-internet
+
+- Route: /technology-advisor/business-internet
+- Source file: static-site/rebuild/technology-advisor/business-internet.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: Business internet
+- Forms: https://formspree.io/f/mgobgrlr
+
+## /technology-advisor/business-phone
+
+- Route: /technology-advisor/business-phone
+- Source file: static-site/rebuild/technology-advisor/business-phone.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: Business phone
+- Forms: https://formspree.io/f/mgobgrlr
+
+## /technology-advisor/cloud
+
+- Route: /technology-advisor/cloud
+- Source file: static-site/rebuild/technology-advisor/cloud.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: Cloud software for a business
+- Forms: https://formspree.io/f/mgobgrlr
+
+## /pricing
+
+- Route: /pricing
+- Source file: static-site/rebuild/pricing.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: Pricing
+- Forms: https://formspree.io/f/mgobgrlr
+
+## /free-scoping-call
+
+- Route: /free-scoping-call
+- Source file: static-site/rebuild/free-scoping-call.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: A free scoping call
+- Forms: https://formspree.io/f/mgobgrlr
+
+## /thank-you
+
+- Route: /thank-you
+- Source file: static-site/rebuild/thank-you.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: Thanks, we will call or email you
+- Forms: https://formspree.io/f/mgobgrlr
+
+## /colorado
+
+- Route: /colorado
+- Source file: static-site/rebuild/colorado.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: Colorado towns we serve
+- Forms: https://formspree.io/f/mgobgrlr
+
+## /proof
+
+- Route: /proof
+- Source file: static-site/rebuild/proof.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: Work we can show
+- Forms: https://formspree.io/f/mgobgrlr
+
+## /proof/colorado-hot-tub
+
+- Route: /proof/colorado-hot-tub
+- Source file: static-site/rebuild/proof/colorado-hot-tub.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: Colorado Hot Tub, one month of results
+- Forms: https://formspree.io/f/mgobgrlr
+
+## /guides
+
+- Route: /guides
+- Source file: static-site/rebuild/guides.html
+- Purpose: Phase 2 draft page. Public wording is pending approval.
+- H1: Guides for businesses
+- Forms: https://formspree.io/f/mgobgrlr
 
 ## /sitemap.xml
 

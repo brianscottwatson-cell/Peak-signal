@@ -2,8 +2,8 @@
   "key": "idaho-springs",
   "name": "Idaho Springs",
   "slug": "/ai-automation-idaho-springs-colorado",
-  "title": "AI Consulting & Websites in Idaho Springs, CO | Peak Signal",
-  "meta": "Peak Signal helps Idaho Springs small service businesses with AI consulting, automation and websites. You approve every send.",
+  "title": "AI services in Idaho Springs, CO | Peak Signal",
+  "meta": "Peak Signal helps Idaho Springs businesses on Miner Street and in Clear Creek County. AI services and technology advice. The scoping call is free.",
   "intro": [
     "Idaho Springs calls itself the place “Where the Gold Rush Began,” and its own history starts with an 1859 placer gold find at the meeting of Clear Creek and Chicago Creek. It is still the largest town in Clear Creek County, strung along the north side of I-70 about 30 miles west of Denver. That mix of history, canyon traffic and year-round neighbors means a small business here hears from people passing through and people down the street, often on the same afternoon.",
     "Peak Signal helps businesses in Idaho Springs handle that flow without adding another desk job. We work with Idaho Springs businesses remotely, from Evergreen. The work is hands-on: we learn how your business runs, set things up in the tools you already use, and you approve what goes out under your name."
@@ -93,7 +93,9 @@
     ]
   },
   "near": [
-    "silverthorne"
+    "evergreen",
+    "silverthorne",
+    "glenwood-springs"
   ],
   "jsonld": {
     "business": {

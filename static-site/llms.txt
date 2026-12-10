@@ -49,7 +49,16 @@ Town pages:
 - https://getpeaksignal.com/ai-automation-grand-junction-colorado
 - https://getpeaksignal.com/ai-automation-delta-colorado
 
-How to contact Peak Signal: the town pages have no form, so book a free scoping call at https://calendly.com/hello-peaksignal/30min, call (970) 660-5088, email hello.peaksignal@gmail.com, or use the contact form at https://getpeaksignal.com/contact.
+How to contact Peak Signal: the homepage, the town pages, and the service pages have a short form. Book a free scoping call at https://calendly.com/hello-peaksignal/30min, call (970) 660-5088, email hello.peaksignal@gmail.com, or use the contact form at https://getpeaksignal.com/contact.
+
+Lanes and proof:
+
+- AI services: https://getpeaksignal.com/ai-services
+- Technology advisor (internet, phone, and cloud; no bill from Peak Signal for the advice): https://getpeaksignal.com/technology-advisor
+- Pricing: https://getpeaksignal.com/pricing
+- Free scoping call: https://getpeaksignal.com/free-scoping-call
+- Colorado towns: https://getpeaksignal.com/colorado
+- Proof: https://getpeaksignal.com/proof/colorado-hot-tub
 
 Agent notes as markdown: https://getpeaksignal.com/agents.md
 

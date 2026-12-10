@@ -18,6 +18,15 @@ import {
 } from "../static-site/lead.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+function walkHtml(dir, out = []) {
+  for (const name of readdirSync(dir, { withFileTypes: true })) {
+    const abs = join(dir, name.name);
+    if (name.isDirectory()) walkHtml(abs, out);
+    else if (name.name.endsWith(".html")) out.push(abs);
+  }
+  return out;
+}
 const read = (rel) => readFileSync(join(root, rel), "utf8");
 
 test("town and page values follow the public path", () => {
@@ -266,6 +275,12 @@ test("clicks, a scheduled booking, and an accepted form emit the three events", 
   assert.equal(form.elements.namedItem("page").value, "/ai-automation-delta-colorado");
 
   link(doc, "tel:+19706605088").dispatchEvent(event("click"));
+  const demo = link(doc, "tel:+19706605088");
+  demo.parentNode.setAttribute("data-ps-event", "demo_call");
+  demo.dispatchEvent(event("click"));
+  const heard = win.__PEAK_EVENTS.filter((row) => row.event === "demo_call_click");
+  assert.equal(heard.length, 1);
+  assert.equal(win.__PEAK_EVENTS.filter((row) => row.event === "click_to_call").length, 1);
   const call = win.__PEAK_EVENTS.find((row) => row.event === "click_to_call");
   assert.ok(call, "click_to_call");
   assert.equal(call.params.page, "/ai-automation-delta-colorado");
@@ -389,11 +404,12 @@ test("the homepage and Evergreen render the shared form, and every public page l
   for (const option of HELP_OPTIONS) assert.match(homeForm, new RegExp(`<option value="${option}">${option}</option>`));
   assert.doesNotMatch(homeForm, /Pax8|loc8|Locate|CableFinder|Innovative|\bBrian\b|owner-run|free assessment|paid assessment/i);
   assert.equal((home.match(/<link rel="canonical" href="https:\/\/getpeaksignal.com\/">/g) || []).length, 1);
-  assert.match(evergreen, /<link rel="canonical" href="https:\/\/getpeaksignal.com\/ai-automation-evergreen-colorado" \/>/);
+  assert.match(evergreen, /<link rel="canonical" href="https:\/\/getpeaksignal.com\/ai-automation-evergreen-colorado">/);
 
   const pages = [
     ...readdirSync(join(root, "static-site")).filter((name) => name.endsWith(".html") && !name.startsWith("google")).map((name) => `static-site/${name}`),
     ...readdirSync(join(root, "static-site/guides")).filter((name) => name.endsWith(".html")).map((name) => `static-site/guides/${name}`),
+    ...walkHtml(join(root, "static-site/rebuild")).map((abs) => abs.slice(root.length + 1)),
     ...readdirSync(join(root, "seo/landers")).filter((name) => name.endsWith(".html")).map((name) => `seo/landers/${name}`),
   ];
   const missing = [];
