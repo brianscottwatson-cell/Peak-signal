@@ -2,7 +2,7 @@
 // Each entry needs its own comment. The value is the exact <title> text.
 {
   "titleAllowlist": {
-    // Title is the homepage h1 plus the brand.
+    // Kept on purpose when the homepage H1 changed. This title still names both lanes.
     "static-site/index.html": "AI services and technology advice for Colorado businesses | Peak Signal",
 
     // "<h1> | Peak Signal" would repeat the brand. This title names the town.

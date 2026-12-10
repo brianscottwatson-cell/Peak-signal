@@ -14,7 +14,7 @@ const written = new Set();
 
 for (const page of PAGES) {
   const html = renderPage(page);
-  const problems = faqMismatches(html);
+  const problems = faqMismatches(html, page.file);
   if (problems.length) {
     console.error(page.path);
     for (const problem of problems) console.error("  " + problem);
@@ -32,7 +32,15 @@ syncChrome();
 
 if (process.exitCode) process.exit(process.exitCode);
 
-function faqMismatches(html) {
+function allowedTitle(file) {
+  const text = readFileSync(join(root, "scripts/seo.config.json"), "utf8");
+  const stripped = text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
+  const json = JSON.parse(stripped);
+  const title = json.titleAllowlist?.[file];
+  return typeof title === "string" ? title : null;
+}
+
+function faqMismatches(html, file) {
   const problems = [];
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const faq = blocks.find((b) => b["@type"] === "FAQPage");
@@ -48,7 +56,9 @@ function faqMismatches(html) {
   }
   const h1 = (html.match(/<h1[^>]*>([^<]*)<\/h1>/) || [])[1];
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
-  if (title !== `${h1} | Peak Signal`) problems.push(`title ${title} != h1 suffix`);
+  if (title !== `${h1} | Peak Signal` && title !== allowedTitle(file)) {
+    problems.push(`title ${title} != h1 suffix`);
+  }
   if ((html.match(/<h1\b/g) || []).length !== 1) problems.push("h1 count");
   return problems;
 }

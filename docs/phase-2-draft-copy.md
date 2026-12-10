@@ -1,13 +1,15 @@
 Brian approved this wording on Dec 9, 2026 (Approve ship87). The banner "Draft copy. Wording on this page is pending approval." is no longer on the site. The lines below are the approved page text.
 
 ### Home
+Brian approved Dec 9, 2026 (picked headline A).
 - The two lanes
 - Pricing
 - How it works
-- AI services and technology advice for Colorado businesses
-- Peak Signal helps businesses with AI that answers, follows up, and runs on the tools you already use, and with advice on business internet, phone, and cloud. The scoping call is free.
+- Every call answered. Every lead followed up.
+- Peak Signal sets up AI that answers your phone, handles the follow-up, and keeps your website bringing in calls. We also sort out business internet, phone, and cloud for Colorado businesses. The scoping call is free.
 - Book a free scoping call
 - Hear our voice agent: call 970-660-5088
+- Colorado Hot Tub: calls up 633% in one month (August vs. July 2026).
 
 ### AI services
 - AI services for Colorado businesses
