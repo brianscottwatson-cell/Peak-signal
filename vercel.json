@@ -72,6 +72,7 @@
     { "source": "/tailwind.css", "destination": "/static-site/tailwind.css" },
     { "source": "/images/cht-before-after.webp", "destination": "/static-site/images/cht-before-after.webp" },
     { "source": "/images/telecom/:file", "destination": "/static-site/images/telecom/:file" },
+    { "source": "/assets/logos/:file", "destination": "/static-site/assets/logos/:file" },
     { "source": "/telecom-chat.js", "destination": "/static-site/telecom-chat.js" },
     { "source": "/lead.js", "destination": "/static-site/lead.js" },
     { "source": "/contact-rules.mjs", "destination": "/static-site/contact-rules.mjs" },

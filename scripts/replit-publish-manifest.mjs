@@ -76,6 +76,7 @@ export const PUBLISH_FILES = [
 /** Directories copied file by file: every name matching the router's own pattern. */
 export const PUBLISH_DIRS = [
   { dir: "static-site/images/telecom", pattern: /^[a-z0-9-]+\.(png|webp)$/ },
+  { dir: "static-site/assets/logos", pattern: /^[a-z0-9-]+\.(png|svg)$/ },
 ];
 
 /**

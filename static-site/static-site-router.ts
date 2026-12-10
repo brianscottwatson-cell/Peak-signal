@@ -260,6 +260,17 @@ staticSiteRouter.get("/telecom/catalog.json", (_req: Request, res: Response) => 
   res.type("application/json; charset=utf-8").send(body);
 });
 
+// Provider marks for /technology-advisor. Replit build.mjs must copy
+// static-site/assets/logos/* into dist/static-site/assets/logos/.
+staticSiteRouter.get("/assets/logos/:file", (req: Request, res: Response) => {
+  const raw = req.params.file;
+  const file = Array.isArray(raw) ? raw[0] : raw;
+  if (!file || !/^[a-z0-9-]+\.(png|svg)$/.test(file)) return res.status(404).type("text").send("image missing");
+  const body = loadBuffer(`assets/logos/${file}`);
+  if (!body) return res.status(404).type("text").send("image missing");
+  res.type(file.endsWith(".svg") ? "image/svg+xml" : "image/png").send(body);
+});
+
 // Logos. Replit build.mjs must copy static-site/images/telecom/*.webp and the
 // PNG fallbacks into dist/static-site/images/telecom/ (the HTML list does not).
 staticSiteRouter.get("/images/telecom/:file", (req: Request, res: Response) => {
