@@ -11,7 +11,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Route: /
 - Source file: static-site/index.html
 - Purpose: Homepage for AI-first modernization, with the Foundation, Solutions, Colorado Hot Tub case study, FAQ, a short note form, and a booked call.
-- H1: AI services and technology advice for Colorado businesses
+- H1: Every call answered. Every lead followed up.
 - Key sections:
   - Foundation
   - Solutions
