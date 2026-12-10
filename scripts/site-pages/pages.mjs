@@ -438,7 +438,6 @@ add({
       <article class="ps-card"><h3 class="font-display text-2xl mb-2"><a class="hover:underline" href="/technology-advisor/cloud">Cloud</a></h3><p class="text-zinc-300">The file, email, and meeting tools the business already leans on.</p></article>
     </div>`)}
     ${section("", "How the advice is paid", `<div class="max-w-3xl text-zinc-300 space-y-4"><p>${advisorIntro}</p><p>We do not order service unless you decide to. A quote for connectivity still uses the form on the <a class="underline text-zinc-100" href="/telecom#quote">telecom page</a>.</p></div>`)}
-    ${section("", "A build we are not naming yet", `<article class="ps-card max-w-3xl"><p class="ps-draft">Placeholder, pending approval</p><p class="text-zinc-300">We built a way for a Colorado business to check which internet and phone options reach a service address. We are not naming the business or the build until that is approved. No result number is claimed.</p></article>`)}
     ${section("", "How we work", `<p class="text-zinc-300 max-w-3xl">Free scoping call, then an assessment and a strategy, then a switch if you want one, then monthly care if you want us to stay on it.</p>`)}
     ${section("", "Towns", `<div class="flex flex-wrap gap-3">${townLinks}</div>`)}
     ${section("", "Questions", faqs(advisorFaqs))}

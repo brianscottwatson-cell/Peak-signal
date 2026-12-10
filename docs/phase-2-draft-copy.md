@@ -1,4 +1,4 @@
-Brian approved this wording on Dec 10, 2026 (Approve ship87). The banner "Draft copy. Wording on this page is pending approval." is no longer on the site. The lines below are the approved page text. Two placeholder labels that say a name is still waiting on permission are unchanged.
+Brian approved this wording on Dec 9, 2026 (Approve ship87). The banner "Draft copy. Wording on this page is pending approval." is no longer on the site. The lines below are the approved page text.
 
 ### Home
 - The two lanes
@@ -121,8 +121,10 @@ Brian approved this wording on Dec 10, 2026 (Approve ship87). The banner "Draft 
 - The file, email, and meeting tools the business already leans on.
 - How the advice is paid
 - We do not order service unless you decide to. A quote for connectivity still uses the form on the telecom page .
-- A build we are not naming yet
-- Placeholder, pending approval We built a way for a Colorado business to check which internet and phone options reach a service address. We are not naming the business or the build until that is approved. No result number is claimed. How we work Free scoping call, then an assessment and a strategy, then a switch if you want one, then monthly care if you want us to stay on it. Towns Evergreen
+- How we work
+- Free scoping call, then an assessment and a strategy, then a switch if you want one, then monthly care if you want us to stay on it.
+- Towns
+- Evergreen
 - Idaho Springs
 - Silverthorne
 - Glenwood Springs
