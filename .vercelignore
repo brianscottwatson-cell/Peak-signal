@@ -33,6 +33,10 @@
 !static-site/images/telecom/*.webp
 !static-site/images/grok/
 !static-site/images/grok/GrokBot-Wordmark-Wht.png
+!static-site/assets/
+!static-site/assets/logos/
+!static-site/assets/logos/*.svg
+!static-site/assets/logos/*.png
 !seo/
 !seo/landers/
 !seo/landers/*.html

@@ -887,7 +887,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /technology-advisor
 - Source file: static-site/rebuild/technology-advisor.html
-- Purpose: Phase 2 page. Wording approved (Approve ship87).
+- Purpose: Phase 2 page. Wording approved (Approve ship87). A logo strip under the hero uses the placeholder heading "Providers we can help you with".
 - H1: Technology advice for internet, phone, and cloud
 - Forms: https://formspree.io/f/mgobgrlr
 

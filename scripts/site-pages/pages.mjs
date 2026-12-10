@@ -411,6 +411,37 @@ add({
 
 const advisorIntro = "There is no bill from Peak Signal to the client for this advice. When a business switches internet, phone, or cloud service, the provider pays Peak Signal. You still pay the provider for the service you choose. The scoping call is free.";
 
+const ADVISOR_LOGOS = [
+  ["comcast-business.svg", "Comcast Business logo", 81, 28],
+  ["spectrum-business.png", "Spectrum Business logo", 98, 28],
+  ["att.svg", "AT&T logo", 68, 28],
+  ["starlink.svg", "Starlink logo", 155, 22],
+  ["ringcentral.svg", "RingCentral logo", 185, 28],
+  ["zoom.svg", "Zoom logo", 123, 28],
+  ["t-mobile-for-business.svg", "T-Mobile for Business logo", 139, 28],
+];
+
+function providerStrip() {
+  const items = ADVISOR_LOGOS.map(([file, alt, width, height]) =>
+    `<li><img src="/assets/logos/${file}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async"></li>`,
+  ).join("\n        ");
+  return `<section class="max-w-screen-xl mx-auto px-4 sm:px-6 pb-10" aria-labelledby="providers-heading">
+      <h2 id="providers-heading" class="text-sm font-medium text-zinc-400 mb-4">Providers we can help you with</h2>
+      <ul class="ps-logos">
+        ${items}
+      </ul>
+    </section>
+    <style>
+      .ps-logos { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+      .ps-logos li { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; height: 4rem; }
+      .ps-logos img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; filter: brightness(0) invert(1); opacity: 0.84; }
+      @media (max-width: 767px) {
+        .ps-logos { flex-wrap: wrap; justify-content: center; column-gap: 1rem; row-gap: 1.35rem; }
+        .ps-logos li { flex: 0 0 calc(25% - 0.75rem); height: 3.25rem; }
+      }
+    </style>`;
+}
+
 add({
   path: "/technology-advisor",
   file: "static-site/rebuild/technology-advisor.html",
@@ -427,6 +458,7 @@ add({
   ],
   main: `
     ${hero("Technology advice for internet, phone, and cloud", advisorIntro)}
+    ${providerStrip()}
     ${crumbNav([{ name: "Home", href: "/" }, { name: "Technology advisor" }])}
     ${section("", "What businesses ask about", `<div class="ps-cards ps-3">
       <article class="ps-card"><h3 class="font-display text-xl mb-2">Slow or uneven internet</h3><p class="text-zinc-300">The connection at the shop is not the connection the last quote assumed.</p></article>
