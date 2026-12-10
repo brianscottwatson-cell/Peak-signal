@@ -15,10 +15,6 @@ const TOWNS = [
 
 const townLinks = TOWNS.map(([href, name]) => `<a href="${href}" class="px-4 py-2 rounded-xl border border-zinc-700 text-zinc-200 hover:text-white">${name}</a>`).join("\n          ");
 
-function draft() {
-  return `<p class="ps-draft">Draft copy. Wording on this page is pending approval.</p>`;
-}
-
 function h2(id, text) {
   return `<h2${id ? ` id="${id}"` : ""} class="font-display text-3xl sm:text-4xl font-semibold tracking-tighter mb-6">${text}</h2>`;
 }
@@ -52,7 +48,6 @@ const priceTeaser = `<div class="ps-cards ps-3">
 
 function hero(h1, sub, second) {
   return `<section class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 pb-12">
-      ${draft()}
       <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter leading-tight max-w-3xl">${h1}</h1>
       <p class="max-w-2xl text-lg text-zinc-300 mt-6">${sub}</p>
       <div class="flex flex-wrap gap-3 mt-8">
@@ -70,7 +65,6 @@ const homeFaqs = [...SHARED_FAQ, ADVISOR_PAY_FAQ];
 
 const homeMain = `
     <section class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 pb-16">
-      ${draft()}
       <nav aria-label="On this page" class="flex flex-wrap gap-4 text-sm mb-6">
         <a href="#system" class="underline text-zinc-300">The two lanes</a>
         <a href="#offers" class="underline text-zinc-300">Pricing</a>
@@ -444,7 +438,6 @@ add({
       <article class="ps-card"><h3 class="font-display text-2xl mb-2"><a class="hover:underline" href="/technology-advisor/cloud">Cloud</a></h3><p class="text-zinc-300">The file, email, and meeting tools the business already leans on.</p></article>
     </div>`)}
     ${section("", "How the advice is paid", `<div class="max-w-3xl text-zinc-300 space-y-4"><p>${advisorIntro}</p><p>We do not order service unless you decide to. A quote for connectivity still uses the form on the <a class="underline text-zinc-100" href="/telecom#quote">telecom page</a>.</p></div>`)}
-    ${section("", "A build we are not naming yet", `<article class="ps-card max-w-3xl"><p class="ps-draft">Placeholder, pending approval</p><p class="text-zinc-300">We built a way for a Colorado business to check which internet and phone options reach a service address. We are not naming the business or the build until that is approved. No result number is claimed.</p></article>`)}
     ${section("", "How we work", `<p class="text-zinc-300 max-w-3xl">Free scoping call, then an assessment and a strategy, then a switch if you want one, then monthly care if you want us to stay on it.</p>`)}
     ${section("", "Towns", `<div class="flex flex-wrap gap-3">${townLinks}</div>`)}
     ${section("", "Questions", faqs(advisorFaqs))}
@@ -606,7 +599,7 @@ add({
 
 const scopingFaqs = [
   { q: "What happens on the call?", a: "We ask how calls, follow-up, the website, and the internet and phone lines work today. Thirty minutes is the usual length. The call is free." },
-  { q: "What comes after?", a: "An assessment and a strategy. Those are the next step. We do not describe them as free or as a priced product on this page. A proposal follows if there is work to do." },
+  { q: "What comes after?", a: "An assessment and a strategy are the next step if there's a fit. A proposal follows if there is work to do." },
   { q: "Do I have to buy anything?", a: "No. The call is a conversation. A proposal is separate, and you can stop there." },
   SHARED_FAQ[2],
 ];
@@ -658,7 +651,6 @@ add({
   ],
   main: `
     <section class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-16 pb-16">
-      ${draft()}
       <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter">Thanks, we will call or email you</h1>
       <p class="text-lg text-zinc-300 mt-6 max-w-2xl">We have the note if you used the form. If you want to talk now, call or pick a time.</p>
       <div class="flex flex-wrap gap-3 mt-8">
@@ -754,7 +746,7 @@ add({
   serviceName: "Peak Signal case studies",
   serviceType: ["Case studies"],
   areaServed: CO,
-  faqs: [chtFaqs[0], { q: "Are other clients named?", a: "Not on this page. A second example is waiting on permission. Until then it is not named, and no result number is claimed for it." }],
+  faqs: [chtFaqs[0]],
   crumbs: [
     { name: "Home", href: "/", item: "https://getpeaksignal.com/" },
     { name: "Proof", item: "https://getpeaksignal.com/proof" },
@@ -763,8 +755,7 @@ add({
     ${hero("Work we can show", "We publish a result only when the numbers and the name are approved. One case study is live.")}
     ${crumbNav([{ name: "Home", href: "/" }, { name: "Proof" }])}
     ${section("", "Published", proofCard)}
-    ${section("", "Waiting on approval", `<article class="ps-card max-w-3xl"><p class="ps-draft">Placeholder, pending approval</p><p class="text-zinc-300">A second Colorado business may be named later. We are not naming it here, and we are not publishing a result number for it. An internal address-check build is in the same state: no name, no result number.</p></article>`)}
-    ${section("", "Questions", faqs([chtFaqs[0], { q: "Are other clients named?", a: "Not on this page. A second example is waiting on permission. Until then it is not named, and no result number is claimed for it." }]))}
+    ${section("", "Questions", faqs([chtFaqs[0]]))}
     ${ctaBand()}
   `,
 });

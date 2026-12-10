@@ -260,7 +260,6 @@ ${gtag}
 
     <section class="tp-hero max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-10" aria-labelledby="town-h1">
       <div class="max-w-3xl">
-        <p class="ps-draft">Draft copy. Wording on this page is pending approval.</p>
         <h1 id="town-h1" class="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tighter leading-none mb-6">${esc(h1)}</h1>
         <p class="max-w-2xl text-lg sm:text-xl text-zinc-300">${esc(t.meta)}</p>
         <div class="flex flex-wrap items-center gap-4 mt-8">
