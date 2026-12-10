@@ -218,7 +218,7 @@ Brian approved this wording on Dec 10, 2026 (Approve ship87). The banner "Draft 
 - What happens on the call?
 - We ask how calls, follow-up, the website, and the internet and phone lines work today. Thirty minutes is the usual length. The call is free.
 - What comes after?
-- An assessment and a strategy. Those are the next step. We do not describe them as free or as a priced product on this page. A proposal follows if there is work to do.
+- An assessment and a strategy are the next step if there's a fit. A proposal follows if there is work to do.
 - Do I have to buy anything?
 - No. The call is a conversation. A proposal is separate, and you can stop there.
 - Does AI send email or text without approval?
@@ -262,8 +262,12 @@ Brian approved this wording on Dec 10, 2026 (Approve ship87). The banner "Draft 
 - Proof
 - Published
 - Colorado Hot Tub · one month Calls and website visits +633% Calls +272% Website visits August 2026 compared with July 2026. Source: Google Business Profile performance report, August 2026 vs. July 2026. Results vary by business. Read the case study
-- Waiting on approval
-- Placeholder, pending approval A second Colorado business may be named later. We are not naming it here, and we are not publishing a result number for it. An internal address-check build is in the same state: no name, no result number. Questions What changed for Colorado Hot Tub? Calls were up 633% and website visits were up 272% in August 2026 compared with July 2026. The source is the Google Business Profile performance report. Results vary by business. Are other clients named? Not on this page. A second example is waiting on permission. Until then it is not named, and no result number is claimed for it. Book a free scoping call Tell us what is getting in the way. We reply by phone or email. You can also call the voice agent and hear it pick up. Book a free scoping call
+- Questions
+- What changed for Colorado Hot Tub?
+- Calls were up 633% and website visits were up 272% in August 2026 compared with July 2026. The source is the Google Business Profile performance report. Results vary by business.
+- Book a free scoping call
+- Tell us what is getting in the way. We reply by phone or email. You can also call the voice agent and hear it pick up.
+- Hear our voice agent: call 970-660-5088
 
 ### Colorado Hot Tub
 - Colorado Hot Tub, one month of results

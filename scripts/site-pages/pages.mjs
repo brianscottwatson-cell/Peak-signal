@@ -600,7 +600,7 @@ add({
 
 const scopingFaqs = [
   { q: "What happens on the call?", a: "We ask how calls, follow-up, the website, and the internet and phone lines work today. Thirty minutes is the usual length. The call is free." },
-  { q: "What comes after?", a: "An assessment and a strategy. Those are the next step. We do not describe them as free or as a priced product on this page. A proposal follows if there is work to do." },
+  { q: "What comes after?", a: "An assessment and a strategy are the next step if there's a fit. A proposal follows if there is work to do." },
   { q: "Do I have to buy anything?", a: "No. The call is a conversation. A proposal is separate, and you can stop there." },
   SHARED_FAQ[2],
 ];
@@ -747,7 +747,7 @@ add({
   serviceName: "Peak Signal case studies",
   serviceType: ["Case studies"],
   areaServed: CO,
-  faqs: [chtFaqs[0], { q: "Are other clients named?", a: "Not on this page. A second example is waiting on permission. Until then it is not named, and no result number is claimed for it." }],
+  faqs: [chtFaqs[0]],
   crumbs: [
     { name: "Home", href: "/", item: "https://getpeaksignal.com/" },
     { name: "Proof", item: "https://getpeaksignal.com/proof" },
@@ -756,8 +756,7 @@ add({
     ${hero("Work we can show", "We publish a result only when the numbers and the name are approved. One case study is live.")}
     ${crumbNav([{ name: "Home", href: "/" }, { name: "Proof" }])}
     ${section("", "Published", proofCard)}
-    ${section("", "Waiting on approval", `<article class="ps-card max-w-3xl"><p class="ps-draft">Placeholder, pending approval</p><p class="text-zinc-300">A second Colorado business may be named later. We are not naming it here, and we are not publishing a result number for it. An internal address-check build is in the same state: no name, no result number.</p></article>`)}
-    ${section("", "Questions", faqs([chtFaqs[0], { q: "Are other clients named?", a: "Not on this page. A second example is waiting on permission. Until then it is not named, and no result number is claimed for it." }]))}
+    ${section("", "Questions", faqs([chtFaqs[0]]))}
     ${ctaBand()}
   `,
 });
