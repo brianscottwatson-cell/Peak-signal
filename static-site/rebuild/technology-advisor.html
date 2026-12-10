@@ -307,21 +307,19 @@
         <li><img src="/assets/logos/comcast-business.svg" alt="Comcast Business logo" width="81" height="28" loading="lazy" decoding="async"></li>
         <li><img src="/assets/logos/spectrum-business.png" alt="Spectrum Business logo" width="98" height="28" loading="lazy" decoding="async"></li>
         <li><img src="/assets/logos/att.svg" alt="AT&T logo" width="68" height="28" loading="lazy" decoding="async"></li>
-        <li><img src="/assets/logos/starlink.svg" alt="Starlink logo" width="55" height="28" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/logos/starlink.svg" alt="Starlink logo" width="155" height="22" loading="lazy" decoding="async"></li>
         <li><img src="/assets/logos/ringcentral.svg" alt="RingCentral logo" width="185" height="28" loading="lazy" decoding="async"></li>
         <li><img src="/assets/logos/zoom.svg" alt="Zoom logo" width="123" height="28" loading="lazy" decoding="async"></li>
         <li><img src="/assets/logos/t-mobile-for-business.svg" alt="T-Mobile for Business logo" width="139" height="28" loading="lazy" decoding="async"></li>
       </ul>
     </section>
     <style>
-      .ps-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; list-style: none; margin: 0; padding: 0; }
-      .ps-logos li { display: flex; align-items: center; justify-content: center; height: 3.25rem; padding: 0.45rem 0.85rem; background: #f4f4f5; border-radius: 0.75rem; }
-      .ps-logos img { display: block; height: 1.75rem; width: auto; max-width: 8.75rem; object-fit: contain; filter: grayscale(1); transition: filter 160ms ease; }
-      .ps-logos li:hover img, .ps-logos li:focus-within img { filter: none; }
-      @media (max-width: 420px) {
-        .ps-logos { gap: 0.5rem; }
-        .ps-logos li { height: 2.75rem; padding: 0.3rem 0.55rem; }
-        .ps-logos img { height: 1.4rem; max-width: 7.1rem; }
+      .ps-logos { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+      .ps-logos li { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; height: 4rem; }
+      .ps-logos img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; filter: brightness(0) invert(1); opacity: 0.84; }
+      @media (max-width: 767px) {
+        .ps-logos { flex-wrap: wrap; justify-content: center; column-gap: 1rem; row-gap: 1.35rem; }
+        .ps-logos li { flex: 0 0 calc(25% - 0.75rem); height: 3.25rem; }
       }
     </style>
     <nav aria-label="Breadcrumb" class="text-sm text-zinc-400">

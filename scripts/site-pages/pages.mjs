@@ -415,7 +415,7 @@ const ADVISOR_LOGOS = [
   ["comcast-business.svg", "Comcast Business logo", 81, 28],
   ["spectrum-business.png", "Spectrum Business logo", 98, 28],
   ["att.svg", "AT&T logo", 68, 28],
-  ["starlink.svg", "Starlink logo", 55, 28],
+  ["starlink.svg", "Starlink logo", 155, 22],
   ["ringcentral.svg", "RingCentral logo", 185, 28],
   ["zoom.svg", "Zoom logo", 123, 28],
   ["t-mobile-for-business.svg", "T-Mobile for Business logo", 139, 28],
@@ -432,14 +432,12 @@ function providerStrip() {
       </ul>
     </section>
     <style>
-      .ps-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; list-style: none; margin: 0; padding: 0; }
-      .ps-logos li { display: flex; align-items: center; justify-content: center; height: 3.25rem; padding: 0.45rem 0.85rem; background: #f4f4f5; border-radius: 0.75rem; }
-      .ps-logos img { display: block; height: 1.75rem; width: auto; max-width: 8.75rem; object-fit: contain; filter: grayscale(1); transition: filter 160ms ease; }
-      .ps-logos li:hover img, .ps-logos li:focus-within img { filter: none; }
-      @media (max-width: 420px) {
-        .ps-logos { gap: 0.5rem; }
-        .ps-logos li { height: 2.75rem; padding: 0.3rem 0.55rem; }
-        .ps-logos img { height: 1.4rem; max-width: 7.1rem; }
+      .ps-logos { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+      .ps-logos li { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; height: 4rem; }
+      .ps-logos img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; filter: brightness(0) invert(1); opacity: 0.84; }
+      @media (max-width: 767px) {
+        .ps-logos { flex-wrap: wrap; justify-content: center; column-gap: 1rem; row-gap: 1.35rem; }
+        .ps-logos li { flex: 0 0 calc(25% - 0.75rem); height: 3.25rem; }
       }
     </style>`;
 }
