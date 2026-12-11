@@ -188,7 +188,7 @@ function add(page) {
 add({
   path: "/",
   file: "static-site/index.html",
-  h1: "AI services and technology advice for Colorado businesses",
+  h1: "Every call answered. Every lead followed up.",
   description: "Peak Signal helps Colorado businesses with a voice agent, follow-up, websites, and advice on business internet, phone, and cloud. The scoping call is free.",
   main: homeMain,
   faqs: homeFaqs,
