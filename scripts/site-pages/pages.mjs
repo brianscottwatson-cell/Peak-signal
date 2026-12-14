@@ -847,7 +847,7 @@ function quoteLogoStrip() {
   const items = QUOTE_LOGOS.map(([file, alt, width, height]) =>
     `<li><img src="/assets/logos/${file}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async"></li>`,
   ).join("\n        ");
-  return `<section class="max-w-screen-xl mx-auto px-4 sm:px-6 pb-4" aria-labelledby="providers-heading">
+  return `<section class="max-w-screen-xl mx-auto px-4 sm:px-6 pb-10" aria-labelledby="providers-heading">
       <h2 id="providers-heading" class="text-sm font-medium text-zinc-400 mb-4">Business internet providers</h2>
       <ul class="ps-logos">
         ${items}
@@ -884,15 +884,15 @@ add({
     { name: "Business internet quote", item: "https://getpeaksignal.com/business-internet-quote" },
   ],
   main: `
-    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 pb-6">
+    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 pb-12">
       <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter leading-tight max-w-3xl">Get Business Internet Quote in 15 Minutes</h1>
       <p class="max-w-2xl text-lg text-zinc-300 mt-6">Enter the business address and an email. We email a quote for business internet at that address. The price depends on the address.</p>
     </section>
     ${quoteLogoStrip()}
-    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 pb-2">
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 py-4">
       ${crumbNav([{ name: "Home", href: "/" }, { name: "Business internet quote" }])}
     </div>
-    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-8 pb-16" id="request">
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 pb-16" id="request">
       ${internetQuoteForm({ formId: "business-internet-quote", page: "/business-internet-quote" })}
     </div>
     ${section("", "Questions", faqs(quoteFaqs))}
