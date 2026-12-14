@@ -23,6 +23,7 @@ export const MESSAGES = {
   phone: "Enter a phone number with at least 10 digits.",
   help: "Select what you want help with.",
   consent: "Check the box: Peak Signal may contact me about this request.",
+  address: "Enter the business address.",
   sent: "Thanks. Peak Signal has your note.",
   failed: "We could not send that. Try again.",
 };
@@ -157,19 +158,19 @@ function named(form, name) {
 }
 
 export function fieldProblems(form) {
-  const name = clip(named(form, "name")?.value, 120);
-  const business = clip(named(form, "business_name")?.value, 160);
-  const email = clip(named(form, "email")?.value, 120);
-  const phone = clip(named(form, "phone")?.value, 32);
-  const help = clip(named(form, "help_with")?.value, 80);
-  const consent = named(form, "consent");
+  const field = (name) => named(form, name);
+  const present = (name) => field(name) != null;
   const problems = [];
-  if (!name) problems.push(MESSAGES.name);
-  if (!business) problems.push(MESSAGES.business);
-  if (!validEmail(email)) problems.push(MESSAGES.email);
-  if (!validPhone(phone)) problems.push(MESSAGES.phone);
-  if (!help) problems.push(MESSAGES.help);
-  if (!consent || !consent.checked) problems.push(MESSAGES.consent);
+  // A control that is not on the form is not required. The short forms
+  // still include name, business, phone, help, and consent, so those stay required.
+  if (present("name") && !clip(field("name")?.value, 120)) problems.push(MESSAGES.name);
+  if (present("business_name") && !clip(field("business_name")?.value, 160)) problems.push(MESSAGES.business);
+  if (present("email") && !validEmail(clip(field("email")?.value, 120))) problems.push(MESSAGES.email);
+  if (present("phone") && !validPhone(clip(field("phone")?.value, 32))) problems.push(MESSAGES.phone);
+  if (present("help_with") && !clip(field("help_with")?.value, 80)) problems.push(MESSAGES.help);
+  const consent = field("consent");
+  if (consent && !consent.checked) problems.push(MESSAGES.consent);
+  if (present("business_address") && !clip(field("business_address")?.value, 300)) problems.push(MESSAGES.address);
   return problems;
 }
 
@@ -309,6 +310,7 @@ function prepareFields(form) {
     ["phone", 32],
     ["message", 2000],
     ["help_with", 80],
+    ["business_address", 300],
   ]) {
     const input = named(form, name);
     if (input && input.type !== "checkbox") input.value = clip(input.value, max);
@@ -329,7 +331,7 @@ function townOf(form, win) {
 const RECORD_FIELDS = [
   "_subject", "_gotcha", "form_id", "page", "town", "source",
   ...TRACK_KEYS,
-  "name", "business_name", "business", "email", "phone", "website",
+  "name", "business_name", "business", "business_address", "email", "phone", "website",
   "help_with", "help", "message", "problem", "interest", "notes", "consent",
 ];
 

@@ -56,6 +56,7 @@ export const PUBLISH_FILES = [
   "static-site/rebuild/pricing.html",
   "static-site/rebuild/proof.html",
   "static-site/rebuild/proof/colorado-hot-tub.html",
+  "static-site/rebuild/business-internet-quote.html",
   "static-site/rebuild/technology-advisor.html",
   "static-site/rebuild/technology-advisor/business-internet.html",
   "static-site/rebuild/technology-advisor/business-phone.html",

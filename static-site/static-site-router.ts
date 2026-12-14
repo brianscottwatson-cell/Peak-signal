@@ -192,6 +192,7 @@ const REBUILD_PAGES: Record<string, string> = {
   "/ai-services/workflow-automation": "rebuild/ai-services/workflow-automation.html",
   "/ai-services/website-builds": "rebuild/ai-services/website-builds.html",
   "/ai-services/enterprise": "rebuild/ai-services/enterprise.html",
+  "/business-internet-quote": "rebuild/business-internet-quote.html",
   "/technology-advisor": "rebuild/technology-advisor.html",
   "/technology-advisor/business-internet": "rebuild/technology-advisor/business-internet.html",
   "/technology-advisor/business-phone": "rebuild/technology-advisor/business-phone.html",

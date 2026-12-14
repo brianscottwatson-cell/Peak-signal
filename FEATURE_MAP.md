@@ -883,6 +883,14 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - H1: Enterprise projects
 - Forms: https://formspree.io/f/mgobgrlr
 
+## /business-internet-quote
+
+- Route: /business-internet-quote
+- Source file: static-site/rebuild/business-internet-quote.html
+- Purpose: Landing page for the business internet quote ad. Address and email only. Not in the main nav.
+- H1: Get Business Internet Quote in 15 Minutes
+- Forms: https://formspree.io/f/mgobgrlr
+
 ## /technology-advisor
 
 - Route: /technology-advisor

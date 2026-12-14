@@ -122,3 +122,44 @@ ${options}
 <p id="${prefix}-error" class="ps-lead-error" hidden role="alert">We could not send that. Try again.</p>
 </section>`;
 }
+
+/** Address and email only. Same endpoint, spam trap, and hidden attribution as the short form. */
+export function internetQuoteForm({ formId, page }) {
+  const id = token(formId, FORM_ID, "form id");
+  const path = token(page, PAGE, "page");
+  const prefix = `ps-lead-${id}`;
+  return `<section class="ps-lead" id="ps-lead" aria-labelledby="${prefix}-heading">
+<style>
+${CSS}
+</style>
+<h2 id="${prefix}-heading">Your quote</h2>
+<form id="${prefix}" class="ps-lead-form" action="${FORM_ACTION}" method="POST" data-ps-lead="ajax" data-ps-form-id="${id}">
+<input type="hidden" name="_subject" value="Peak Signal — internet quote from ${path}">
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<input type="hidden" name="form_id" value="${id}">
+<input type="hidden" name="page" value="${path}">
+<input type="hidden" name="town" value="">
+<input type="hidden" name="utm_source" value="">
+<input type="hidden" name="utm_medium" value="">
+<input type="hidden" name="utm_campaign" value="">
+<input type="hidden" name="utm_content" value="">
+<input type="hidden" name="utm_term" value="">
+<input type="hidden" name="gclid" value="">
+<input type="hidden" name="fbclid" value="">
+<input type="hidden" name="landing_page" value="">
+<input type="hidden" name="referrer" value="">
+<div>
+<label for="${prefix}-address">Business address</label>
+<input id="${prefix}-address" type="text" name="business_address" required autocomplete="street-address" maxlength="300" placeholder="Street, city, state, ZIP">
+</div>
+<div>
+<label for="${prefix}-email">Email</label>
+<input id="${prefix}-email" type="email" name="email" required autocomplete="email" maxlength="120" inputmode="email">
+</div>
+<p id="${prefix}-invalid" class="ps-lead-invalid" hidden role="alert"></p>
+<button type="submit">Get quote</button>
+</form>
+<p id="${prefix}-success" class="ps-lead-success" hidden role="status" tabindex="-1">Thanks. Peak Signal has your request.</p>
+<p id="${prefix}-error" class="ps-lead-error" hidden role="alert">We could not send that. Try again.</p>
+</section>`;
+}

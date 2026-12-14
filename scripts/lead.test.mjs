@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { FORM_ACTION, HELP_OPTIONS, leadFormSection } from "./lead-form.mjs";
+import { FORM_ACTION, HELP_OPTIONS, internetQuoteForm, leadFormSection } from "./lead-form.mjs";
 import {
   ATTR_KEYS,
   MESSAGES,
@@ -561,4 +561,158 @@ test("a submission without UTMs still posts and writes a lead", async () => {
     assert.equal(propText(props, name), "", name);
   }
   assert.equal(props.Email.email, "ada@north.example");
+});
+
+test("a short form still requires name and phone, and the quote form does not", () => {
+  const standard = {
+    elements: { namedItem(name) { return standard.fields[name] || null; } },
+    fields: {
+      name: { value: "" },
+      business_name: { value: "North Shop" },
+      email: { value: "ada@north.example" },
+      phone: { value: "" },
+      help_with: { value: "Website" },
+      consent: { checked: true, value: "yes" },
+    },
+  };
+  const problems = fieldProblems(standard);
+  assert.ok(problems.includes(MESSAGES.name));
+  assert.ok(problems.includes(MESSAGES.phone));
+  assert.equal(problems.includes(MESSAGES.address), false);
+
+  const quote = {
+    elements: { namedItem(name) { return quote.fields[name] || null; } },
+    fields: {
+      email: { value: "ada@north.example" },
+      business_address: { value: "" },
+    },
+  };
+  assert.deepEqual(fieldProblems(quote), [MESSAGES.address]);
+  quote.fields.business_address.value = "1801 California Street, Denver, CO 80202";
+  assert.deepEqual(fieldProblems(quote), []);
+});
+
+test("the internet quote form posts address and email, not a name or phone", async () => {
+  const page = read("static-site/rebuild/business-internet-quote.html");
+  const formHtml = internetQuoteForm({ formId: "business-internet-quote", page: "/business-internet-quote" });
+  assert.ok(page.includes(formHtml), "quote form drifted");
+  assert.match(page, /<h1[^>]*>Get Business Internet Quote in 15 Minutes<\/h1>/);
+  assert.match(page, /<meta name="robots" content="index, follow">/);
+  assert.doesNotMatch(page.slice(page.indexOf("<nav"), page.indexOf("</nav>")), /business-internet-quote/);
+  const inputs = [...page.matchAll(/<input\b[^>]*>/g)].map((match) => match[0]);
+  const visible = inputs.filter((tag) => !/type="hidden"/.test(tag) && !/name="_gotcha"/.test(tag));
+  assert.deepEqual(visible.map((tag) => /name="([^"]+)"/.exec(tag)[1]), ["business_address", "email"]);
+  assert.equal((page.match(/<button type="submit">/g) || []).length, 1);
+  assert.doesNotMatch(page, /name="(name|phone|business_name|help_with|consent)"/);
+
+  const search = "?utm_source=google&utm_medium=cpc&utm_campaign=cre_internet_quote_co&utm_content=ag_ad&utm_term=business%20internet%20quote&gclid=GCLID123&fbclid=FB123";
+  const { doc, win } = mount({
+    search,
+    pathname: "/business-internet-quote",
+    referrer: "https://www.google.com/",
+  });
+  const form = createNode("form");
+  form.action = FORM_ACTION;
+  form.id = "ps-lead-business-internet-quote";
+  form.setAttribute("id", form.id);
+  form.setAttribute("data-ps-lead", "ajax");
+  form.setAttribute("data-ps-form-id", "business-internet-quote");
+  form.setAttribute("action", FORM_ACTION);
+  form.elements = {
+    namedItem: (name) => walk(form).find((node) => node.getAttribute("name") === name) || null,
+  };
+  for (const name of ["_subject", "_gotcha", "form_id", "page", "town", ...ATTR_KEYS, "landing_page", "referrer", "business_address", "email"]) {
+    addField(form, "input", { name, type: name === "_gotcha" ? "text" : "hidden" });
+  }
+  form.elements.namedItem("_subject").value = "Peak Signal — internet quote from /business-internet-quote";
+  form.elements.namedItem("form_id").value = "business-internet-quote";
+  form.elements.namedItem("page").value = "/business-internet-quote";
+  form.elements.namedItem("business_address").setAttribute("type", "text");
+  form.elements.namedItem("email").setAttribute("type", "email");
+  addField(form, "button", { type: "submit" });
+  const invalid = createNode("p");
+  invalid.id = `${form.id}-invalid`;
+  const success = createNode("p");
+  success.id = `${form.id}-success`;
+  success.hidden = true;
+  const failed = createNode("p");
+  failed.id = `${form.id}-error`;
+  doc.body.appendChild(form);
+  doc.body.appendChild(invalid);
+  doc.body.appendChild(success);
+  doc.body.appendChild(failed);
+  install(doc, win);
+
+  form.dispatchEvent(event("submit"));
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(win.fetches.length, 0);
+  assert.match(invalid.textContent, new RegExp(MESSAGES.address));
+  assert.doesNotMatch(invalid.textContent, /name|phone/i);
+
+  form.elements.namedItem("business_address").value = "1801 California Street, Denver, CO 80202";
+  form.elements.namedItem("email").value = "ada@north.example";
+  form.dispatchEvent(event("submit"));
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  const inbox = win.fetches.find((call) => call.url === FORM_ACTION);
+  const noted = win.fetches.find((call) => call.url === WEB_LEAD_URL);
+  assert.ok(inbox, "formspree");
+  assert.ok(noted, "notion");
+  assert.equal(inbox.init.body.get("_subject"), "Peak Signal — internet quote from /business-internet-quote");
+  assert.equal(inbox.init.body.get("form_id"), "business-internet-quote");
+  assert.equal(inbox.init.body.get("page"), "/business-internet-quote");
+  assert.equal(inbox.init.body.get("business_address"), "1801 California Street, Denver, CO 80202");
+  assert.equal(inbox.init.body.get("email"), "ada@north.example");
+  assert.equal(inbox.init.body.get("utm_source"), "google");
+  assert.equal(inbox.init.body.get("utm_medium"), "cpc");
+  assert.equal(inbox.init.body.get("utm_campaign"), "cre_internet_quote_co");
+  assert.equal(inbox.init.body.get("utm_content"), "ag_ad");
+  assert.equal(inbox.init.body.get("utm_term"), "business internet quote");
+  assert.equal(inbox.init.body.get("gclid"), "GCLID123");
+  assert.equal(inbox.init.body.get("fbclid"), "FB123");
+  assert.equal(inbox.init.body.get("landing_page"), "/business-internet-quote");
+  assert.equal(inbox.init.body.get("referrer"), "https://www.google.com/");
+  assert.equal(inbox.init.body.get("name"), null);
+  assert.equal(inbox.init.body.get("phone"), null);
+  const payload = JSON.parse(noted.init.body);
+  assert.equal(payload.business_address, "1801 California Street, Denver, CO 80202");
+  assert.equal(payload.email, "ada@north.example");
+  assert.equal(payload.form_id, "business-internet-quote");
+  assert.equal(payload.gclid, "GCLID123");
+  assert.equal(payload.fbclid, "FB123");
+  assert.equal(payload.landing_page, "/business-internet-quote");
+  assert.equal(payload.referrer, "https://www.google.com/");
+  assert.equal(payload.name, undefined);
+  assert.equal(payload.phone, undefined);
+  const lead = win.__PEAK_EVENTS.find((row) => row.event === "generate_lead");
+  assert.equal(lead.params.form_id, "business-internet-quote");
+  assert.equal(lead.params.page, "/business-internet-quote");
+  assert.equal(form.hidden, true);
+  assert.equal(success.hidden, false);
+
+  const notionHits = [];
+  const saved = await createWebNotionLead(payload, {
+    env: { NOTION_TOKEN: "secret", NOTION_LEADS_DB: "db-1" },
+    fetch: async (_url, init) => {
+      notionHits.push(JSON.parse(String(init.body)));
+      return new Response(JSON.stringify({ id: "page-quote" }), { status: 200 });
+    },
+  });
+  assert.equal(saved, true);
+  const props = notionHits[0].properties;
+  assert.equal(props.Name.title[0].text.content, "ada@north.example");
+  assert.equal(propText(props, "Need"), "Business internet quote");
+  assert.match(propText(props, "Summary"), /Service address: 1801 California Street, Denver, CO 80202/);
+  assert.equal(props.Source.select.name, "Web form");
+  assert.equal(props.Status.select.name, "Needs follow-up");
+  assert.equal(props.Email.email, "ada@north.example");
+  assert.equal(props.Phone, undefined);
+  assert.equal(propText(props, "UTM source"), "google");
+  assert.equal(propText(props, "UTM medium"), "cpc");
+  assert.equal(propText(props, "UTM campaign"), "cre_internet_quote_co");
+  assert.equal(propText(props, "UTM content"), "ag_ad");
+  assert.equal(propText(props, "UTM term"), "business internet quote");
+  assert.equal(propText(props, "GCLID"), "GCLID123");
+  assert.equal(propText(props, "FBCLID"), "FB123");
+  assert.equal(propText(props, "Landing page"), "/business-internet-quote");
+  assert.equal(propText(props, "Referrer"), "https://www.google.com/");
 });
