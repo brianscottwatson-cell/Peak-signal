@@ -135,6 +135,73 @@ test("missing attribution columns are retried onto Summary", async () => {
   assert.match(propText(hits[1].properties, "Summary"), /UTM term: office internet/);
 });
 
+test("an internet quote without a name or phone still saves the address", async () => {
+  const hits = [];
+  const saved = await createWebNotionLead({
+    form_id: "business-internet-quote",
+    page: "/business-internet-quote",
+    email: "ada@north.example",
+    business_address: "1801 California Street, Denver, CO 80202",
+    utm_source: "google",
+    utm_medium: "cpc",
+    utm_campaign: "cre_internet_quote_co",
+    utm_content: "ag_ad",
+    utm_term: "business internet quote",
+    gclid: "GCLID123",
+    fbclid: "FB123",
+    landing_page: "/business-internet-quote",
+    referrer: "https://www.google.com/",
+  }, {
+    env: ENV,
+    fetch: async (_url, init) => {
+      hits.push(JSON.parse(String(init.body)));
+      return new Response(JSON.stringify({ id: "page-quote" }), { status: 200 });
+    },
+  });
+  assert.equal(saved, true);
+  const props = hits[0].properties;
+  assert.equal(props.Name.title[0].text.content, "ada@north.example");
+  assert.equal(propText(props, "Need"), "Business internet quote");
+  assert.match(propText(props, "Summary"), /Service address: 1801 California Street, Denver, CO 80202/);
+  assert.equal(props.Source.select.name, "Web form");
+  assert.equal(props.Status.select.name, "Needs follow-up");
+  assert.equal(props.Email.email, "ada@north.example");
+  assert.equal(props.Phone, undefined);
+  assert.equal(propText(props, "GCLID"), "GCLID123");
+  assert.equal(propText(props, "FBCLID"), "FB123");
+  assert.equal(propText(props, "Landing page"), "/business-internet-quote");
+  assert.equal(propText(props, "Referrer"), "https://www.google.com/");
+});
+
+test("an internet quote missing the address or email is not sent, and a named lead still is", async () => {
+  const hits = [];
+  const fetch = async (_url, init) => {
+    hits.push(JSON.parse(String(init.body)));
+    return new Response(JSON.stringify({ id: "page-x" }), { status: 200 });
+  };
+  assert.equal(await createWebNotionLead({
+    form_id: "business-internet-quote",
+    email: "ada@north.example",
+  }, { env: ENV, fetch }), false);
+  assert.equal(await createWebNotionLead({
+    form_id: "business-internet-quote",
+    business_address: "1801 California Street",
+  }, { env: ENV, fetch }), false);
+  const saved = await createWebNotionLead({
+    form_id: "homepage",
+    name: "Ada",
+    phone: "9706605088",
+    email: "ada@north.example",
+    business_name: "North Shop",
+    help_with: "Website",
+  }, { env: ENV, fetch });
+  assert.equal(saved, true);
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].properties.Name.title[0].text.content, "Ada");
+  assert.equal(propText(hits[0].properties, "Need"), "Website");
+  assert.equal(hits[0].properties.Phone.phone_number, "9706605088");
+});
+
 test("missing Notion env does not call Notion", async () => {
   const hits = [];
   const saved = await createWebNotionLead({ name: "Ada", email: "ada@north.example" }, {

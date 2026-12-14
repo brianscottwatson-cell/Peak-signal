@@ -23,6 +23,7 @@ The site sends these through the existing `gtag` snippet (`static-site/lead.js`)
 | `town-<key>` | `/ai-automation-<town>-colorado` |
 | `contact` | `/contact` |
 | `telecom-quote` | `/telecom` quote form |
+| `business-internet-quote` | `/business-internet-quote` |
 
 The short form also posts `form_id`, `page`, `town`, and the UTM / `gclid` / `fbclid` values to the same Formspree endpoint as `/contact` (`https://formspree.io/f/mgobgrlr`), so the email shows where the lead came from. Those values, plus the landing path and referrer, are first-touch for the browser tab (`sessionStorage`). The same payload is posted to `POST /api/web-lead`, which writes a Peak Leads row when `NOTION_TOKEN` and `NOTION_LEADS_DB` are set. A Notion miss does not change the Formspree email, the on-page thank-you, or `generate_lead`.
 

@@ -1,4 +1,4 @@
-import { leadFormSection } from "../lead-form.mjs";
+import { internetQuoteForm, leadFormSection } from "../lead-form.mjs";
 import { ADVISOR_PAY_FAQ, SHARED_FAQ } from "./shared-faq.mjs";
 import { crumbNav, ctaBand, esc, faqHtml } from "./shell.mjs";
 
@@ -818,6 +818,84 @@ add({
     </ul>`)}
     ${section("", "Questions", faqs([SHARED_FAQ[0], SHARED_FAQ[1]]))}
     ${ctaBand()}
+  `,
+});
+
+// Logo files are the companies' own press or brand artwork.
+// Comcast Business: https://corporate.comcast.com/media/img/original/2026/06/corporate_CB-Logo-Press-Release-Page-16x9.png
+//   (press page https://corporate.comcast.com/press/photos). Transparent padding cropped; artwork unchanged.
+// Spectrum Business: https://corporate.charter.com/media-library/logos
+//   Spectrum Business Logo.zip → Black/Spectrum_Business_Logo_R_Black_RGB.png
+// Cox: https://www.coxenterprises.com/media-kit
+//   https://www.coxenterprises.com/wp-content/uploads/2025/12/Cox-Only.zip → Cox-RGB-1C-Black.png
+// Verizon: https://www.verizon.com/about/news/media-resources/attachment?fid=659efada3d6332d6155ce81c
+//   New Verizon Logo Pack.zip → DIGITAL/SVG/Verizon_SolidWordmark_blk_RGB.svg
+// Lumen: https://www.lumen.com/content/dam/lumen/logo/Lumen-logo-R.svg
+//   (press page https://www.lumen.com/en-us/news/press-resources.html)
+// AT&T and T-Mobile for Business: the files already published on /technology-advisor.
+const QUOTE_LOGOS = [
+  ["comcast-business-press.png", "Comcast Business logo", 168, 55],
+  ["spectrum-business-wordmark.png", "Spectrum Business logo", 154, 44],
+  ["cox-wordmark.png", "Cox Business logo", 96, 40],
+  ["att.svg", "AT&T logo", 68, 28],
+  ["verizon.svg", "Verizon logo", 110, 45],
+  ["lumen.svg", "Lumen logo", 128, 18],
+  ["t-mobile-for-business.svg", "T-Mobile for Business logo", 139, 28],
+];
+
+function quoteLogoStrip() {
+  const items = QUOTE_LOGOS.map(([file, alt, width, height]) =>
+    `<li><img src="/assets/logos/${file}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async"></li>`,
+  ).join("\n        ");
+  return `<section class="max-w-screen-xl mx-auto px-4 sm:px-6 pb-4" aria-labelledby="providers-heading">
+      <h2 id="providers-heading" class="text-sm font-medium text-zinc-400 mb-4">Business internet providers</h2>
+      <ul class="ps-logos">
+        ${items}
+      </ul>
+    </section>
+    <style>
+      .ps-logos { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+      .ps-logos li { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; height: 4rem; }
+      .ps-logos img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; filter: brightness(0) invert(1); opacity: 0.84; }
+      @media (max-width: 767px) {
+        .ps-logos { flex-wrap: wrap; justify-content: center; column-gap: 1rem; row-gap: 1.35rem; }
+        .ps-logos li { flex: 0 0 calc(25% - 0.75rem); height: 3.25rem; }
+      }
+    </style>`;
+}
+
+const quoteFaqs = [
+  { q: "What do you need for the quote?", a: "The business address and an email. We email a quote for business internet at that address." },
+  { q: "Is the price the same at every address?", a: "No. What can be ordered, and the price, depend on the service address." },
+];
+
+add({
+  path: "/business-internet-quote",
+  file: "static-site/rebuild/business-internet-quote.html",
+  h1: "Get Business Internet Quote in 15 Minutes",
+  description: "Send a business address and an email. Peak Signal emails a business internet quote for that address.",
+  formId: null,
+  serviceName: "Business internet quote",
+  serviceType: ["Business internet quote"],
+  areaServed: CO,
+  faqs: quoteFaqs,
+  crumbs: [
+    { name: "Home", href: "/", item: "https://getpeaksignal.com/" },
+    { name: "Business internet quote", item: "https://getpeaksignal.com/business-internet-quote" },
+  ],
+  main: `
+    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 pb-6">
+      <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter leading-tight max-w-3xl">Get Business Internet Quote in 15 Minutes</h1>
+      <p class="max-w-2xl text-lg text-zinc-300 mt-6">Enter the business address and an email. We email a quote for business internet at that address. The price depends on the address.</p>
+    </section>
+    ${quoteLogoStrip()}
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 pb-2">
+      ${crumbNav([{ name: "Home", href: "/" }, { name: "Business internet quote" }])}
+    </div>
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-8 pb-16" id="request">
+      ${internetQuoteForm({ formId: "business-internet-quote", page: "/business-internet-quote" })}
+    </div>
+    ${section("", "Questions", faqs(quoteFaqs))}
   `,
 });
 

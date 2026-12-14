@@ -6,12 +6,17 @@
  *   NOTION_LEADS_DB  database id
  * Missing either one is a no-op. A Notion error is logged and never thrown.
  *
- * Attribution properties are rich text. They are not on the database yet:
+ * Attribution properties are rich text on Peak Leads:
  *   UTM source, UTM medium, UTM campaign, UTM content, UTM term,
  *   GCLID, FBCLID, Landing page, Referrer.
- * The create sends them. If Notion rejects the page because those properties
- * are missing, one retry writes the same lead without them and keeps the
+ * The create sends them. If Notion rejects the page because a property
+ * is missing, one retry writes the same lead without them and keeps the
  * values in Summary, which already exists.
+ *
+ * /business-internet-quote has no name or phone. That form still saves:
+ * title is the email, or the business address when the email is missing,
+ * Need is "Business internet quote", and the address is in Summary.
+ * Other forms keep the same identity check as before.
  */
 import { clip, validEmail, validPhone } from "../static-site/contact-rules.mjs";
 
@@ -70,7 +75,7 @@ function normalizeWebsite(raw) {
 }
 
 function serviceAddress(fields) {
-  const formatted = clip(fields.service_address || fields.formatted, 300);
+  const formatted = clip(fields.service_address || fields.business_address || fields.formatted, 300);
   if (formatted) return formatted;
   return [fields.street, fields.city, fields.region, fields.postal]
     .map((part) => clip(part, 80))
@@ -86,7 +91,9 @@ export function normalizeLead(fields) {
   const business = clip(src.business_name || src.business || src.company, 160);
   const email = clip(src.email, 120);
   const phone = clip(src.phone, 40);
-  const need = clip(src.help_with || src.path || src.interest, 200);
+  const formId = clip(src.form_id, 80);
+  let need = clip(src.help_with || src.path || src.interest, 200);
+  if (!need && formId === "business-internet-quote") need = "Business internet quote";
   const note = clip(src.message || src.notes || src.problem || src.help, 1800);
   const address = serviceAddress(src);
   const attribution = {};
@@ -102,7 +109,7 @@ export function normalizeLead(fields) {
     need,
     note,
     address,
-    formId: clip(src.form_id, 80),
+    formId,
     page: clip(src.page, 200),
     town: clip(src.town, 80),
     attribution,
@@ -128,7 +135,7 @@ function summaryText(lead, includeAttribution) {
 }
 
 function pageProperties(lead, includeAttribution) {
-  const title = lead.name || lead.business || lead.email || lead.phone || "Website lead";
+  const title = lead.name || lead.business || lead.email || lead.phone || lead.address || "Website lead";
   const props = {
     Name: { title: [{ type: "text", text: { content: clip(title, TEXT_LIMIT) } }] },
     Source: { select: { name: "Web form" } },
@@ -198,7 +205,10 @@ async function postPage(fetchImpl, token, db, properties, children, deadline) {
  */
 export async function createWebNotionLead(fields, options = {}) {
   const lead = normalizeLead(fields);
-  if (lead.honeypot || !hasIdentity(lead)) return false;
+  if (lead.honeypot) return false;
+  if (lead.formId === "business-internet-quote") {
+    if (!lead.email || !lead.address) return false;
+  } else if (!hasIdentity(lead)) return false;
   const env = options.env || process.env;
   const token = String(env.NOTION_TOKEN || "").trim();
   const db = String(env.NOTION_LEADS_DB || "").trim();
