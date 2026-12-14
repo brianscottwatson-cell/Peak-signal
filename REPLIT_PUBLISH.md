@@ -45,6 +45,7 @@ Both flags default to off and turn on only at exactly `1`. Leave them unset in p
 | `PEAK_FORMSPREE` | Where the Peak Signal notice is posted; defaults to the contact form endpoint |
 | `RESEND_API_KEY`, `PEAK_INTAKE_TO` | When both are set, the notice goes by Resend instead |
 | `TELECOM_REQUESTS_PATH` | Queue file; default `<cwd>/data/telecom-requests.json` (Replit DB when `REPLIT_DB_URL` is set) |
+| `NOTION_TOKEN`, `NOTION_LEADS_DB` | Same secrets as the phone agent. When both are set, website lead forms and the telecom quote write a Peak Leads row. Missing either one skips that write; Formspree still sends. |
 
 With both flags off, the `/telecom` quote form still sends Peak Signal one notice and stores nothing.
 

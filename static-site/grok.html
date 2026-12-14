@@ -164,6 +164,10 @@
         <input type="hidden" name="utm_campaign" value="">
         <input type="hidden" name="utm_content" value="">
         <input type="hidden" name="utm_term" value="">
+        <input type="hidden" name="gclid" value="">
+        <input type="hidden" name="fbclid" value="">
+        <input type="hidden" name="landing_page" value="">
+        <input type="hidden" name="referrer" value="">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <label for="lead-grok-name" class="block text-sm font-medium mb-2">Your name</label>
@@ -251,13 +255,6 @@
       if (typeof gtag === "function") gtag("event", name, data);
     }
 
-    // UTM values also go on the lead form when present.
-    var utmKeys = keys;
-    utmKeys.forEach(function (k) {
-      var input = document.querySelector('#town-lead-form input[name="' + k + '"]');
-      if (input && params.get(k)) input.value = params.get(k);
-    });
-
     // GA4 click event (the site-wide gtag is in <head>). The link opens normally.
     // town: "grok" is added here so this stays the only book_setup_call_click handler.
     ctas.forEach(function (a) {
@@ -328,6 +325,7 @@
         .then(function (res) {
           if (!res.ok) throw new Error("form");
           track("generate_lead", { town: "grok" });
+          if (window.peakSignalSaveLead) window.peakSignalSaveLead(form);
           thanks();
         })
         .catch(function () {

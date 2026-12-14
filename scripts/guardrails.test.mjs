@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 // publish-manifest suites there too (the push token cannot edit workflows).
 import "./town-pages.test.mjs";
 import "./lead.test.mjs";
+import "./web-lead-notion.test.mjs";
 import "./replit-publish-manifest.test.mjs";
 import "./openapi-route.test.mjs";
 import "./change-report.test.mjs";

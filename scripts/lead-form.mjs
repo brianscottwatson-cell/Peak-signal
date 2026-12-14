@@ -1,7 +1,8 @@
 /**
  * The short lead form shared by the homepage and the town pages.
  * Same Formspree endpoint as /contact. Hidden fields travel with the post
- * even when JavaScript is off. static-site/lead.js fills UTM and gclid.
+ * even when JavaScript is off. static-site/lead.js fills UTM, gclid, fbclid,
+ * the landing path, and the referrer.
  *
  *   node --input-type=module -e "import { leadFormSection } from './scripts/lead-form.mjs'; console.log(leadFormSection({ formId: 'homepage', page: '/', town: 'homepage' }))"
  */
@@ -73,6 +74,9 @@ ${CSS}
 <input type="hidden" name="utm_content" value="">
 <input type="hidden" name="utm_term" value="">
 <input type="hidden" name="gclid" value="">
+<input type="hidden" name="fbclid" value="">
+<input type="hidden" name="landing_page" value="">
+<input type="hidden" name="referrer" value="">
 <div class="ps-lead-grid ps-lead-2">
 <div>
 <label for="${prefix}-name">Name</label>
