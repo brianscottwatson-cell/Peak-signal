@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { installBrotliMitigation, rejectBrotliContentEncoding } from "../voice/brotli-guard";
 import { wwwApexRedirect } from "./www-apex-redirect";
 import { applyQuoteLinks, formAvailable, quoteRedirectTarget, readTelecomAsset } from "../telecom/telecom-chat.mjs";
+import { saveWebLead } from "../telecom/web-lead-notion.mjs";
 
 const moduleDir = typeof __dirname === "string" ? __dirname : dirname(fileURLToPath(import.meta.url));
 
@@ -38,9 +39,61 @@ function loadBuffer(name: string): Buffer | null {
   return null;
 }
 
+function readJsonBody(req: Request): Promise<Record<string, unknown>> {
+  const existing = req.body;
+  if (existing && typeof existing === "object" && !Buffer.isBuffer(existing) && !Array.isArray(existing)) {
+    return Promise.resolve(existing as Record<string, unknown>);
+  }
+  if (req.readableEnded) return Promise.resolve({});
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    let size = 0;
+    req.on("data", (chunk: Buffer | string) => {
+      const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+      size += buf.length;
+      if (size > 20000) {
+        reject(new Error("too big"));
+        req.destroy();
+        return;
+      }
+      chunks.push(buf);
+    });
+    req.on("end", () => {
+      const raw = Buffer.concat(chunks).toString("utf8").trim();
+      if (!raw) {
+        resolve({});
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw) as unknown;
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          resolve({});
+          return;
+        }
+        resolve(parsed as Record<string, unknown>);
+      } catch {
+        reject(new Error("json"));
+      }
+    });
+    req.on("error", reject);
+  });
+}
+
 export const staticSiteRouter = Router();
 staticSiteRouter.use(rejectBrotliContentEncoding);
 staticSiteRouter.use(wwwApexRedirect);
+
+// Short lead forms post here in addition to Formspree. Notion is best-effort.
+staticSiteRouter.post("/api/web-lead", (req: Request, res: Response) => {
+  readJsonBody(req)
+    .then((fields) => saveWebLead(fields, { ip: req.ip || req.socket?.remoteAddress || "" }))
+    .then((result) => {
+      res.status(result.status).json(result.body);
+    })
+    .catch(() => {
+      if (!res.headersSent) res.status(400).json({ ok: false });
+    });
+});
 
 function redirectClean(cleanPath: string) {
   return (req: Request, res: Response) => {

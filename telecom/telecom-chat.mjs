@@ -33,6 +33,7 @@ import {
 import { INTAKE_FIELDS, acceptBusinessIntake, buildIntakeNotice } from "./intake/business-quote.mjs";
 import { sendPeakNotice } from "./intake/notify-peak.mjs";
 import { createDurableQueue } from "./queue/durable-queue.mjs";
+import { createWebNotionLead, quoteLeadFields } from "./web-lead-notion.mjs";
 
 export { PUBLIC_MESSAGE, SYSTEM_PROMPT };
 export const INTAKE_MESSAGE = PUBLIC_MESSAGE;
@@ -333,6 +334,14 @@ export function createTelecomChat(options = {}) {
   const persist = options.persist;
   const queue = options.queue || createDurableQueue({ file, env, fetch: fetchImpl });
   const noticeKeys = new Map();
+
+  async function rememberQuoteLead(body, record) {
+    try {
+      await createWebNotionLead(quoteLeadFields(body, record), { env, fetch: fetchImpl });
+    } catch (err) {
+      console.error("notion web lead failed", err?.name === "AbortError" || err?.name === "TimeoutError" ? "timeout" : "error");
+    }
+  }
 
   function enabled() {
     return telecomChatEnabled(env);
@@ -669,6 +678,7 @@ export function createTelecomChat(options = {}) {
     } catch (err) {
       console.error("telecom intake notify failed", record.id, err?.message || err);
     }
+    await rememberQuoteLead(body, record);
     return { status: 200, body: { ok: true, id: record.id, message: INTAKE_MESSAGE } };
   }
 
@@ -752,6 +762,7 @@ export function createTelecomChat(options = {}) {
       flags: record.fraudFlags || [],
       ip: clientIp(req),
     }, log);
+    await rememberQuoteLead(body, record);
     return { status: 200, body: { ok: true, id: record.id, message: INTAKE_MESSAGE } };
   }
 
@@ -793,6 +804,7 @@ export function createTelecomChat(options = {}) {
       console.error("telecom notice-only send failed", record.id, err?.message || err);
     }
     if (!sent.ok) return { status: 503, body: { ok: false, error: "notify_failed", errors: [INTAKE_FIELDS.save] } };
+    await rememberQuoteLead(body, record);
     if (key) {
       noticeKeys.set(key, record.id);
       if (noticeKeys.size > 500) noticeKeys.delete(noticeKeys.keys().next().value);

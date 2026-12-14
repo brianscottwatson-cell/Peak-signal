@@ -9,8 +9,12 @@
  */
 import { clip, validEmail, validPhone } from "./contact-rules.mjs";
 
-export const ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid"];
+export const ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"];
+export const CONTEXT_KEYS = ["landing_page", "referrer"];
+export const TRACK_KEYS = [...ATTR_KEYS, ...CONTEXT_KEYS];
+export const WEB_LEAD_URL = "/api/web-lead";
 const STORE = "ps_attr";
+const ATTR_LIMIT = { gclid: 500, fbclid: 500, referrer: 500 };
 
 export const MESSAGES = {
   name: "Enter your name.",
@@ -67,8 +71,29 @@ export function normalizeWebsite(value) {
   return v;
 }
 
-/** First-touch UTM and gclid for this tab. URL fills only keys not already stored. */
-export function readAttribution(search, storedJson) {
+function clipAttr(key, value) {
+  return String(value || "").trim().slice(0, ATTR_LIMIT[key] || 200);
+}
+
+function cleanReferrer(value) {
+  const raw = clipAttr("referrer", value);
+  if (!raw) return "";
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+    return raw;
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * First-touch campaign values for this tab. A key already stored is kept.
+ * landing_page and referrer are taken from the first page of the tab, so a
+ * later click from the ad landing page to the form does not replace them.
+ * context: { landingPage, referrer }.
+ */
+export function readAttribution(search, storedJson, context) {
   let stored = {};
   try {
     const parsed = JSON.parse(storedJson || "{}");
@@ -77,16 +102,32 @@ export function readAttribution(search, storedJson) {
     stored = {};
   }
   const params = new URLSearchParams(String(search || "").replace(/^\?/, ""));
+  const ctx = context || {};
   const values = {};
   let changed = false;
+  const touched = stored._touch === "1";
   for (const key of ATTR_KEYS) {
     const kept = typeof stored[key] === "string" ? stored[key] : "";
-    const incoming = (params.get(key) || "").trim().slice(0, 200);
+    const incoming = clipAttr(key, params.get(key) || "");
     const next = kept || incoming;
     if (next) values[key] = next;
     if (next !== kept) changed = true;
   }
-  return { values, changed, json: JSON.stringify(values) };
+  if (!touched) {
+    const landing = clipAttr("landing_page", ctx.landingPage || "");
+    const referrer = cleanReferrer(ctx.referrer || "");
+    if (landing) values.landing_page = landing;
+    if (referrer) values.referrer = referrer;
+    changed = true;
+  } else {
+    for (const key of CONTEXT_KEYS) {
+      const kept = typeof stored[key] === "string" ? stored[key] : "";
+      if (kept) values[key] = kept;
+    }
+  }
+  const saved = { _touch: "1" };
+  for (const key of TRACK_KEYS) if (values[key]) saved[key] = values[key];
+  return { values, changed: changed || !touched, json: JSON.stringify(saved) };
 }
 
 export function calendlyScheduled(origin, data) {
@@ -196,7 +237,11 @@ function loadAttribution(win) {
   } catch {
     raw = "{}";
   }
-  const attr = readAttribution(win.location && win.location.search, raw);
+  const doc = win.document;
+  const attr = readAttribution(win.location && win.location.search, raw, {
+    landingPage: pagePath(win.location && win.location.pathname),
+    referrer: doc && doc.referrer ? doc.referrer : "",
+  });
   if (attr.changed) {
     try {
       win.sessionStorage.setItem(STORE, attr.json);
@@ -207,13 +252,25 @@ function loadAttribution(win) {
   return attr.values;
 }
 
+function ensureHidden(doc, form) {
+  if (!doc || !doc.createElement || !form.appendChild) return;
+  for (const key of TRACK_KEYS) {
+    if (named(form, key)) continue;
+    const input = doc.createElement("input");
+    input.setAttribute("type", "hidden");
+    input.setAttribute("name", key);
+    input.value = "";
+    form.appendChild(input);
+  }
+}
+
 function fillHidden(form, win, values) {
   const path = pagePath(win.location && win.location.pathname);
   const page = named(form, "page");
   const town = named(form, "town");
   if (page) page.value = path;
   if (town && !String(town.value || "").trim()) town.value = townFromPath(path);
-  for (const key of ATTR_KEYS) {
+  for (const key of TRACK_KEYS) {
     const input = named(form, key);
     if (input && !String(input.value || "").trim() && values[key]) input.value = values[key];
   }
@@ -269,16 +326,91 @@ function townOf(form, win) {
   return townFromPath(win.location && win.location.pathname);
 }
 
+const RECORD_FIELDS = [
+  "_subject", "_gotcha", "form_id", "page", "town", "source",
+  ...TRACK_KEYS,
+  "name", "business_name", "business", "email", "phone", "website",
+  "help_with", "help", "message", "problem", "interest", "notes", "consent",
+];
+
+function controlValue(input) {
+  if (!input) return "";
+  if (typeof input.length === "number" && input[0] && input[0].getAttribute) {
+    const picked = [];
+    for (let i = 0; i < input.length; i++) {
+      if (input[i].checked) picked.push(String(input[i].value || ""));
+    }
+    return picked.join(", ");
+  }
+  const type = String(input.type || input.getAttribute?.("type") || "");
+  if (type === "checkbox") return input.checked ? String(input.value || "yes") : "";
+  return String(input.value || "");
+}
+
+function leadRecord(doc, form, win) {
+  const values = loadAttribution(win);
+  ensureHidden(doc, form);
+  fillHidden(form, win, values);
+  const data = {};
+  for (const name of RECORD_FIELDS) {
+    const input = named(form, name);
+    if (!input) continue;
+    if (typeof input.length === "number" && input[0] && input[0].getAttribute) {
+      const value = controlValue(input);
+      if (value) data[name] = value;
+      continue;
+    }
+    const type = String(input.type || input.getAttribute?.("type") || "");
+    if (type === "checkbox") {
+      if (input.checked) data[name] = input.value || "yes";
+      continue;
+    }
+    data[name] = input.value || "";
+  }
+  for (const key of TRACK_KEYS) {
+    if (!data[key] && values[key]) data[key] = values[key];
+    if (data[key] == null) data[key] = "";
+  }
+  return data;
+}
+
+function postNotion(win, data) {
+  if (!data || String(data._gotcha || "").trim()) return Promise.resolve();
+  const fetchImpl = win.fetch;
+  if (typeof fetchImpl !== "function") return Promise.resolve();
+  return Promise.resolve()
+    .then(() => fetchImpl(WEB_LEAD_URL, {
+      method: "POST",
+      keepalive: true,
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    }))
+    .catch(() => {});
+}
+
 export function install(doc, win) {
   if (!doc || !win || win.__peakLeadInstalled) return;
   win.__peakLeadInstalled = true;
   win.__PEAK_EVENTS = win.__PEAK_EVENTS || [];
   const attribution = loadAttribution(win);
   const forms = doc.querySelectorAll ? doc.querySelectorAll("form") : [];
-  for (const form of forms) fillHidden(form, win, attribution);
+  for (const form of forms) {
+    ensureHidden(doc, form);
+    fillHidden(form, win, attribution);
+  }
 
   win.peakSignalTrack = function peakSignalTrack(name, extra) {
     send(win, doc, name, extra || {});
+  };
+  win.peakSignalAttribution = function peakSignalAttribution() {
+    return loadAttribution(win);
+  };
+  win.peakSignalSaveLead = function peakSignalSaveLead(fieldsOrForm) {
+    if (fieldsOrForm && fieldsOrForm.elements && fieldsOrForm.elements.namedItem) {
+      prepareFields(fieldsOrForm);
+      return postNotion(win, leadRecord(doc, fieldsOrForm, win));
+    }
+    return postNotion(win, fieldsOrForm || {});
   };
 
   doc.addEventListener("click", (event) => {
@@ -344,6 +476,7 @@ export function install(doc, win) {
     const id = formIdOf(form);
     const town = townOf(form, win);
     if (mode !== "ajax") {
+      postNotion(win, leadRecord(doc, form, win));
       send(win, doc, "generate_lead", { form_id: id, town });
       return;
     }
@@ -363,16 +496,9 @@ export function install(doc, win) {
     show(failed, false);
     const button = form.querySelector ? form.querySelector('[type="submit"]') : null;
     if (button) button.disabled = true;
+    const record = leadRecord(doc, form, win);
     const body = new FormData();
-    for (const name of ["_subject", "_gotcha", "form_id", "page", "town", ...ATTR_KEYS, "name", "business_name", "email", "phone", "website", "help_with", "message", "consent"]) {
-      const input = named(form, name);
-      if (!input) continue;
-      if ((input.type || input.getAttribute?.("type")) === "checkbox") {
-        if (input.checked) body.append(name, input.value || "yes");
-        continue;
-      }
-      body.append(name, input.value || "");
-    }
+    for (const [name, value] of Object.entries(record)) body.append(name, value == null ? "" : String(value));
     const fetchImpl = win.fetch;
     Promise.resolve()
       .then(() => fetchImpl(form.action || form.getAttribute("action"), {
@@ -382,6 +508,7 @@ export function install(doc, win) {
       }))
       .then((res) => {
         if (!res || !res.ok) throw new Error("form");
+        postNotion(win, record);
         send(win, doc, "generate_lead", { form_id: id, town });
         show(form, false);
         show(success, true);

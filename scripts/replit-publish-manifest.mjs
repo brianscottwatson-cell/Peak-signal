@@ -93,6 +93,7 @@ export const SERVER_SOURCES = [
   "ops/telecom.html",
   "seo/seo-landers-router.ts",
   "static-site/static-site-router.ts",
+  "telecom/web-lead-notion.mjs",
   "static-site/www-apex-redirect.ts",
   "telecom/intake/business-quote.mjs",
   "telecom/intake/notify-peak.mjs",

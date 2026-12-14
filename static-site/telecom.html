@@ -1583,6 +1583,20 @@
     // Only questions on screen are sent. Speed in Mbps also fills the draft
     // bandwidth, connection type also fills the fiber-or-broadband answer, and
     // budget also fills the price point. The server does that mapping.
+    function attribution() {
+      try {
+        if (window.peakSignalAttribution) return window.peakSignalAttribution() || {};
+        return JSON.parse(sessionStorage.getItem("ps_attr") || "{}") || {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function attrValue(key) {
+      var attr = attribution();
+      return String((attr && attr[key]) || "").replace(/\s+/g, " ").trim().slice(0, 500);
+    }
+
     function payload() {
       var path = value("path");
       var voice = path === "voice" || path === "both";
@@ -1621,7 +1635,16 @@
         notes: value("notes"),
         consent: checked("consent"),
         _gotcha: value("gotcha"),
-        idempotencyKey: key
+        idempotencyKey: key,
+        utm_source: attrValue("utm_source"),
+        utm_medium: attrValue("utm_medium"),
+        utm_campaign: attrValue("utm_campaign"),
+        utm_content: attrValue("utm_content"),
+        utm_term: attrValue("utm_term"),
+        gclid: attrValue("gclid"),
+        fbclid: attrValue("fbclid"),
+        landing_page: attrValue("landing_page"),
+        referrer: attrValue("referrer")
       };
     }
 
@@ -1665,8 +1688,10 @@
         return;
       }
       sendToInbox(body).then(function (ok) {
-        if (ok) done(RECEIVED, "");
-        else showErrors([FAILED]);
+        if (ok) {
+          if (window.peakSignalSaveLead) window.peakSignalSaveLead(body);
+          done(RECEIVED, "");
+        } else showErrors([FAILED]);
       }).catch(function () { showErrors([FAILED]); });
     }
 

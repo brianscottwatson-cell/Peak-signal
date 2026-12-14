@@ -7,6 +7,7 @@ import { FORM_ACTION, HELP_OPTIONS, leadFormSection } from "./lead-form.mjs";
 import {
   ATTR_KEYS,
   MESSAGES,
+  WEB_LEAD_URL,
   calendlyScheduled,
   eventForHref,
   fieldProblems,
@@ -16,6 +17,7 @@ import {
   readAttribution,
   townFromPath,
 } from "../static-site/lead.js";
+import { createWebNotionLead } from "../telecom/web-lead-notion.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -57,7 +59,21 @@ test("attribution keeps the first UTM and gclid in the tab", () => {
   assert.equal(second.values.utm_source, "google");
   assert.equal(second.values.utm_medium, "email");
   assert.equal(second.values.gclid, "abc");
-  assert.deepEqual(ATTR_KEYS.includes("gclid"), true);
+  assert.equal(ATTR_KEYS.includes("fbclid"), true);
+  const landed = readAttribution(
+    "?utm_source=google&utm_medium=cpc&utm_campaign=cre&utm_content=ad&utm_term=kw&fbclid=FB1",
+    "{}",
+    { landingPage: "/technology-advisor", referrer: "https://www.google.com/" },
+  );
+  const moved = readAttribution("?utm_source=meta&utm_medium=paid_social", landed.json, {
+    landingPage: "/telecom",
+    referrer: "https://getpeaksignal.com/technology-advisor",
+  });
+  assert.equal(moved.values.utm_source, "google");
+  assert.equal(moved.values.utm_medium, "cpc");
+  assert.equal(moved.values.fbclid, "FB1");
+  assert.equal(moved.values.landing_page, "/technology-advisor");
+  assert.equal(moved.values.referrer, "https://www.google.com/");
 });
 
 test("a Calendly scheduled message is accepted only from Calendly", () => {
@@ -174,7 +190,7 @@ function event(type, target) {
   };
 }
 
-function mount({ search = "", pathname = "/" } = {}) {
+function mount({ search = "", pathname = "/", storage = null, referrer = "" } = {}) {
   const doc = createNode("#document");
   const body = createNode("body");
   doc.appendChild(body);
@@ -186,7 +202,8 @@ function mount({ search = "", pathname = "/" } = {}) {
   };
   const win = {
     location: { pathname, search, href: `https://getpeaksignal.com${pathname}${search}` },
-    sessionStorage: memory(),
+    sessionStorage: storage || memory(),
+    document: { referrer },
     localStorage: memory(),
     listeners: {},
     gtagCalls: [],
@@ -321,13 +338,18 @@ test("clicks, a scheduled booking, and an accepted form emit the three events", 
   form.elements.namedItem("consent").checked = true;
   form.dispatchEvent(event("submit"));
   await new Promise((resolve) => setTimeout(resolve, 0));
-  assert.equal(win.fetches.length, 1);
-  assert.equal(win.fetches[0].url, FORM_ACTION);
-  assert.equal(win.fetches[0].init.body.get("website"), "https://north.example");
-  assert.equal(win.fetches[0].init.body.get("town"), "delta");
-  assert.equal(win.fetches[0].init.body.get("page"), "/ai-automation-delta-colorado");
-  assert.equal(win.fetches[0].init.body.get("gclid"), "abc");
-  assert.equal(win.fetches[0].init.headers.Accept, "application/json");
+  const inbox = win.fetches.find((call) => call.url === FORM_ACTION);
+  const noted = win.fetches.find((call) => call.url === WEB_LEAD_URL);
+  assert.ok(inbox, "formspree");
+  assert.ok(noted, "notion lead");
+  assert.equal(inbox.init.body.get("website"), "https://north.example");
+  assert.equal(inbox.init.body.get("town"), "delta");
+  assert.equal(inbox.init.body.get("page"), "/ai-automation-delta-colorado");
+  assert.equal(inbox.init.body.get("gclid"), "abc");
+  assert.equal(inbox.init.body.get("utm_source"), "google");
+  assert.equal(inbox.init.headers.Accept, "application/json");
+  assert.equal(JSON.parse(noted.init.body).gclid, "abc");
+  assert.equal(JSON.parse(noted.init.body).utm_source, "google");
   const lead = win.__PEAK_EVENTS.find((row) => row.event === "generate_lead");
   assert.ok(lead, "generate_lead");
   assert.equal(lead.params.form_id, "town-delta");
@@ -419,4 +441,124 @@ test("the homepage and Evergreen render the shared form, and every public page l
     if (count !== 1) missing.push(`${rel} has /lead.js ${count} times`);
   }
   assert.deepEqual(missing, []);
+});
+
+function fillLead(form) {
+  const names = {
+    name: "Ada",
+    business_name: "North Shop",
+    email: "ada@north.example",
+    phone: "(970) 660-5088",
+    help_with: "Quoting",
+  };
+  for (const [name, value] of Object.entries(names)) form.elements.namedItem(name).value = value;
+  form.elements.namedItem("consent").checked = true;
+}
+
+function propText(props, name) {
+  const block = props[name];
+  if (!block || !block.rich_text) return "";
+  return block.rich_text[0].text.content;
+}
+
+test("UTMs in the landing URL reach the Notion payload, and a later page keeps them", async () => {
+  const search = "?utm_source=google&utm_medium=cpc&utm_campaign=cre_internet_quote_co&utm_content=adgroup_creative&utm_term=business%20internet&gclid=GCLID123&fbclid=FB123";
+  const { doc, win } = mount({
+    search,
+    pathname: "/technology-advisor",
+    referrer: "https://www.google.com/",
+  });
+  const form = leadForm(doc, { formId: "technology-advisor", town: "", id: "ps-lead-technology-advisor" });
+  install(doc, win);
+  assert.equal(form.elements.namedItem("utm_source").value, "google");
+  assert.equal(form.elements.namedItem("utm_medium").value, "cpc");
+  assert.equal(form.elements.namedItem("utm_campaign").value, "cre_internet_quote_co");
+  assert.equal(form.elements.namedItem("utm_content").value, "adgroup_creative");
+  assert.equal(form.elements.namedItem("utm_term").value, "business internet");
+  assert.equal(form.elements.namedItem("landing_page").value, "/technology-advisor");
+  assert.equal(form.elements.namedItem("referrer").value, "https://www.google.com/");
+
+  const later = mount({
+    search: "?utm_source=meta&utm_medium=paid_social",
+    pathname: "/contact",
+    storage: win.sessionStorage,
+    referrer: "https://getpeaksignal.com/technology-advisor",
+  });
+  const laterForm = leadForm(later.doc, { formId: "contact", town: "", id: "ps-lead-contact" });
+  install(later.doc, later.win);
+  assert.equal(laterForm.elements.namedItem("utm_source").value, "google");
+  assert.equal(laterForm.elements.namedItem("utm_medium").value, "cpc");
+  assert.equal(laterForm.elements.namedItem("landing_page").value, "/technology-advisor");
+  assert.equal(laterForm.elements.namedItem("referrer").value, "https://www.google.com/");
+
+  fillLead(form);
+  form.dispatchEvent(event("submit"));
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  const posted = win.fetches.find((call) => call.url === WEB_LEAD_URL);
+  const inbox = win.fetches.find((call) => call.url === FORM_ACTION);
+  assert.ok(posted, "web lead");
+  assert.ok(inbox, "formspree");
+  const fields = JSON.parse(posted.init.body);
+  assert.equal(fields.utm_source, "google");
+  assert.equal(fields.utm_medium, "cpc");
+  assert.equal(fields.utm_campaign, "cre_internet_quote_co");
+  assert.equal(fields.utm_content, "adgroup_creative");
+  assert.equal(fields.utm_term, "business internet");
+  assert.equal(inbox.init.body.get("utm_term"), "business internet");
+  assert.equal(win.__PEAK_EVENTS.find((row) => row.event === "generate_lead").params.form_id, "technology-advisor");
+
+  const notionHits = [];
+  const saved = await createWebNotionLead(fields, {
+    env: { NOTION_TOKEN: "secret", NOTION_LEADS_DB: "db-1" },
+    fetch: async (_url, init) => {
+      notionHits.push(JSON.parse(String(init.body)));
+      return new Response(JSON.stringify({ id: "page-1" }), { status: 200 });
+    },
+  });
+  assert.equal(saved, true);
+  assert.equal(notionHits.length, 1);
+  const props = notionHits[0].properties;
+  assert.equal(propText(props, "UTM source"), "google");
+  assert.equal(propText(props, "UTM medium"), "cpc");
+  assert.equal(propText(props, "UTM campaign"), "cre_internet_quote_co");
+  assert.equal(propText(props, "UTM content"), "adgroup_creative");
+  assert.equal(propText(props, "UTM term"), "business internet");
+  assert.equal(propText(props, "GCLID"), "GCLID123");
+  assert.equal(propText(props, "FBCLID"), "FB123");
+  assert.equal(propText(props, "Landing page"), "/technology-advisor");
+  assert.equal(props.Email.email, "ada@north.example");
+  assert.equal(props.Business.rich_text[0].text.content, "North Shop");
+  assert.equal(props.Source.select.name, "Web form");
+});
+
+test("a submission without UTMs still posts and writes a lead", async () => {
+  const { doc, win } = mount({ pathname: "/technology-advisor" });
+  const form = leadForm(doc, { formId: "technology-advisor", town: "", id: "ps-lead-technology-advisor" });
+  install(doc, win);
+  fillLead(form);
+  form.dispatchEvent(event("submit"));
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  const posted = win.fetches.find((call) => call.url === WEB_LEAD_URL);
+  const inbox = win.fetches.find((call) => call.url === FORM_ACTION);
+  assert.ok(posted);
+  assert.ok(inbox);
+  const fields = JSON.parse(posted.init.body);
+  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+    assert.equal(fields[key], "", key);
+  }
+  assert.equal(win.__PEAK_EVENTS.some((row) => row.event === "generate_lead"), true);
+  const notionHits = [];
+  const saved = await createWebNotionLead(fields, {
+    env: { NOTION_TOKEN: "secret", NOTION_LEADS_DB: "db-1" },
+    fetch: async (_url, init) => {
+      notionHits.push(JSON.parse(String(init.body)));
+      return new Response(JSON.stringify({ id: "page-2" }), { status: 200 });
+    },
+  });
+  assert.equal(saved, true);
+  const props = notionHits[0].properties;
+  for (const name of ["UTM source", "UTM medium", "UTM campaign", "UTM content", "UTM term"]) {
+    assert.equal(propText(props, name), "", name);
+  }
+  assert.equal(props.Email.email, "ada@north.example");
 });
