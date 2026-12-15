@@ -723,3 +723,81 @@ test("the internet quote form posts address and email, not a name or phone", asy
   assert.equal(propText(props, "Landing page"), "/business-internet-quote");
   assert.equal(propText(props, "Referrer"), "https://www.google.com/");
 });
+
+function contactForm(doc) {
+  const form = leadForm(doc, { formId: "contact", town: "", id: "ps-lead-contact" });
+  addField(form, "input", { name: "timeline", type: "text" }).value = "ASAP";
+  addField(form, "input", { name: "team_size", type: "text" }).value = "Just me";
+  addField(form, "input", { name: "sms_consent", type: "checkbox", value: "yes" }, { checked: true });
+  fillLead(form);
+  return form;
+}
+
+async function sendContact({ answer }) {
+  const { doc, win } = mount({ pathname: "/contact" });
+  const form = contactForm(doc);
+  win.fetch = async (url, init) => {
+    win.fetches.push({ url, init });
+    if (url === FORM_ACTION) return answer();
+    return { ok: true, status: 200 };
+  };
+  install(doc, win);
+  form.dispatchEvent(event("submit"));
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  return { doc, win, form };
+}
+
+const leadEvents = (win) => win.__PEAK_EVENTS.filter((row) => row.event === "generate_lead");
+const gtagLeads = (win) => win.gtagCalls.filter((call) => call.kind === "event" && call.name === "generate_lead");
+
+test("/contact is an ajax form with the same success and error UI as the other lead forms", () => {
+  const html = readFileSync(join(root, "static-site/contact.html"), "utf8");
+  assert.match(html, /<form id="ps-lead-contact"[^>]*data-ps-lead="ajax"[^>]*data-ps-form-id="contact"/);
+  for (const part of ["invalid", "success", "error"]) assert.match(html, new RegExp('id="ps-lead-contact-' + part + '"'));
+  for (const file of walkHtml(join(root, "static-site")).concat(walkHtml(join(root, "seo")))) {
+    assert.doesNotMatch(readFileSync(file, "utf8"), /data-ps-lead="native"/, file + " must not use the native form path, which fires leads before Formspree confirms");
+  }
+});
+
+test("/contact fires nothing when Formspree rejects or the send fails", async () => {
+  for (const answer of [() => ({ ok: false, status: 422 }), () => { throw new Error("network"); }]) {
+    const { doc, win, form } = await sendContact({ answer });
+    assert.equal(leadEvents(win).length, 0, "no generate_lead");
+    assert.equal(gtagLeads(win).length, 0, "no GA4 generate_lead");
+    assert.equal(win.fbqCalls.length, 0, "no Meta Lead");
+    assert.equal(win.fetches.some((call) => call.url === WEB_LEAD_URL), false, "no Notion write");
+    assert.equal(doc.getElementById("ps-lead-contact-error").hidden, false);
+    assert.equal(doc.getElementById("ps-lead-contact-success").hidden, true);
+    assert.equal(form.hidden, false, "form stays on screen so the visitor can retry");
+  }
+});
+
+test("/contact fires generate_lead and Meta Lead exactly once, after Formspree says OK", async () => {
+  const { doc, win } = await sendContact({ answer: () => ({ ok: true, status: 200 }) });
+  assert.equal(leadEvents(win).length, 1);
+  assert.equal(gtagLeads(win).length, 1);
+  assert.deepEqual(win.fbqCalls, [["track", "Lead"]]);
+  assert.equal(leadEvents(win)[0].params.form_id, "contact");
+  assert.equal(doc.getElementById("ps-lead-contact-success").hidden, false);
+  const inbox = win.fetches.find((call) => call.url === FORM_ACTION);
+  assert.equal(inbox.init.body.get("timeline"), "ASAP");
+  assert.equal(inbox.init.body.get("team_size"), "Just me");
+  assert.equal(inbox.init.body.get("sms_consent"), "yes");
+});
+
+test("/contact fires nothing on a validation error or a honeypot hit", async () => {
+  const { doc, win } = mount({ pathname: "/contact" });
+  const form = contactForm(doc);
+  form.elements.namedItem("phone").value = "123";
+  install(doc, win);
+  form.dispatchEvent(event("submit"));
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(win.fetches.length, 0);
+  assert.equal(leadEvents(win).length + win.fbqCalls.length, 0);
+  form.elements.namedItem("phone").value = "9706605088";
+  form.elements.namedItem("_gotcha").value = "spam";
+  form.dispatchEvent(event("submit"));
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(win.fetches.length, 0);
+  assert.equal(leadEvents(win).length + win.fbqCalls.length, 0);
+});
