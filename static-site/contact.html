@@ -19,6 +19,9 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
     body { font-family: 'Inter', system_ui, sans-serif; }
     .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 600; }
+    .ps-lead-invalid, .ps-lead-error { color: #fecaca; font-size: 0.875rem; line-height: 1.4; }
+    .ps-lead-success { margin: 16px 0 0; color: #fafafa; font-size: 1.125rem; line-height: 1.4; }
+    .ps-lead-success:focus { outline: 2px solid #3b82f6; outline-offset: 4px; }
   </style>
 <style>
   .ps-nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;padding:0;border:1px solid #3f3f46;border-radius:12px;background:transparent;color:#fff;cursor:pointer;flex:0 0 auto}
@@ -104,7 +107,7 @@
       <p class="text-sm text-zinc-500 mt-3">Or send a short note below — we reply within 1 business day.</p>
     </div>
 
-    <form action="https://formspree.io/f/mgobgrlr" method="POST" class="space-y-6" data-ps-lead="native" data-ps-form-id="contact">
+    <form id="ps-lead-contact" action="https://formspree.io/f/mgobgrlr" method="POST" class="space-y-6" data-ps-lead="ajax" data-ps-form-id="contact">
       <input type="hidden" name="_subject" value="Peak Signal — assessment request">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <input type="hidden" name="form_id" value="contact">
@@ -229,6 +232,7 @@
         <span>I agree to receive SMS from Peak Signal at the mobile number I provide. Texts cover project discovery, scheduling, and updates about Peak Signal work. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to purchase. See the <a href="/privacy" class="text-zinc-300 underline underline-offset-4">Privacy Policy</a> and <a href="/terms" class="text-zinc-300 underline underline-offset-4">Terms</a>.</span>
       </label>
 
+      <p id="ps-lead-contact-invalid" class="ps-lead-invalid" hidden role="alert"></p>
       <button type="submit" class="w-full bg-white text-zinc-950 font-medium py-4 rounded-2xl hover:bg-zinc-100 transition-colors text-lg">
         Request my assessment
       </button>
@@ -241,6 +245,8 @@
         · hello.peaksignal@gmail.com
       </p>
     </form>
+    <p id="ps-lead-contact-success" class="ps-lead-success" hidden role="status" tabindex="-1">Thanks. Peak Signal has your request.</p>
+    <p id="ps-lead-contact-error" class="ps-lead-error" hidden role="alert">We could not send that. Try again.</p>
 
     <div class="mt-16 pt-10 border-t border-zinc-800 text-center text-zinc-400 text-sm space-y-2">
       <p class="font-medium text-zinc-200">Peak Signal</p>

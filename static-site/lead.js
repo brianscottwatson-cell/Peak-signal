@@ -341,6 +341,7 @@ const RECORD_FIELDS = [
   ...TRACK_KEYS,
   "name", "business_name", "business", "business_address", "email", "phone", "website",
   "help_with", "help", "message", "problem", "interest", "notes", "consent",
+  "timeline", "team_size", "sms_consent",
 ];
 
 function controlValue(input) {

@@ -888,7 +888,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Route: /business-internet-quote
 - Source file: static-site/rebuild/business-internet-quote.html
 - Purpose: Landing page for the business internet quote ad. Address and email only. Not in the main nav.
-- H1: Get Business Internet Quote in 15 Minutes
+- H1: Get a Business Internet Quote
 - Forms: https://formspree.io/f/mgobgrlr
 
 ## /technology-advisor

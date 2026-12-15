@@ -6,7 +6,7 @@ The site sends these through the existing `gtag` snippet (`static-site/lead.js`)
 
 | Event | When it fires | Parameters |
 | --- | --- | --- |
-| `generate_lead` | A short lead form is accepted by Formspree, the contact form is submitted, or a telecom quote is saved | `form_id`, `page`, `town`, `transport_type` |
+| `generate_lead` | A short lead form is accepted by Formspree, the contact form is accepted by Formspree, or a telecom quote is saved | `form_id`, `page`, `town`, `transport_type` |
 | `click_to_call` | A click on any `tel:` link | `form_id` (empty), `page`, `town`, `link_url`, `transport_type` |
 | `book_call` | A click on a `calendly.com` link (`booking_status=click`), or a Calendly `calendly.event_scheduled` postMessage (`booking_status=scheduled`) | `form_id` (empty), `page`, `town`, `link_url`, `booking_status`, `transport_type` |
 | `demo_call_click` | A click on a link with `data-ps-event="demo_call"` (the "Hear our voice agent" control). That click does not also send `click_to_call`. | `link_url`, `link_location` |

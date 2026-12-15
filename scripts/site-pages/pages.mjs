@@ -52,7 +52,7 @@ function hero(h1, sub, second) {
       <p class="max-w-2xl text-lg text-zinc-300 mt-6">${sub}</p>
       <div class="flex flex-wrap gap-3 mt-8">
         <a href="/free-scoping-call" data-ps-event="scoping" data-ps-location="hero" class="inline-flex items-center justify-center px-6 py-3 bg-white text-zinc-950 font-medium rounded-2xl">Book a free scoping call</a>
-        ${second || `<a href="tel:+19706605088" data-ps-event="demo_call" data-ps-location="hero" class="inline-flex items-center justify-center px-6 py-3 border border-zinc-600 rounded-2xl">Hear our voice agent: call 970-660-5088</a>`}
+        ${second === null ? "" : second || `<a href="tel:+19706605088" data-ps-event="demo_call" data-ps-location="hero" class="inline-flex items-center justify-center px-6 py-3 border border-zinc-600 rounded-2xl">Hear our voice agent: call 970-660-5088</a>`}
       </div>
     </section>`;
 }
@@ -577,7 +577,7 @@ add({
     { name: "Pricing", item: "https://getpeaksignal.com/pricing" },
   ],
   main: `
-    ${hero("Pricing", "Plans scale by locations, workflows, and how much support you want. Monthly plans are a 12-month term. The scoping call is free.", `<a href="/free-scoping-call" data-ps-event="scoping" data-ps-location="hero" class="inline-flex items-center justify-center px-6 py-3 bg-white text-zinc-950 font-medium rounded-2xl">Book a free scoping call</a>`)}
+    ${hero("Pricing", "Plans scale by locations, workflows, and how much support you want. Monthly plans are a 12-month term. The scoping call is free.", null)}
     ${crumbNav([{ name: "Home", href: "/" }, { name: "Pricing" }])}
     <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800">
       ${h2("", "Monthly plans")}
@@ -835,7 +835,7 @@ add({
 const QUOTE_LOGOS = [
   ["comcast-business-press.png", "Comcast Business logo", 168, 55],
   ["spectrum-business-wordmark.png", "Spectrum Business logo", 154, 44],
-  ["zayo-wordmark.png", "Zayo", 124, 40],
+  ["zayo-wordmark.png", "Zayo logo", 124, 40],
   ["att.svg", "AT&T logo", 68, 28],
   ["verizon.svg", "Verizon logo", 110, 45],
   ["lumen.svg", "Lumen logo", 128, 18],
@@ -871,7 +871,7 @@ const quoteFaqs = [
 add({
   path: "/business-internet-quote",
   file: "static-site/rebuild/business-internet-quote.html",
-  h1: "Get Business Internet Quote in 15 Minutes",
+  h1: "Get a Business Internet Quote",
   description: "Send a business address and an email. Peak Signal emails a business internet quote for that address.",
   formId: null,
   serviceName: "Business internet quote",
@@ -884,7 +884,7 @@ add({
   ],
   main: `
     <section class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 pb-12">
-      <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter leading-tight max-w-3xl">Get Business Internet Quote in 15 Minutes</h1>
+      <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter leading-tight max-w-3xl">Get a Business Internet Quote</h1>
       <p class="max-w-2xl text-lg text-zinc-300 mt-6">Enter the business address and an email. We email a quote for business internet at that address. The price depends on the address.</p>
     </section>
     ${quoteLogoStrip()}
