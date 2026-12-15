@@ -603,7 +603,7 @@ test("the internet quote form posts address and email, not a name or phone", asy
   const page = read("static-site/rebuild/business-internet-quote.html");
   const formHtml = internetQuoteForm({ formId: "business-internet-quote", page: "/business-internet-quote" });
   assert.ok(page.includes(formHtml), "quote form drifted");
-  assert.match(page, /<h1[^>]*>Get Business Internet Quote in 15 Minutes<\/h1>/);
+  assert.match(page, /<h1[^>]*>Get a Business Internet Quote<\/h1>/);
   assert.match(page, /<meta name="robots" content="index, follow">/);
   assert.doesNotMatch(page.slice(page.indexOf("<nav"), page.indexOf("</nav>")), /business-internet-quote/);
   const inputs = [...page.matchAll(/<input\b[^>]*>/g)].map((match) => match[0]);
@@ -800,4 +800,12 @@ test("/contact fires nothing on a validation error or a honeypot hit", async () 
   await new Promise((resolve) => setTimeout(resolve, 0));
   assert.equal(win.fetches.length, 0);
   assert.equal(leadEvents(win).length + win.fbqCalls.length, 0);
+});
+
+test("/pricing hero has one scoping button, the quote page Zayo logo has the shared alt pattern, and the privacy date is current", () => {
+  const pricing = read("static-site/rebuild/pricing.html");
+  const hero = pricing.slice(pricing.indexOf("<h1"), pricing.indexOf("</section>", pricing.indexOf("<h1")));
+  assert.equal((hero.match(/Book a free scoping call/g) || []).length, 1);
+  assert.match(read("static-site/rebuild/business-internet-quote.html"), /alt="Zayo logo"/);
+  assert.match(read("static-site/privacy.html"), /Last updated December 15, 2026/);
 });
