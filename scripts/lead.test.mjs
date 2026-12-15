@@ -207,10 +207,14 @@ function mount({ search = "", pathname = "/", storage = null, referrer = "" } = 
     localStorage: memory(),
     listeners: {},
     gtagCalls: [],
+    fbqCalls: [],
     fetches: [],
     console: { info() {} },
     addEventListener(type, fn) {
       (win.listeners[type] ||= []).push(fn);
+    },
+    fbq(...args) {
+      win.fbqCalls.push(args);
     },
     gtag(kind, name, params) {
       win.gtagCalls.push({ kind, name, params });
@@ -357,6 +361,7 @@ test("clicks, a scheduled booking, and an accepted form emit the three events", 
   assert.equal(lead.params.town, "delta");
   assert.equal(form.hidden, true);
   assert.equal(win.gtagCalls.some((call) => call.kind === "event" && call.name === "generate_lead"), true);
+  assert.deepEqual(win.fbqCalls, [["track", "Lead"]], "Meta Pixel Lead fires once, with no parameters");
 });
 
 test("a honeypot or a bad phone does not count as a lead", async () => {
@@ -375,6 +380,7 @@ test("a honeypot or a bad phone does not count as a lead", async () => {
   assert.equal(submit.defaultPrevented, true);
   assert.equal(win.fetches.length, 0);
   assert.equal(win.__PEAK_EVENTS.some((row) => row.event === "generate_lead"), false);
+  assert.equal(win.fbqCalls.length, 0, "no Meta Lead on a validation error");
   assert.match(doc.getElementById("ps-lead-homepage-invalid").textContent, new RegExp(MESSAGES.phone));
 
   form.elements.namedItem("phone").value = "9706605088";
@@ -383,6 +389,7 @@ test("a honeypot or a bad phone does not count as a lead", async () => {
   await new Promise((resolve) => setTimeout(resolve, 0));
   assert.equal(win.fetches.length, 0);
   assert.equal(win.__PEAK_EVENTS.some((row) => row.event === "generate_lead"), false);
+  assert.equal(win.fbqCalls.length, 0, "no Meta Lead on a honeypot hit");
   assert.equal(form.hidden, true);
 });
 

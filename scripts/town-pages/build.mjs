@@ -95,6 +95,7 @@ const navScript = `<script>
   })();
 </script>`;
 const linkedin = cut(home, "<!-- LinkedIn Insight Tag -->", "<!-- End LinkedIn Insight Tag -->", "linkedin");
+const metaPixel = cut(home, "<!-- Meta Pixel Code -->", "<!-- End Meta Pixel Code -->", "meta pixel");
 const cloudflare = cut(home, "<!-- Cloudflare Web Analytics -->", "<!-- End Cloudflare Web Analytics -->", "cloudflare");
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -366,6 +367,7 @@ ${gtag}
 ${navScript}
 ${leadScript}
 ${linkedin}
+${metaPixel}
 ${cloudflare}
 </body>
 </html>

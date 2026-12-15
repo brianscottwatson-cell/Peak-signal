@@ -13,6 +13,8 @@ The site sends these through the existing `gtag` snippet (`static-site/lead.js`)
 | `scoping_cta_click` | A click on a link with `data-ps-event="scoping"` | `link_url`, `link_location` |
 | `pricing_tier_click` | A click on a link with `data-ps-event="pricing_tier"` | `link_url`, `tier` |
 
+Meta Pixel 1819688889287989 loads on every page and sends `PageView`. Each `generate_lead` also sends `fbq('track','Lead')` with no parameters, from the same `send()` in `/lead.js`.
+
 `page` is the path (`/`, `/contact`, `/ai-automation-delta-colorado`). `town` is `homepage` on `/`, the town key on `/ai-automation-<town>-colorado` (for example `delta`), `grok` on `/grok`, and empty on other pages. `transport_type` is `beacon` so the hit can leave with the click.
 
 ## form_id
