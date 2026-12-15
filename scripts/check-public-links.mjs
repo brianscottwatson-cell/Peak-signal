@@ -173,6 +173,8 @@ const beacon = "6a067e22aec645c6b9e360ce149ae7ad";
 const ga4Tag = 'src="https://www.googletagmanager.com/gtag/js?id=G-KKCMQKGMM3"';
 const ga4Config = "gtag('config', 'G-KKCMQKGMM3');";
 const linkedInTag = '_linkedin_partner_id = "10477556";';
+const metaPixelInit = "fbq('init','1819688889287989');";
+const metaPixelLoader = "https://connect.facebook.net/en_US/fbevents.js";
 const linkedInLoader = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
 
 function checkTags() {
@@ -180,7 +182,7 @@ function checkTags() {
     if (route.kind !== "page") continue;
     for (const file of route.files) {
       const html = readFileSync(join(root, file), "utf8");
-      const tags = [[ga4Tag, "GA4 loader"], [ga4Config, "GA4 config"], [linkedInTag, "LinkedIn partner ID"], [linkedInLoader, "LinkedIn loader"]];
+      const tags = [[ga4Tag, "GA4 loader"], [ga4Config, "GA4 config"], [linkedInTag, "LinkedIn partner ID"], [linkedInLoader, "LinkedIn loader"], [metaPixelInit, "Meta Pixel init"], [metaPixelLoader, "Meta Pixel loader"]];
       for (const [needle, label] of tags) {
         const n = html.split(needle).length - 1;
         if (n !== 1) fail(`${file} has the ${label} ${n} times`);

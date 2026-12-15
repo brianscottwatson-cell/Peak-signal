@@ -229,6 +229,14 @@ function send(win, doc, name, extra) {
       /* the debug log still has the event */
     }
   }
+  // Meta Pixel (1819688889287989): standard Lead event beside GA4 generate_lead. No parameters, so no PII.
+  if (name === "generate_lead" && typeof win.fbq === "function") {
+    try {
+      win.fbq("track", "Lead");
+    } catch {
+      /* the GA4 event above is unaffected */
+    }
+  }
 }
 
 function loadAttribution(win) {
