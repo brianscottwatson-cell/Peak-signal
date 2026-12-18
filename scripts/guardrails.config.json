@@ -32,6 +32,13 @@
     "static-site/rebuild/ai-services/website-builds.html": [
       "$5,000"
     ],
+    "static-site/hot-tub-dealers.html": [
+      "$2,500",
+      "$1,000",
+      "$5,000",
+      "$2,000",
+      "$10,000"
+    ],
     "static-site/coworking.html": [
       "$2,500",
       "$1,000",
@@ -223,6 +230,46 @@
       "reason": "Coworking 3-tier pricing from Brian's Dec 17 2026 coworking brief: Starter ($2,500 + $1,000/mo), Operations ($5,000 + $2,000/mo), Multi-Location ($10,000 + $5,000/mo).",
       "approvedBy": "brian (coworking brief, Dec 17 2026)",
       "expires": "2027-12-17"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/hot-tub-dealers.html",
+      "value": "$2,500",
+      "reason": "Locked 3-tier spa dealer package pricing from Brian's Dec 15-16 2026 brief ($2,500+$1,000/mo, $5,000+$2,000/mo, $10,000+$5,000/mo, matching /pricing).",
+      "approvedBy": "brian (Dec 16 2026 spa dealer package brief)",
+      "expires": "2027-06-30"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/hot-tub-dealers.html",
+      "value": "$1,000",
+      "reason": "Locked 3-tier spa dealer package pricing from Brian's Dec 15-16 2026 brief ($2,500+$1,000/mo, $5,000+$2,000/mo, $10,000+$5,000/mo, matching /pricing).",
+      "approvedBy": "brian (Dec 16 2026 spa dealer package brief)",
+      "expires": "2027-06-30"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/hot-tub-dealers.html",
+      "value": "$5,000",
+      "reason": "Locked 3-tier spa dealer package pricing from Brian's Dec 15-16 2026 brief ($2,500+$1,000/mo, $5,000+$2,000/mo, $10,000+$5,000/mo, matching /pricing).",
+      "approvedBy": "brian (Dec 16 2026 spa dealer package brief)",
+      "expires": "2027-06-30"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/hot-tub-dealers.html",
+      "value": "$2,000",
+      "reason": "Locked 3-tier spa dealer package pricing from Brian's Dec 15-16 2026 brief ($2,500+$1,000/mo, $5,000+$2,000/mo, $10,000+$5,000/mo, matching /pricing).",
+      "approvedBy": "brian (Dec 16 2026 spa dealer package brief)",
+      "expires": "2027-06-30"
+    },
+    {
+      "list": "pagePriceAllowlist",
+      "page": "static-site/hot-tub-dealers.html",
+      "value": "$10,000",
+      "reason": "Locked 3-tier spa dealer package pricing from Brian's Dec 15-16 2026 brief ($2,500+$1,000/mo, $5,000+$2,000/mo, $10,000+$5,000/mo, matching /pricing).",
+      "approvedBy": "brian (Dec 16 2026 spa dealer package brief)",
+      "expires": "2027-06-30"
     }
   ]
 }

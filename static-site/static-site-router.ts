@@ -143,6 +143,12 @@ staticSiteRouter.get("/contact", (_req: Request, res: Response) => {
 
 staticSiteRouter.get("/contact.html", redirectClean("/contact"));
 
+staticSiteRouter.get("/hot-tub-dealers", (_req: Request, res: Response) => {
+  const html = load("hot-tub-dealers.html");
+  if (!html) return res.status(404).type("text").send("hot-tub-dealers missing");
+  res.type("html").send(html);
+});
+staticSiteRouter.get("/hot-tub-dealers.html", redirectClean("/hot-tub-dealers"));
 staticSiteRouter.get("/coworking", (_req: Request, res: Response) => {
   const html = load("coworking.html");
   if (!html) return res.status(404).type("text").send("coworking missing");
@@ -367,6 +373,18 @@ staticSiteRouter.get("/images/cht-before-after.webp", (_req: Request, res: Respo
   const body = loadBuffer("images/cht-before-after.webp");
   if (!body) return res.status(404).type("text").send("image missing");
   res.type("image/webp").send(body);
+});
+
+staticSiteRouter.get("/images/hot-tub-dealers-hero.webp", (_req: Request, res: Response) => {
+  const body = loadBuffer("images/hot-tub-dealers-hero.webp");
+  if (!body) return res.status(404).type("text").send("image missing");
+  res.type("image/webp").send(body);
+});
+
+staticSiteRouter.get("/images/hot-tub-dealers-hero.jpg", (_req: Request, res: Response) => {
+  const body = loadBuffer("images/hot-tub-dealers-hero.jpg");
+  if (!body) return res.status(404).type("text").send("image missing");
+  res.type("image/jpeg").send(body);
 });
 
 export default staticSiteRouter;

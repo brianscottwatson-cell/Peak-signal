@@ -1006,6 +1006,42 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Nav links: none
 - Footer links: none
 
+## /hot-tub-dealers
+
+- Route: /hot-tub-dealers
+- Source file: static-site/hot-tub-dealers.html
+- Purpose: Dedicated showroom-first landing page for independent hot tub and spa dealers, with value pillars, unnamed dealer proof, 3-tier pricing, Calendly booking, and a UTM-capturing scoping call form.
+- H1: Drive traffic, capture every lead. Never miss a call or an email. Generate quotes quickly.
+- Key sections:
+  - Showroom hero with proof ribbon
+  - Where showroom revenue slips
+  - Capabilities
+  - How it starts
+  - Three-tier packages
+  - Free scoping call (Calendly + form)
+  - FAQ
+- CTAs:
+  - Free Scoping Call → #scoping-call
+  - Book a Free Scoping Call → #scoping-call
+  - Pick a Time on Calendly → https://calendly.com/hello-peaksignal/30min
+  - Schedule on Calendly → https://calendly.com/hello-peaksignal/30min
+- Forms: https://formspree.io/f/mgobgrlr
+  - Method: POST
+  - Submit: Request Free Scoping Call
+- JSON-LD @types: Service, FAQPage
+- Nav links:
+  - Capabilities → #capabilities
+  - Packages → #packages
+  - FAQ → #faq
+  - (970) 660-5088 → tel:+19706605088
+  - Free Scoping Call → #scoping-call
+- Footer links:
+  - Peak Signal → /
+  - (970) 660-5088 → tel:+19706605088
+  - Peak Signal Home → /
+  - Calendly → https://calendly.com/hello-peaksignal/30min
+  - Privacy → /privacy
+  - Terms → /terms
 ## /coworking
 
 - Route: /coworking
