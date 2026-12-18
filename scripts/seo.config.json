@@ -39,6 +39,9 @@
     "seo/landers/ai-automation-grand-junction-colorado.html": "AI services in Grand Junction, CO | Peak Signal",
 
     // Short title. The H1 names both lanes and stays longer than 60 characters.
-    "seo/landers/ai-automation-delta-colorado.html": "AI services in Delta, CO | Peak Signal"
+    "seo/landers/ai-automation-delta-colorado.html": "AI services in Delta, CO | Peak Signal",
+
+    // Short title. The H1 states the coworking value proposition and is longer than 60 characters.
+    "static-site/coworking.html": "Coworking Operations & AI Growth Systems | Peak Signal"
   }
 }

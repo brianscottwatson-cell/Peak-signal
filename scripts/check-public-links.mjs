@@ -31,6 +31,9 @@ const SITE = "https://getpeaksignal.com";
 const routes = {
   "/": "static-site/index.html",
   "/contact": "static-site/contact.html",
+  "/coworking": "static-site/coworking.html",
+  "/images/coworking/hero.webp": "static-site/images/coworking/hero.webp",
+  "/images/coworking/lounge.webp": "static-site/images/coworking/lounge.webp",
   "/privacy": "static-site/privacy.html",
   "/terms": "static-site/terms.html",
   "/about": "static-site/about.html",

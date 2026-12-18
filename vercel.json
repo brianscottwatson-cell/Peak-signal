@@ -26,6 +26,7 @@
     { "source": "/telecom.html", "destination": "/telecom", "statusCode": 301 },
     { "source": "/telecom/quote", "destination": "/telecom#quote", "statusCode": 301 },
     { "source": "/contact.html", "destination": "/contact", "statusCode": 301 },
+    { "source": "/coworking.html", "destination": "/coworking", "statusCode": 301 },
     { "source": "/grok.html", "destination": "/ai-services", "statusCode": 301 },
     { "source": "/grok", "destination": "/ai-services", "statusCode": 301 },
     { "source": "/privacy.html", "destination": "/privacy", "statusCode": 301 },
@@ -53,6 +54,9 @@
   "rewrites": [
     { "source": "/", "destination": "/static-site/index.html" },
     { "source": "/contact", "destination": "/static-site/contact.html" },
+    { "source": "/coworking", "destination": "/static-site/coworking.html" },
+    { "source": "/images/coworking/hero.webp", "destination": "/static-site/images/coworking/hero.webp" },
+    { "source": "/images/coworking/lounge.webp", "destination": "/static-site/images/coworking/lounge.webp" },
     { "source": "/images/grok/GrokBot-Wordmark-Wht.png", "destination": "/static-site/images/grok/GrokBot-Wordmark-Wht.png" },
     { "source": "/privacy", "destination": "/static-site/privacy.html" },
     { "source": "/terms", "destination": "/static-site/terms.html" },
