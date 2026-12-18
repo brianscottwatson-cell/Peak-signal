@@ -1042,3 +1042,30 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - Calendly → https://calendly.com/hello-peaksignal/30min
   - Privacy → /privacy
   - Terms → /terms
+## /coworking
+
+- Route: /coworking
+- Source file: static-site/coworking.html
+- Purpose: Hospitality-forward vertical landing page for independent coworking operators highlighting Proximity, Cobot, Nexudus, and hardware access control integrations, 24/7 AI tour booking, three-tier packages, a direct Calendly link, and a UTM-tracked scoping call form.
+- H1: Grow your revenue. Gain efficiencies. Increase traffic, bookings, and tours.
+- Key sections:
+  - Integrations
+  - Capabilities
+  - Cross-Industry Proof
+  - Packages
+  - Free Scoping Call
+- CTAs:
+  - Schedule a Free Scoping Call → #book-call
+  - Pick a Time on Calendly → https://calendly.com/hello-peaksignal/30min
+  - Book Directly on Calendly → https://calendly.com/hello-peaksignal/30min
+- Forms: https://formspree.io/f/mgobgrlr
+  - Method: POST
+  - Submit: Request Free Scoping Call
+- JSON-LD @types: Service
+- Nav links:
+  - Coworking Operations → #top
+  - by Peak Signal → /
+  - Integrations → #integrations
+  - Capabilities → #capabilities
+  - Packages → #packages
+  - Free Scoping Call → #book-call

@@ -149,6 +149,24 @@ staticSiteRouter.get("/hot-tub-dealers", (_req: Request, res: Response) => {
   res.type("html").send(html);
 });
 staticSiteRouter.get("/hot-tub-dealers.html", redirectClean("/hot-tub-dealers"));
+staticSiteRouter.get("/coworking", (_req: Request, res: Response) => {
+  const html = load("coworking.html");
+  if (!html) return res.status(404).type("text").send("coworking missing");
+  res.type("html").send(html);
+});
+
+staticSiteRouter.get("/coworking.html", redirectClean("/coworking"));
+
+staticSiteRouter.get("/images/coworking/:file", (req: Request, res: Response) => {
+  const raw = req.params.file;
+  const file = Array.isArray(raw) ? raw[0] : raw;
+  if (file !== "hero.webp" && file !== "lounge.webp") {
+    return res.status(404).type("text").send("image missing");
+  }
+  const body = loadBuffer(`images/coworking/${file}`);
+  if (!body) return res.status(404).type("text").send("image missing");
+  res.type("image/webp").send(body);
+});
 
 // /grok sold a separate setup page. It now goes to the AI services hub in one hop.
 staticSiteRouter.get("/grok", redirectClean("/ai-services"));
