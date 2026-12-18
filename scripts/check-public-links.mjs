@@ -31,6 +31,7 @@ const SITE = "https://getpeaksignal.com";
 const routes = {
   "/": "static-site/index.html",
   "/contact": "static-site/contact.html",
+  "/hot-tub-dealers": "static-site/hot-tub-dealers.html",
   "/privacy": "static-site/privacy.html",
   "/terms": "static-site/terms.html",
   "/about": "static-site/about.html",
@@ -56,6 +57,8 @@ const routes = {
   "/llms-full.txt": "static-site/llms-full.txt",
   "/agents.md": "static-site/agents.md",
   "/telecom/catalog.json": "static-site/telecom/catalog.json",
+  "/images/hot-tub-dealers-hero.webp": "static-site/images/hot-tub-dealers-hero.webp",
+  "/images/hot-tub-dealers-hero.jpg": "static-site/images/hot-tub-dealers-hero.jpg",
   "/images/peak-signal-logo.svg": "static-site/images/peak-signal-logo.svg",
   "/robots.txt": "static-site/robots.txt",
   "/google166e848c42566a74.html": "static-site/google166e848c42566a74.html",

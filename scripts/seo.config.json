@@ -39,6 +39,9 @@
     "seo/landers/ai-automation-grand-junction-colorado.html": "AI services in Grand Junction, CO | Peak Signal",
 
     // Short title. The H1 names both lanes and stays longer than 60 characters.
-    "seo/landers/ai-automation-delta-colorado.html": "AI services in Delta, CO | Peak Signal"
+    "seo/landers/ai-automation-delta-colorado.html": "AI services in Delta, CO | Peak Signal",
+
+    // Dedicated spa dealer landing page: concise SEO title while H1 carries the four-beat rhythm.
+    "static-site/hot-tub-dealers.html": "Websites, AI Phone Agents & Quoting for Hot Tub Dealers | Peak Signal"
   }
 }

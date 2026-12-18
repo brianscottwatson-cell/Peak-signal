@@ -143,6 +143,13 @@ staticSiteRouter.get("/contact", (_req: Request, res: Response) => {
 
 staticSiteRouter.get("/contact.html", redirectClean("/contact"));
 
+staticSiteRouter.get("/hot-tub-dealers", (_req: Request, res: Response) => {
+  const html = load("hot-tub-dealers.html");
+  if (!html) return res.status(404).type("text").send("hot-tub-dealers missing");
+  res.type("html").send(html);
+});
+staticSiteRouter.get("/hot-tub-dealers.html", redirectClean("/hot-tub-dealers"));
+
 // /grok sold a separate setup page. It now goes to the AI services hub in one hop.
 staticSiteRouter.get("/grok", redirectClean("/ai-services"));
 staticSiteRouter.get("/grok.html", redirectClean("/ai-services"));
@@ -348,6 +355,18 @@ staticSiteRouter.get("/images/cht-before-after.webp", (_req: Request, res: Respo
   const body = loadBuffer("images/cht-before-after.webp");
   if (!body) return res.status(404).type("text").send("image missing");
   res.type("image/webp").send(body);
+});
+
+staticSiteRouter.get("/images/hot-tub-dealers-hero.webp", (_req: Request, res: Response) => {
+  const body = loadBuffer("images/hot-tub-dealers-hero.webp");
+  if (!body) return res.status(404).type("text").send("image missing");
+  res.type("image/webp").send(body);
+});
+
+staticSiteRouter.get("/images/hot-tub-dealers-hero.jpg", (_req: Request, res: Response) => {
+  const body = loadBuffer("images/hot-tub-dealers-hero.jpg");
+  if (!body) return res.status(404).type("text").send("image missing");
+  res.type("image/jpeg").send(body);
 });
 
 export default staticSiteRouter;
