@@ -73,7 +73,7 @@ const homeMain = `
       <div class="ps-split">
         <div>
           <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter leading-tight">Every call answered. Every lead followed up.</h1>
-          <p class="text-lg text-zinc-300 mt-6">Peak Signal sets up AI that answers your phone, handles the follow-up, and keeps your website bringing in calls. We also sort out business internet, phone, and cloud for Colorado businesses. The scoping call is free.</p>
+          <p class="text-lg text-zinc-300 mt-6">Peak Signal sets up AI that answers your phone, handles the follow-up, and keeps your website bringing in calls. We also sort out business internet, phone, and cloud for Colorado businesses. For internet, start with a <a href="/business-internet-quote" class="underline text-zinc-100" data-ps-location="hero">business internet quote</a>. The scoping call is free.</p>
           <div class="flex flex-wrap gap-3 mt-8">
             <a href="/free-scoping-call" data-ps-event="scoping" data-ps-location="hero" class="inline-flex items-center justify-center px-6 py-3 bg-white text-zinc-950 font-medium rounded-2xl">Book a free scoping call</a>
             <a href="tel:+19706605088" data-ps-event="demo_call" data-ps-location="hero" class="inline-flex items-center justify-center px-6 py-3 border border-zinc-600 rounded-2xl">Hear our voice agent: call 970-660-5088</a>

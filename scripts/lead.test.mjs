@@ -605,7 +605,6 @@ test("the internet quote form posts address and email, not a name or phone", asy
   assert.ok(page.includes(formHtml), "quote form drifted");
   assert.match(page, /<h1[^>]*>Get a Business Internet Quote<\/h1>/);
   assert.match(page, /<meta name="robots" content="index, follow">/);
-  assert.doesNotMatch(page.slice(page.indexOf("<nav"), page.indexOf("</nav>")), /business-internet-quote/);
   const inputs = [...page.matchAll(/<input\b[^>]*>/g)].map((match) => match[0]);
   const visible = inputs.filter((tag) => !/type="hidden"/.test(tag) && !/name="_gotcha"/.test(tag));
   assert.deepEqual(visible.map((tag) => /name="([^"]+)"/.exec(tag)[1]), ["business_address", "email"]);
@@ -808,4 +807,76 @@ test("/pricing hero has one scoping button, the quote page Zayo logo has the sha
   assert.equal((hero.match(/Book a free scoping call/g) || []).length, 1);
   assert.match(read("static-site/rebuild/business-internet-quote.html"), /alt="Zayo logo"/);
   assert.match(read("static-site/privacy.html"), /Last updated December 15, 2026/);
+});
+
+function biqHtmlFiles(dir) {
+  const out = [];
+  for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
+    const rel = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...biqHtmlFiles(rel));
+    else if (entry.name.endsWith(".html")) out.push(rel);
+  }
+  return out;
+}
+
+function biqRegion(html, start, end) {
+  const i = html.indexOf(start);
+  if (i < 0) return null;
+  const j = html.indexOf(end, i);
+  return j < 0 ? null : html.slice(i, j);
+}
+
+const biqLinksToQuote = (fragment) =>
+  fragment !== null && /<a\b[^>]*href="\/business-internet-quote"/.test(fragment);
+
+const biqAllPages = () => [...biqHtmlFiles("static-site"), ...biqHtmlFiles("seo/landers")];
+
+test("every page with the shared header links to the quote page from desktop and mobile nav", () => {
+  const pages = biqAllPages().filter((f) => read(f).includes('<div id="ps-desktop-nav" class='));
+  assert.ok(pages.length >= 30, "expected the shared header on most pages, found " + pages.length);
+  for (const f of pages) {
+    const html = read(f);
+    assert.ok(biqLinksToQuote(biqRegion(html, 'id="ps-desktop-nav"', "</div>")), f + ": desktop nav");
+    assert.ok(biqLinksToQuote(biqRegion(html, 'id="ps-mobile-nav"', "</div>")), f + ": mobile nav");
+  }
+});
+
+test("every page with the shared footer links to the quote page from the footer", () => {
+  const pages = biqAllPages().filter((f) => read(f).includes('<footer class="border-t border-zinc-800 py-8">'));
+  assert.ok(pages.length >= 30, "expected the shared footer on most pages, found " + pages.length);
+  for (const f of pages) {
+    assert.ok(biqLinksToQuote(biqRegion(read(f), '<footer class="border-t border-zinc-800 py-8">', "</footer>")), f + ": footer");
+  }
+});
+
+test("homepage body links to the quote page", () => {
+  assert.ok(biqLinksToQuote(biqRegion(read("static-site/index.html"), "<main", "</main>")));
+});
+
+test("/telecom body links to the quote page", () => {
+  assert.ok(biqLinksToQuote(biqRegion(read("static-site/telecom.html"), "<main", "</main>")));
+});
+
+test("/business-internet-quote and /telecom make no uptime, guaranteed-speed, or in-minutes claim", () => {
+  for (const file of ["static-site/rebuild/business-internet-quote.html", "static-site/telecom.html"]) {
+    const html = read(file);
+    const text = html
+      .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/g, " ");
+    const meta = [...html.matchAll(/<title>([^<]*)<\/title>|<meta[^>]*content="([^"]*)"/gi)]
+      .map((m) => m[1] ?? m[2] ?? "")
+      .join(" ");
+    for (const source of [text, meta]) {
+      assert.doesNotMatch(source, /uptime/i, file);
+      assert.doesNotMatch(source, /99(\.\d+)?\s*%/, file);
+      assert.doesNotMatch(source, /guaranteed speeds?/i, file);
+      assert.doesNotMatch(source, /reliability guarantee/i, file);
+      assert.doesNotMatch(source, /\bin minutes\b/i, file);
+    }
+  }
+  const quoteHtml = read("static-site/rebuild/business-internet-quote.html");
+  const quote = quoteHtml.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(quote, /\b\d+\s*(minutes?|mins?|hours?)\b/i);
+  assert.doesNotMatch(quote, /\b\d+(\.\d+)?\s*(mbps|gbps)\b/i);
 });

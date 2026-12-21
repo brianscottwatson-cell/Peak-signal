@@ -45,6 +45,7 @@ const NAV_LINKS = [
   ["/guides", "Guides"],
   ["/about", "About"],
   ["/contact", "Contact"],
+  ["/business-internet-quote", "Get a quote"],
 ];
 
 function linkList(cls) {
@@ -92,6 +93,7 @@ export const FOOTER = `<footer class="border-t border-zinc-800 py-8">
         <a href="/colorado" class="hover:text-zinc-300">Towns</a>
         <a href="/about" class="hover:text-zinc-300">About</a>
         <a href="/contact" class="hover:text-zinc-300">Contact</a>
+        <a href="/business-internet-quote" class="hover:text-zinc-300" data-ps-location="footer">Business internet quote</a>
         <a href="/privacy" class="hover:text-zinc-300">Privacy</a>
         <a href="/terms" class="hover:text-zinc-300">Terms</a>
       </div>
