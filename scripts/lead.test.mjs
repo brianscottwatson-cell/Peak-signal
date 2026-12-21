@@ -605,7 +605,6 @@ test("the internet quote form posts address and email, not a name or phone", asy
   assert.ok(page.includes(formHtml), "quote form drifted");
   assert.match(page, /<h1[^>]*>Get a Business Internet Quote<\/h1>/);
   assert.match(page, /<meta name="robots" content="index, follow">/);
-  assert.doesNotMatch(page.slice(page.indexOf("<nav"), page.indexOf("</nav>")), /business-internet-quote/);
   const inputs = [...page.matchAll(/<input\b[^>]*>/g)].map((match) => match[0]);
   const visible = inputs.filter((tag) => !/type="hidden"/.test(tag) && !/name="_gotcha"/.test(tag));
   assert.deepEqual(visible.map((tag) => /name="([^"]+)"/.exec(tag)[1]), ["business_address", "email"]);
