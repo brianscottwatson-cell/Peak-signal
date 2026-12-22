@@ -37,7 +37,8 @@ installBrotliMitigation(typeof __filename === "string" ? __filename : undefined)
 
 const BASE = process.env.PUBLIC_BASE_URL || "https://peak-signal.replit.app";
 const HOSTNAME = (process.env.HOSTNAME || "peak-signal.replit.app").replace(/^https?:\/\//, "");
-const FORMSPREE = "https://formspree.io/f/mgobgrlr";
+const RESEND_URL = "https://api.resend.com/emails";
+const RESEND_FROM_DEFAULT = "Peak Signal <onboarding@resend.dev>";
 const XAI_URL = process.env.XAI_REALTIME_URL || "wss://api.x.ai/v1/realtime?model=grok-voice-latest";
 const NAME_ASK = "First — what's your name and your business?";
 /** Same opening as PEAK_GREETING. The spoken recording notice was removed at Brian's request. */
@@ -56,7 +57,7 @@ type CallState = {
   summary: string;
   confirmed: boolean;
   emailed: boolean;
-  /** In-flight Formspree post. Not a success latch — cleared if the post fails. */
+  /** In-flight summary notify. Not a success latch — cleared if the send fails. */
   emailSending: boolean;
   /** Summary post already started. Stays set after a non-2xx so this status callback does not send again. */
   summaryAttempted: boolean;
@@ -218,7 +219,7 @@ function isEmail(s: string): boolean {
 }
 
 
-/** Extra Formspree CC list from PEAK_SUMMARY_CC (comma-separated). Invalid or empty entries are dropped. */
+/** Extra summary CC list from PEAK_SUMMARY_CC (comma-separated). Invalid or empty entries are dropped. */
 export function peakSummaryCc(env: NodeJS.ProcessEnv = process.env): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
@@ -408,12 +409,13 @@ function leadExists(st: CallState, from: string): boolean {
 }
 
 /** One Notion page per call SID. Brian taking the call himself is not a lead. */
-async function saveNotionLead(st: CallState, from: string, sid: string): Promise<void> {
-  if (st.humanAccepted || st.forwardOutcome === "answered") return;
+async function saveNotionLead(st: CallState, from: string, sid: string): Promise<boolean> {
+  if (st.humanAccepted || st.forwardOutcome === "answered") return false;
   try {
-    await createNotionLead(st, from || st.from, sid, { summary: cleanSummary(st), transcript: formatTurns(st) });
+    return await createNotionLead(st, from || st.from, sid, { summary: cleanSummary(st), transcript: formatTurns(st) });
   } catch (e: any) {
     console.error("notion lead failed", sid, e?.message || e);
+    return false;
   }
 }
 
@@ -421,7 +423,7 @@ async function fileAssessment(st: CallState, fromNumber: string, sid: string) {
   const notify = shouldNotify(st);
   console.log("hangup", sid, "notify", notify, "token", !!process.env.GITHUB_TOKEN, "turns", (st.turns || []).length, "name", st.name, "business", st.business);
   const emailOk = await emailBrian(st, fromNumber);
-  if (notify) await saveNotionLead(st, fromNumber, sid);
+  const notionOk = notify ? await saveNotionLead(st, fromNumber, sid) : false;
   if (!notify) {
     console.log("hangup skip github — empty or already sent", sid);
     return;
@@ -430,14 +432,13 @@ async function fileAssessment(st: CallState, fromNumber: string, sid: string) {
     console.log("hangup skip github — email still in flight", sid);
     return;
   }
-  // Peak skips the client-file backup only when the email actually went out.
-  // A non-2xx Formspree post is not "sent", so the backup still runs.
-  if (emailOk && peakPersonaOn()) {
+  // Peak skips the client-file backup when Notion stored the lead.
+  if (notionOk && peakPersonaOn()) {
     console.log("hangup skip github — peak voice agent", sid);
     return;
   }
-  if (!emailOk) {
-    console.log("hangup github backup — formspree did not succeed", sid);
+  if (!notionOk) {
+    console.log("hangup github backup — notion did not save", sid);
   }
   let slug = slugify(st.business) || slugify(st.name) || `call-${String(sid).slice(-8).toLowerCase()}`;
   if (slug === "peak-signal-self-test-2026-08-29") {
@@ -483,45 +484,57 @@ function peakCallSummary(st: CallState, from: string): string {
   return lines.join("\n");
 }
 
-async function postPeakForm(payload: Record<string, string>): Promise<void> {
-  const r = await fetch(FORMSPREE, {
-    method: "POST",
-    headers: { Accept: "application/json", "Content-Type": "application/json", "Accept-Encoding": SAFE_ACCEPT_ENCODING },
-    body: JSON.stringify(payload),
-  });
-  if (!r.ok) {
-    const text = (await r.text()).slice(0, 120);
-    throw new Error(`formspree status ${r.status} ${text}`);
+/** Optional summary mail. Missing Resend env is a skip, never a thrown call failure. */
+async function postPeakSummary(subject: string, message: string): Promise<"sent" | "skipped" | "failed"> {
+  const key = String(process.env.RESEND_API_KEY || "").trim();
+  const to = String(process.env.PEAK_INTAKE_TO || "").trim();
+  if (!key || !to) {
+    console.log("call summary email skipped — RESEND_API_KEY or PEAK_INTAKE_TO not set");
+    return "skipped";
+  }
+  const from = String(process.env.PEAK_INTAKE_FROM || RESEND_FROM_DEFAULT).trim() || RESEND_FROM_DEFAULT;
+  const payload: Record<string, unknown> = { from, to: [to], subject, text: message };
+  const cc = peakSummaryCc().filter((email) => email.toLowerCase() !== to.toLowerCase());
+  if (cc.length) payload.cc = cc;
+  try {
+    const r = await fetch(RESEND_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+        "Accept-Encoding": SAFE_ACCEPT_ENCODING,
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!r.ok) {
+      console.error("call summary email failed", r.status);
+      return "failed";
+    }
+    console.log("call summary emailed");
+    return "sent";
+  } catch (e: any) {
+    console.error("call summary email failed", e?.message || e);
+    return "failed";
   }
 }
 
-/** One-line forward outcome. emailed is set only after a 2xx post, so a failed post can be retried and does not suppress the summary. */
+/** One-line forward outcome. emailed is set only after a successful send, so a failed send can be retried. */
 async function sendForwardLine(st: CallState, fromNumber: string): Promise<void> {
   if (st.emailed || st.emailSending || !st.forwardOutcome) return;
   st.emailSending = true;
   const from = fromNumber || st.from || "";
   const line = forwardSummaryLine({ from, email: st.forwardOutcome, reason: st.forwardReason });
-  try {
-    const forwardPayload: Record<string, string> = {
-      _subject: `Peak Signal call — ${from || "inbound"}`,
-      message: line,
-      phone: from,
-      interest: "inbound-voice",
-      name: "Brian at Peak Signal",
-    };
-    const forwardCc = peakSummaryCc();
-    if (forwardCc.length) forwardPayload._cc = forwardCc.join(",");
-    await postPeakForm(forwardPayload);
+  const result = await postPeakSummary(`Peak Signal call — ${from || "inbound"}`, line);
+  if (result === "sent" || result === "skipped") {
     st.emailed = true;
-  } catch (e: any) {
-    console.error("formspree failed", e?.message || e);
-    st.emailSending = false;
+    return;
   }
+  st.emailSending = false;
 }
 
 async function emailBrian(st: CallState, fromNumber: string): Promise<boolean> {
   if (!shouldNotify(st) || st.emailSending) {
-    console.log("formspree skip: empty hangup or already sent");
+    console.log("call summary skip: empty hangup or already sent");
     return false;
   }
   st.emailSending = true;
@@ -530,26 +543,17 @@ async function emailBrian(st: CallState, fromNumber: string): Promise<boolean> {
   const leadName = (st.name || "").trim();
   const body = peakCallSummary(st, from);
   // Extra copies come only from PEAK_SUMMARY_CC. The caller is never a recipient.
-  const payload: Record<string, string> = {
-    _subject: `Peak Signal call — ${leadName || st.business || "inbound"}`,
-    message: body,
-    phone: from,
-    interest: "inbound-voice",
-    name: "Brian at Peak Signal",
-    booking_requested: st.bookingRequested ? "yes" : "no",
-    booking_email: st.bookingRequested ? st.bookingEmail : "",
-  };
-  const ccs = peakSummaryCc();
-  if (ccs.length) payload._cc = ccs.join(",");
-  try {
-    await postPeakForm(payload);
+  const result = await postPeakSummary(`Peak Signal call — ${leadName || st.business || "inbound"}`, body);
+  if (result === "sent") {
     st.emailed = true;
     return true;
-  } catch (e: any) {
-    console.error("formspree failed", e?.message || e);
-    st.emailSending = false;
+  }
+  if (result === "skipped") {
+    st.emailed = true;
     return false;
   }
+  st.emailSending = false;
+  return false;
 }
 
 function applyLead(st: CallState, args: Record<string, any>) {

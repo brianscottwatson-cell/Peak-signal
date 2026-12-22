@@ -16,6 +16,8 @@ chdir(join(here, "../.."));
 
 process.env.HOSTNAME = "voice-test.example";
 process.env.XAI_API_KEY = "test-not-a-real-key";
+process.env.RESEND_API_KEY = "test-resend-key";
+process.env.PEAK_INTAKE_TO = "ops@example.com";
 process.env.PEAK_OUTBOUND_RECORDING_WAIT_MS = "0";
 process.env.PEAK_OUTBOUND_SECRET = "test-secret-not-real";
 process.env.PEAK_OUTBOUND_FROM = "+17205550199";
@@ -157,16 +159,18 @@ let twilioCreateSeq = 0;
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = String(input);
-  if (url.includes("formspree.io")) {
-    const payload = JSON.parse(String(init?.body || "{}")) as Record<string, string>;
+  if (url.includes("formspree.io")) throw new Error(`formspree ${url}`);
+  if (url.includes("api.resend.com")) {
+    const payload = JSON.parse(String(init?.body || "{}")) as { subject?: string; text?: string; to?: string[]; cc?: string[] };
+    const message = String(payload.text || "");
     emails.push({
       url,
-      subject: String(payload._subject || ""),
-      message: String(payload.message || ""),
-      email: String(payload.email || ""),
-      cc: String(payload._cc || ""),
-      interest: String(payload.interest || ""),
-      phone: String(payload.phone || ""),
+      subject: String(payload.subject || ""),
+      message,
+      email: String((payload.to || [])[0] || ""),
+      cc: (payload.cc || []).join(","),
+      interest: "outbound-voice",
+      phone: (/^Called: (.+)$/m.exec(message) || [])[1] || "",
     });
     return new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
   }
@@ -408,9 +412,9 @@ try {
   function expectMail(label: string, needle: string, details: string, recording: string) {
     assert(emails.length === 1, `${label} emails ${emails.length}`);
     const mail = emails[0];
-    assert(mail.url === "https://formspree.io/f/mgobgrlr", mail.url);
-    assert(mail.email === OUTBOUND_INBOX, mail.email);
-    assert(mail.cc === "" || mail.cc === OUTBOUND_INBOX, mail.cc);
+    assert(mail.url === "https://api.resend.com/emails", mail.url);
+    assert(mail.email === "ops@example.com", mail.email);
+    assert(mail.cc === "", mail.cc);
     assert(mail.interest === "outbound-voice", mail.interest);
     assert(mail.phone === TO, mail.phone);
     assert(mail.subject.includes(needle), mail.subject);

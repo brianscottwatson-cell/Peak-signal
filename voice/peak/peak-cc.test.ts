@@ -15,6 +15,8 @@ chdir(join(here, "../.."));
 
 process.env.HOSTNAME = "voice-test.example";
 process.env.XAI_API_KEY = "test-not-a-real-key";
+process.env.RESEND_API_KEY = "test-resend-key";
+process.env.PEAK_INTAKE_TO = "ops@example.com";
 delete process.env.PEAK_VOICE_MODE;
 delete process.env.PEAK_VOICE;
 delete process.env.PEAK_FORWARD_TO;
@@ -37,8 +39,10 @@ const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = String(input);
   if (url.startsWith("http://127.0.0.1:")) return realFetch(input, init);
-  if (url.includes("formspree.io")) {
-    posts.push(JSON.parse(String(init?.body || "{}")) as Payload);
+  if (url.includes("formspree.io")) throw new Error(`formspree ${url}`);
+  if (url.includes("api.resend.com")) {
+    const raw = JSON.parse(String(init?.body || "{}")) as { text?: string; to?: string[]; cc?: string[] };
+    posts.push({ message: String(raw.text || ""), email: String((raw.to || [])[0] || ""), _cc: (raw.cc || []).join(",") });
     return new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
   }
   throw new Error(`unexpected fetch ${url}`);
@@ -125,7 +129,7 @@ recordCallerUtterance(confirmed, "Yes, that is right.");
 sent = await hangup(confirmed);
 assert(sent.length === 1, `confirm emails ${sent.length}`);
 assert(!copied(sent[0]), `confirmed caller was copied ${JSON.stringify(sent[0])}`);
-assert(!sent[0].email && !sent[0]._replyto, `confirmed payload still addresses the caller ${JSON.stringify(sent[0])}`);
+assert(sent[0].email === "ops@example.com" && !sent[0]._replyto, `confirmed payload still addresses the caller ${JSON.stringify(sent[0])}`);
 
 const rejected = "CAreject";
 await post("/api/voice", { CallSid: rejected, From: CALLER, To: "+15555550100", Called: "+15555550100" });

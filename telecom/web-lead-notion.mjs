@@ -4,7 +4,11 @@
  * Same secrets as the phone agent, read on each submission:
  *   NOTION_TOKEN     integration secret, shared with the Peak Leads database
  *   NOTION_LEADS_DB  database id
- * Missing either one is a no-op. A Notion error is logged and never thrown.
+ * Missing either one skips the Notion write. A Notion error is logged and never thrown.
+ *
+ * POST /api/web-lead is the primary destination for website forms. A 200 means
+ * the lead was stored in Notion, or Formspree accepted it after Notion missed.
+ * Formspree is the fallback only. A successful Notion write never posts there.
  *
  * Attribution properties are rich text on Peak Leads:
  *   UTM source, UTM medium, UTM campaign, UTM content, UTM term,
@@ -19,6 +23,9 @@
  * Other forms keep the same identity check as before.
  */
 import { clip, validEmail, validPhone } from "../static-site/contact-rules.mjs";
+
+/** Last-resort inbox when Notion does not store the lead. Public form id, not a secret. */
+export const FORMSPREE_FALLBACK = "https://formspree.io/f/mgobgrlr";
 
 const NOTION_API = "https://api.notion.com/v1";
 const NOTION_VERSION = "2022-06-28";
@@ -273,11 +280,49 @@ function allow(ip, now) {
   return true;
 }
 
-/** HTTP result for POST /api/web-lead. The visitor's form does not depend on this. */
+function leadAccepted(lead) {
+  if (lead.formId === "business-internet-quote") return Boolean(lead.email && lead.address);
+  return hasIdentity(lead);
+}
+
+async function postFormspreeFallback(fields, options = {}) {
+  const fetchImpl = options.fetch || globalThis.fetch;
+  const src = fields && typeof fields === "object" ? fields : {};
+  const payload = {};
+  for (const [key, value] of Object.entries(src)) {
+    if (value == null || key === "_gotcha") continue;
+    payload[key] = typeof value === "object" ? JSON.stringify(value) : String(value);
+  }
+  if (!payload._subject) payload._subject = "Peak Signal website lead";
+  try {
+    const res = await fetchImpl(FORMSPREE_FALLBACK, {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (res && res.ok) {
+      console.log("web lead saved via formspree fallback");
+      return true;
+    }
+    console.error("web lead formspree fallback failed", res ? res.status : "error");
+    return false;
+  } catch {
+    console.error("web lead formspree fallback failed", "error");
+    return false;
+  }
+}
+
+/**
+ * HTTP result for POST /api/web-lead.
+ * 200 only when Notion stored the lead, or Formspree accepted the fallback.
+ * A Notion miss with a failed fallback is 502 so the form can retry.
+ */
 export async function saveWebLead(fields, options = {}) {
   const lead = normalizeLead(fields);
   if (lead.honeypot) return { status: 200, body: { ok: true } };
   if (!allow(options.ip, options.now || Date.now())) return { status: 429, body: { ok: false } };
-  await createWebNotionLead(fields, options);
-  return { status: 200, body: { ok: true } };
+  if (!leadAccepted(lead)) return { status: 400, body: { ok: false } };
+  if (await createWebNotionLead(fields, options)) return { status: 200, body: { ok: true } };
+  if (await postFormspreeFallback(fields, options)) return { status: 200, body: { ok: true } };
+  return { status: 502, body: { ok: false } };
 }

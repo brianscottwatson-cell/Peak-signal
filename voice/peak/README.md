@@ -48,7 +48,7 @@ Outcomes: `quote_received`, `partial_info`, `call_back_requested` (name and time
 
 Fields: rate, crew size, minimum hours, travel charge, same-day availability, notice needed, insurance, certificate of insurance, on-call interest, person spoken to, callback preference, callback time. Their words and what they promised are quoted in the summary.
 
-The summary uses the same Formspree post and the same recording callback as booking. Line 1 is the outcome and the headline rate. Then their words, a Promised list, an Unclear / not provided list, the fields, the line-type warning, and the recording link.
+The summary uses the same Resend post and the same recording callback as booking, when `RESEND_API_KEY` and `PEAK_INTAKE_TO` are set. Missing either one skips the mail and does not fail the call. Line 1 is the outcome and the headline rate. Then their words, a Promised list, an Unclear / not provided list, the fields, the line-type warning, and the recording link.
 
 ## Callback number
 
@@ -179,7 +179,7 @@ Press-keys, hold, and IVR navigation, a live human joining the call, batch calli
 
 ## Inbound Notion leads
 
-`notion-lead.ts` writes one page per inbound call SID to the Peak Leads database at hangup (email stays as is). Set these in the Replit secrets, values by Brian only. They are read on every call:
+`notion-lead.ts` writes one page per inbound call SID to the Peak Leads database at hangup. Call summaries no longer post to Formspree. Optional mail uses `RESEND_API_KEY` and `PEAK_INTAKE_TO`; if either is missing the hangup still completes. Set these in the Replit secrets, values by Brian only. They are read on every call:
 
 - `NOTION_TOKEN`: the integration secret. The integration must be shared with the Peak Leads database.
 - `NOTION_LEADS_DB`: the database id.

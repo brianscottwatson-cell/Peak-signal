@@ -1,13 +1,13 @@
 /**
  * The short lead form shared by the homepage and the town pages.
- * Same Formspree endpoint as /contact. Hidden fields travel with the post
- * even when JavaScript is off. static-site/lead.js fills UTM, gclid, fbclid,
- * the landing path, and the referrer.
+ * Posts to /api/web-lead, which writes Notion and uses Formspree only if that
+ * write misses. Hidden fields travel with the post even when JavaScript is off.
+ * static-site/lead.js fills UTM, gclid, fbclid, the landing path, and the referrer.
  *
  *   node --input-type=module -e "import { leadFormSection } from './scripts/lead-form.mjs'; console.log(leadFormSection({ formId: 'homepage', page: '/', town: 'homepage' }))"
  */
 
-export const FORM_ACTION = "https://formspree.io/f/mgobgrlr";
+export const FORM_ACTION = "/api/web-lead";
 
 export const HELP_OPTIONS = ["Website", "Voice", "Email", "Quoting", "Integrations", "Not sure yet"];
 
@@ -123,7 +123,7 @@ ${options}
 </section>`;
 }
 
-/** Address and email only. Same endpoint, spam trap, and hidden attribution as the short form. */
+/** Address and email only. Same /api/web-lead endpoint, spam trap, and hidden attribution as the short form. */
 export function internetQuoteForm({ formId, page }) {
   const id = token(formId, FORM_ID, "form id");
   const path = token(page, PAGE, "page");

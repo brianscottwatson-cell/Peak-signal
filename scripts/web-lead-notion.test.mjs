@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createTelecomChat } from "../telecom/telecom-chat.mjs";
-import { createWebNotionLead, quoteLeadFields } from "../telecom/web-lead-notion.mjs";
+import { createWebNotionLead, FORMSPREE_FALLBACK, quoteLeadFields, saveWebLead } from "../telecom/web-lead-notion.mjs";
 
 const ENV = { NOTION_TOKEN: "secret", NOTION_LEADS_DB: "db-1" };
 
@@ -213,4 +213,73 @@ test("missing Notion env does not call Notion", async () => {
   });
   assert.equal(saved, false);
   assert.equal(hits.length, 0);
+});
+
+test("a successful Notion write returns 200 and never posts to Formspree", async () => {
+  const urls = [];
+  const result = await saveWebLead({
+    name: "Ada",
+    email: "ada@north.example",
+    phone: "9706605088",
+    form_id: "homepage",
+  }, {
+    env: ENV,
+    ip: "203.0.113.10",
+    fetch: async (url) => {
+      urls.push(String(url));
+      if (String(url).includes("formspree.io")) throw new Error("formspree");
+      return new Response(JSON.stringify({ id: "page-ok" }), { status: 200 });
+    },
+  });
+  assert.equal(result.status, 200);
+  assert.deepEqual(result.body, { ok: true });
+  assert.deepEqual(urls, ["https://api.notion.com/v1/pages"]);
+});
+
+test("a Notion miss falls back to Formspree, and a failed fallback is 502", async () => {
+  const urls = [];
+  const fallback = await saveWebLead({
+    name: "Ada",
+    email: "ada@north.example",
+    form_id: "contact",
+  }, {
+    env: ENV,
+    ip: "203.0.113.11",
+    fetch: async (url) => {
+      urls.push(String(url));
+      if (String(url).includes("api.notion.com")) return new Response(JSON.stringify({ code: "internal_server_error" }), { status: 500 });
+      return new Response("{}", { status: 200 });
+    },
+  });
+  assert.equal(fallback.status, 200);
+  assert.deepEqual(urls, ["https://api.notion.com/v1/pages", FORMSPREE_FALLBACK]);
+
+  const lost = await saveWebLead({
+    name: "Ada",
+    email: "ada@north.example",
+    form_id: "contact",
+  }, {
+    env: ENV,
+    ip: "203.0.113.12",
+    fetch: async (url) => {
+      if (String(url).includes("api.notion.com")) return new Response("{}", { status: 500 });
+      return new Response("no", { status: 500 });
+    },
+  });
+  assert.equal(lost.status, 502);
+  assert.deepEqual(lost.body, { ok: false });
+});
+
+test("an invalid lead is 400 and a honeypot is 200 with no outbound write", async () => {
+  const urls = [];
+  const fetch = async (url) => {
+    urls.push(String(url));
+    return new Response("{}", { status: 200 });
+  };
+  const bad = await saveWebLead({ form_id: "homepage", message: "hello" }, { env: ENV, ip: "203.0.113.13", fetch });
+  assert.equal(bad.status, 400);
+  const honey = await saveWebLead({ name: "Ada", email: "ada@north.example", _gotcha: "spam" }, { env: ENV, ip: "203.0.113.14", fetch });
+  assert.equal(honey.status, 200);
+  assert.deepEqual(honey.body, { ok: true });
+  assert.deepEqual(urls, []);
 });

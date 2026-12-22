@@ -617,7 +617,7 @@ test("/telecom form, flags off: Peak gets one notice, the visitor sees success, 
   }
 });
 
-test("/telecom form, old API that 404s: the request still reaches the contact inbox", async () => {
+test("/telecom form, old API that 404s: the request still reaches /api/web-lead", async () => {
   const page = mountForm({
     api: async () => ({ ok: false, status: 404, json: async () => ({ ok: false, error: "disabled" }) }),
   });
@@ -628,10 +628,11 @@ test("/telecom form, old API that 404s: the request still reaches the contact in
   assert.match(page.els.get("quote-message").textContent, /Peak Signal has the request\./);
   assert.equal(page.els.get("quote-reference").textContent, "");
   assert.equal(page.inbox.length, 1);
-  assert.equal(page.inbox[0].url, "https://formspree.io/f/mgobgrlr");
-  assert.match(page.inbox[0].body.message, /business: North Line Co/);
-  assert.match(page.inbox[0].body.message, /vendor: Comcast/);
-  assert.match(page.inbox[0].body.message, /street: 1801 California Street/);
+  assert.equal(page.inbox[0].url, "/api/web-lead");
+  assert.equal(page.inbox[0].body.business, "North Line Co");
+  assert.equal(page.inbox[0].body.vendor, "Comcast");
+  assert.equal(page.inbox[0].body.street, "1801 California Street");
+  assert.equal(page.inbox[0].body.form_id, "telecom-quote");
 });
 
 test("/telecom form, intake on: queued with an internet draft, and a vendor card prefills the vendor", async () => {

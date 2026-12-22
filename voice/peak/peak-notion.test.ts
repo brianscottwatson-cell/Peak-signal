@@ -15,6 +15,8 @@ chdir(join(here, "../.."));
 
 process.env.HOSTNAME = "voice-test.example";
 process.env.XAI_API_KEY = "test-not-a-real-key";
+process.env.RESEND_API_KEY = "test-resend-key";
+process.env.PEAK_INTAKE_TO = "ops@example.com";
 for (const k of ["PEAK_VOICE_MODE", "PEAK_VOICE", "PEAK_FORWARD_TO", "NOTION_TOKEN", "NOTION_LEADS_DB", "PEAK_TEST_NUMBERS"]) {
   delete process.env[k];
 }
@@ -39,7 +41,7 @@ const DB = "test-db-id-not-real";
 type Hit = { url: string; method: string; headers: Record<string, string>; body: any };
 const notionHits: Hit[] = [];
 const emails: { message: string }[] = [];
-let formspreeStatus = 200;
+let mailStatus = 200;
 let notionCreateStatus = 200;
 let notionAppendStatus = 200;
 let notionThrows = false;
@@ -47,10 +49,11 @@ let notionThrows = false;
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = String(input);
-  if (url.includes("formspree.io")) {
-    const payload = JSON.parse(String(init?.body || "{}")) as { message?: string };
-    if (formspreeStatus >= 200 && formspreeStatus < 300) emails.push({ message: String(payload.message || "") });
-    return new Response("{}", { status: formspreeStatus, headers: { "Content-Type": "application/json" } });
+  if (url.includes("formspree.io")) throw new Error(`formspree ${url}`);
+  if (url.includes("api.resend.com")) {
+    const payload = JSON.parse(String(init?.body || "{}")) as { text?: string };
+    if (mailStatus >= 200 && mailStatus < 300) emails.push({ message: String(payload.text || "") });
+    return new Response("{}", { status: mailStatus, headers: { "Content-Type": "application/json" } });
   }
   if (url.startsWith("https://api.notion.com/")) {
     const headers = Object.fromEntries(Object.entries((init?.headers || {}) as Record<string, string>));
@@ -93,7 +96,7 @@ const appends = () => notionHits.filter((h) => h.method === "PATCH");
 function reset() {
   notionHits.length = 0;
   emails.length = 0;
-  formspreeStatus = 200;
+  mailStatus = 200;
   notionCreateStatus = 200;
   notionAppendStatus = 200;
   notionThrows = false;
@@ -280,10 +283,10 @@ function realCall(sid: string, extra: Record<string, unknown> = {}) {
   enableNotion();
   process.env.PEAK_VOICE_MODE = "agent";
   realCall("CAonce");
-  formspreeStatus = 500;
+  mailStatus = 500;
   await hangup("CAonce");
   assert(pages().length === 1, "first hangup wrote the page");
-  formspreeStatus = 200;
+  mailStatus = 200;
   await hangup("CAonce");
   assert(emails.length === 1, "email retried on the second hangup");
   await hangup("CAonce");

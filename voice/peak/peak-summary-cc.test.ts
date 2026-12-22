@@ -1,5 +1,5 @@
 /**
- * PEAK_SUMMARY_CC supplies extra Formspree copies. The caller is never a
+ * PEAK_SUMMARY_CC supplies extra summary copies. The caller is never a
  * recipient. Unset or invalid values send no extra copy.
  *
  * Run from the repo root:
@@ -16,6 +16,8 @@ chdir(join(here, "../.."));
 
 process.env.HOSTNAME = "voice-test.example";
 process.env.XAI_API_KEY = "test-not-a-real-key";
+process.env.RESEND_API_KEY = "test-resend-key";
+process.env.PEAK_INTAKE_TO = "peak@example.com";
 delete process.env.PEAK_VOICE_MODE;
 delete process.env.PEAK_VOICE;
 delete process.env.PEAK_FORWARD_TO;
@@ -50,8 +52,10 @@ const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = String(input);
   if (url.startsWith("http://127.0.0.1:")) return realFetch(input, init);
-  if (url.includes("formspree.io")) {
-    posts.push(JSON.parse(String(init?.body || "{}")) as Payload);
+  if (url.includes("formspree.io")) throw new Error(`formspree ${url}`);
+  if (url.includes("api.resend.com")) {
+    const raw = JSON.parse(String(init?.body || "{}")) as { text?: string; to?: string[]; cc?: string[] };
+    posts.push({ message: String(raw.text || ""), email: String((raw.to || [])[0] || ""), _cc: (raw.cc || []).join(",") });
     return new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
   }
   throw new Error(`unexpected fetch ${url}`);

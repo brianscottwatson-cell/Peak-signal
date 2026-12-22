@@ -15,6 +15,8 @@ chdir(join(here, "../.."));
 
 process.env.HOSTNAME = "voice-test.example";
 process.env.XAI_API_KEY = "test-not-a-real-key";
+process.env.RESEND_API_KEY = "test-resend-key";
+process.env.PEAK_INTAKE_TO = "ops@example.com";
 delete process.env.PEAK_VOICE_MODE;
 delete process.env.PEAK_VOICE;
 delete process.env.PEAK_FORWARD_TO;
@@ -35,9 +37,10 @@ const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = String(input);
   if (url.startsWith("http://127.0.0.1:")) return realFetch(input, init);
-  if (url.includes("formspree.io")) {
-    const payload = JSON.parse(String(init?.body || "{}")) as { message?: string };
-    posts.push({ message: String(payload.message || "") });
+  if (url.includes("formspree.io")) throw new Error(`formspree ${url}`);
+  if (url.includes("api.resend.com")) {
+    const payload = JSON.parse(String(init?.body || "{}")) as { text?: string };
+    posts.push({ message: String(payload.text || "") });
     return new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
   }
   throw new Error(`unexpected fetch ${url}`);

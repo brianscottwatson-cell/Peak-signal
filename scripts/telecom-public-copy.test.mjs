@@ -123,7 +123,7 @@ test("/contact stays a general inquiry form and sends telecom quotes to /telecom
   const html = readFileSync(join(root, "static-site/contact.html"), "utf8");
   const forms = [...html.matchAll(/<form\b[^>]*>/g)].map((match) => match[0]);
   assert.equal(forms.length, 1);
-  assert.match(forms[0], /action="https:\/\/formspree\.io\/f\/mgobgrlr" method="POST"/);
+  assert.match(forms[0], /action="\/api\/web-lead" method="POST"/);
   assert.doesNotMatch(html, /\/api\/telecom/);
   const names = new Set([...html.matchAll(/<(?:input|select|textarea)\b[^>]*\bname="([^"]+)"/g)].map((match) => match[1]));
   for (const name of ["name", "business_name", "email", "phone", "interest", "problem", "timeline", "team_size", "source", "message", "consent", "sms_consent"]) {

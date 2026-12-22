@@ -6,7 +6,7 @@ The site sends these through the existing `gtag` snippet (`static-site/lead.js`)
 
 | Event | When it fires | Parameters |
 | --- | --- | --- |
-| `generate_lead` | A short lead form is accepted by Formspree, the contact form is accepted by Formspree, or a telecom quote is saved | `form_id`, `page`, `town`, `transport_type` |
+| `generate_lead` | A short lead form is accepted by `/api/web-lead`, the contact form is accepted by `/api/web-lead`, or a telecom quote is saved | `form_id`, `page`, `town`, `transport_type` |
 | `click_to_call` | A click on any `tel:` link | `form_id` (empty), `page`, `town`, `link_url`, `transport_type` |
 | `book_call` | A click on a `calendly.com` link (`booking_status=click`), or a Calendly `calendly.event_scheduled` postMessage (`booking_status=scheduled`) | `form_id` (empty), `page`, `town`, `link_url`, `booking_status`, `transport_type` |
 | `demo_call_click` | A click on a link with `data-ps-event="demo_call"` (the "Hear our voice agent" control). That click does not also send `click_to_call`. | `link_url`, `link_location` |
@@ -27,7 +27,7 @@ Meta Pixel 1819688889287989 loads on every page and sends `PageView`. Each `gene
 | `telecom-quote` | `/telecom` quote form |
 | `business-internet-quote` | `/business-internet-quote` |
 
-The short form also posts `form_id`, `page`, `town`, and the UTM / `gclid` / `fbclid` values to the same Formspree endpoint as `/contact` (`https://formspree.io/f/mgobgrlr`), so the email shows where the lead came from. Those values, plus the landing path and referrer, are first-touch for the browser tab (`sessionStorage`). The same payload is posted to `POST /api/web-lead`, which writes a Peak Leads row when `NOTION_TOKEN` and `NOTION_LEADS_DB` are set. A Notion miss does not change the Formspree email, the on-page thank-you, or `generate_lead`.
+The short form posts `form_id`, `page`, `town`, and the UTM / `gclid` / `fbclid` values to `POST /api/web-lead`. Those values, plus the landing path and referrer, are first-touch for the browser tab (`sessionStorage`). `/api/web-lead` writes a Peak Leads row when `NOTION_TOKEN` and `NOTION_LEADS_DB` are set. Formspree is used only when that Notion write misses. `generate_lead` and the Meta Pixel `Lead` event fire after `/api/web-lead` returns OK.
 
 ## What is not a completed booking yet
 
@@ -39,4 +39,4 @@ Book a call links open Calendly in a new tab. A new tab does not post `calendly.
 
 Open any page with `?ps_debug=1`. The console shows `[peak-signal]` and the event parameters, and the same line is written into the panel at the bottom of the page. `window.__PEAK_EVENTS` is the same list. GA4 DebugView shows the same hits when the browser is not blocking `gtag`.
 
-JavaScript is required for the events, the same as the rest of GA4. With JavaScript off, the short form still posts to Formspree and still includes `page`, `town`, and `form_id`.
+JavaScript is required for the events, the same as the rest of GA4. With JavaScript off, the short form still posts to `/api/web-lead` and still includes `page`, `town`, and `form_id`.

@@ -385,10 +385,10 @@ function leadRecord(doc, form, win) {
   return data;
 }
 
-function postNotion(win, data) {
-  if (!data || String(data._gotcha || "").trim()) return Promise.resolve();
+function postWebLead(win, data) {
+  if (!data || String(data._gotcha || "").trim()) return Promise.resolve(true);
   const fetchImpl = win.fetch;
-  if (typeof fetchImpl !== "function") return Promise.resolve();
+  if (typeof fetchImpl !== "function") return Promise.resolve(false);
   return Promise.resolve()
     .then(() => fetchImpl(WEB_LEAD_URL, {
       method: "POST",
@@ -396,7 +396,8 @@ function postNotion(win, data) {
       headers: { Accept: "application/json", "Content-Type": "application/json" },
       body: JSON.stringify(data),
     }))
-    .catch(() => {});
+    .then((res) => Boolean(res && res.ok))
+    .catch(() => false);
 }
 
 export function install(doc, win) {
@@ -419,9 +420,9 @@ export function install(doc, win) {
   win.peakSignalSaveLead = function peakSignalSaveLead(fieldsOrForm) {
     if (fieldsOrForm && fieldsOrForm.elements && fieldsOrForm.elements.namedItem) {
       prepareFields(fieldsOrForm);
-      return postNotion(win, leadRecord(doc, fieldsOrForm, win));
+      return postWebLead(win, leadRecord(doc, fieldsOrForm, win));
     }
-    return postNotion(win, fieldsOrForm || {});
+    return postWebLead(win, fieldsOrForm || {});
   };
 
   doc.addEventListener("click", (event) => {
@@ -487,8 +488,9 @@ export function install(doc, win) {
     const id = formIdOf(form);
     const town = townOf(form, win);
     if (mode !== "ajax") {
-      postNotion(win, leadRecord(doc, form, win));
-      send(win, doc, "generate_lead", { form_id: id, town });
+      postWebLead(win, leadRecord(doc, form, win)).then((ok) => {
+        if (ok) send(win, doc, "generate_lead", { form_id: id, town });
+      });
       return;
     }
     event.preventDefault();
@@ -508,18 +510,9 @@ export function install(doc, win) {
     const button = form.querySelector ? form.querySelector('[type="submit"]') : null;
     if (button) button.disabled = true;
     const record = leadRecord(doc, form, win);
-    const body = new FormData();
-    for (const [name, value] of Object.entries(record)) body.append(name, value == null ? "" : String(value));
-    const fetchImpl = win.fetch;
-    Promise.resolve()
-      .then(() => fetchImpl(form.action || form.getAttribute("action"), {
-        method: "POST",
-        body,
-        headers: { Accept: "application/json" },
-      }))
-      .then((res) => {
-        if (!res || !res.ok) throw new Error("form");
-        postNotion(win, record);
+    postWebLead(win, record)
+      .then((ok) => {
+        if (!ok) throw new Error("form");
         send(win, doc, "generate_lead", { form_id: id, town });
         show(form, false);
         show(success, true);
