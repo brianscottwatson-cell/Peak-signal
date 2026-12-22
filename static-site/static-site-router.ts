@@ -39,12 +39,31 @@ function loadBuffer(name: string): Buffer | null {
   return null;
 }
 
-function readJsonBody(req: Request): Promise<Record<string, unknown>> {
-  const existing = req.body;
-  if (existing && typeof existing === "object" && !Buffer.isBuffer(existing) && !Array.isArray(existing)) {
-    return Promise.resolve(existing as Record<string, unknown>);
+function asFieldMap(value: unknown): Record<string, unknown> | null {
+  if (!value || typeof value !== "object" || Buffer.isBuffer(value) || Array.isArray(value)) return null;
+  return value as Record<string, unknown>;
+}
+
+function parseLeadBody(raw: string, contentType: string): Record<string, unknown> {
+  const text = String(raw || "").trim();
+  if (!text) return {};
+  const type = String(contentType || "").toLowerCase();
+  if (type.includes("application/x-www-form-urlencoded")) {
+    return Object.fromEntries(new URLSearchParams(text));
   }
-  if (req.readableEnded) return Promise.resolve({});
+  try {
+    const parsed = JSON.parse(text) as unknown;
+    return asFieldMap(parsed) || {};
+  } catch {
+    if (text.includes("=") && !text.startsWith("{")) return Object.fromEntries(new URLSearchParams(text));
+    throw new Error("json");
+  }
+}
+
+function readLeadBody(req: Request): Promise<Record<string, unknown>> {
+  const existing = asFieldMap(req.body);
+  if (existing && Object.keys(existing).length) return Promise.resolve(existing);
+  if (req.readableEnded) return Promise.resolve(existing || {});
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
     let size = 0;
@@ -59,39 +78,50 @@ function readJsonBody(req: Request): Promise<Record<string, unknown>> {
       chunks.push(buf);
     });
     req.on("end", () => {
-      const raw = Buffer.concat(chunks).toString("utf8").trim();
-      if (!raw) {
-        resolve({});
-        return;
-      }
       try {
-        const parsed = JSON.parse(raw) as unknown;
-        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-          resolve({});
-          return;
-        }
-        resolve(parsed as Record<string, unknown>);
-      } catch {
-        reject(new Error("json"));
+        resolve(parseLeadBody(Buffer.concat(chunks).toString("utf8"), String(req.headers["content-type"] || "")));
+      } catch (err) {
+        reject(err);
       }
     });
     req.on("error", reject);
   });
 }
 
+function wantsJson(req: Request): boolean {
+  const accept = String(req.headers.accept || "");
+  const type = String(req.headers["content-type"] || "");
+  return accept.includes("application/json") || type.includes("application/json");
+}
+
 export const staticSiteRouter = Router();
 staticSiteRouter.use(rejectBrotliContentEncoding);
 staticSiteRouter.use(wwwApexRedirect);
 
-// Short lead forms post here in addition to Formspree. Notion is best-effort.
+// Website lead forms post here first. Notion is the store. Formspree runs only
+// when that write misses, so a normal submission does not use the monthly cap.
 staticSiteRouter.post("/api/web-lead", (req: Request, res: Response) => {
-  readJsonBody(req)
+  const json = wantsJson(req);
+  readLeadBody(req)
     .then((fields) => saveWebLead(fields, { ip: req.ip || req.socket?.remoteAddress || "" }))
     .then((result) => {
+      if (!json) {
+        if (result.status === 200) {
+          res.redirect(303, "/thank-you");
+          return;
+        }
+        res.redirect(303, "/contact");
+        return;
+      }
       res.status(result.status).json(result.body);
     })
     .catch(() => {
-      if (!res.headersSent) res.status(400).json({ ok: false });
+      if (res.headersSent) return;
+      if (!json) {
+        res.redirect(303, "/contact");
+        return;
+      }
+      res.status(400).json({ ok: false });
     });
 });
 

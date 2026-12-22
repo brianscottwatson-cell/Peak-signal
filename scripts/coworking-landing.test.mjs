@@ -37,8 +37,8 @@ test("/coworking highlights required operator integrations, 3-tier packages, and
   }
 });
 
-test("/coworking includes both the on-page UTM lead form (lead.js + Formspree) and direct Calendly link", () => {
-  assert.match(html, /<form[^>]*id="ps-lead-coworking"[^>]*class="ps-lead-form"[^>]*action="https:\/\/formspree\.io\/f\/mgobgrlr"[^>]*method="POST"[^>]*data-ps-lead="ajax"[^>]*data-ps-form-id="coworking"/);
+test("/coworking includes both the on-page UTM lead form (lead.js + /api/web-lead) and direct Calendly link", () => {
+  assert.match(html, /<form[^>]*id="ps-lead-coworking"[^>]*class="ps-lead-form"[^>]*action="\/api\/web-lead"[^>]*method="POST"[^>]*data-ps-lead="ajax"[^>]*data-ps-form-id="coworking"/);
   assert.match(html, /<script type="module" src="\/lead\.js"><\/script>/);
 
   for (const hiddenField of [

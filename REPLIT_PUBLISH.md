@@ -42,10 +42,10 @@ Both flags default to off and turn on only at exactly `1`. Leave them unset in p
 | `PEAK_TELECOM_INTAKE_ENABLED` | `POST /api/telecom/quote-request` writes the queue; `GET /openapi.json` is served |
 | either flag | `/ops/telecom` review page (behind `OPS_PASSWORD`, or `HARNESS_PASSWORD`) |
 | `PEAK_TELECOM_KILL` | `1` makes the quote endpoint answer `503` and send nothing |
-| `PEAK_FORMSPREE` | Where the Peak Signal notice is posted; defaults to the contact form endpoint |
-| `RESEND_API_KEY`, `PEAK_INTAKE_TO` | When both are set, the notice goes by Resend instead |
+| `PEAK_FORMSPREE` | Optional Peak Signal notice inbox. Leave unset so telecom traffic does not use the Formspree monthly cap. |
+| `RESEND_API_KEY`, `PEAK_INTAKE_TO` | When both are set, telecom notices and phone-call summaries go by Resend. Missing either one skips that mail and does not break routing. |
 | `TELECOM_REQUESTS_PATH` | Queue file; default `<cwd>/data/telecom-requests.json` (Replit DB when `REPLIT_DB_URL` is set) |
-| `NOTION_TOKEN`, `NOTION_LEADS_DB` | Same secrets as the phone agent. When both are set, website lead forms and the telecom quote write a Peak Leads row. Missing either one skips that write; Formspree still sends. |
+| `NOTION_TOKEN`, `NOTION_LEADS_DB` | Same secrets as the phone agent. Website forms post to `/api/web-lead`, which writes a Peak Leads row when both are set. If that write misses, `/api/web-lead` falls back to Formspree so the lead is not dropped. |
 
 With both flags off, the `/telecom` quote form still sends Peak Signal one notice and stores nothing.
 

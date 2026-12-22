@@ -21,7 +21,7 @@
  * XAI_API_KEY                       existing Grok realtime key
  * HOSTNAME                          public host Twilio can reach
  * PEAK_VOICE                        optional, default ara
- * PEAK_FORMSPREE                    optional, default the Peak form
+ * RESEND_API_KEY / PEAK_INTAKE_TO   optional summary mail; missing values skip the send
  */
 import express, { Router, type Express, type NextFunction, type Request, type Response } from "express";
 import crypto from "node:crypto";
@@ -70,7 +70,8 @@ installBrotliMitigation(typeof __filename === "string" ? __filename : undefined)
 export const OUTBOUND_SECRET_HEADER = "x-peak-outbound-secret";
 export const OUTBOUND_INBOX = "hello.peaksignal@gmail.com";
 
-const FORMSPREE_DEFAULT = "https://formspree.io/f/mgobgrlr";
+const RESEND_URL = "https://api.resend.com/emails";
+const RESEND_FROM_DEFAULT = "Peak Signal <onboarding@resend.dev>";
 const XAI_URL = process.env.XAI_REALTIME_URL || "wss://api.x.ai/v1/realtime?model=grok-voice-latest";
 const OUTBOUND_TIME_LIMIT_SEC = "240";
 const DEFAULT_PER_MINUTE = 1;
@@ -368,8 +369,8 @@ function publicHost(): string {
   return raw;
 }
 
-function formspreeUrl(): string {
-  return String(process.env.PEAK_FORMSPREE || "").trim() || FORMSPREE_DEFAULT;
+function resendConfigured(): boolean {
+  return Boolean(String(process.env.RESEND_API_KEY || "").trim() && String(process.env.PEAK_INTAKE_TO || "").trim());
 }
 
 function recordingWaitMs(): number {
@@ -687,25 +688,30 @@ async function sendOutcomeEmail(call: OutboundCall): Promise<void> {
   call.emailed = true;
   const outcome = call.outcome || "no answer";
   const quote = call.mode === "quote";
-  // Same Peak form as inbound voice. That form notifies hello.peaksignal@gmail.com.
-  const payload: Record<string, string> = {
-    _subject: quote ? `Peak outbound quote — ${call.businessName} — ${outcome}` : `Peak outbound — ${call.businessName} — ${outcome}`,
-    message: buildOutboundEmail(call),
-    email: OUTBOUND_INBOX,
-    name: quote ? `${call.identityBusiness} AI assistant` : `${call.callbackName}'s assistant`,
-    phone: call.to,
-    interest: "outbound-voice",
-  };
+  const subject = quote ? `Peak outbound quote — ${call.businessName} — ${outcome}` : `Peak outbound — ${call.businessName} — ${outcome}`;
+  const message = buildOutboundEmail(call);
+  if (!resendConfigured()) {
+    emailedSids.add(call.callSid);
+    console.log("outbound summary email skipped — RESEND_API_KEY or PEAK_INTAKE_TO not set", call.callSid);
+    return;
+  }
+  const key = String(process.env.RESEND_API_KEY || "").trim();
+  const to = String(process.env.PEAK_INTAKE_TO || "").trim();
+  const from = String(process.env.PEAK_INTAKE_FROM || RESEND_FROM_DEFAULT).trim() || RESEND_FROM_DEFAULT;
   try {
-    const response = await fetch(formspreeUrl(), {
+    const response = await fetch(RESEND_URL, {
       method: "POST",
-      headers: { Accept: "application/json", "Content-Type": "application/json", "Accept-Encoding": SAFE_ACCEPT_ENCODING },
-      body: JSON.stringify(payload),
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+        "Accept-Encoding": SAFE_ACCEPT_ENCODING,
+      },
+      body: JSON.stringify({ from, to: [to], subject, text: message }),
     });
     if (!response.ok) {
       call.emailed = false;
       call.emailStarted = false;
-      console.error("outbound formspree", call.callSid, response.status);
+      console.error("outbound summary email", call.callSid, response.status);
       return;
     }
     emailedSids.add(call.callSid);
@@ -713,7 +719,7 @@ async function sendOutcomeEmail(call: OutboundCall): Promise<void> {
   } catch (err) {
     call.emailed = false;
     call.emailStarted = false;
-    console.error("outbound formspree failed", call.callSid, err instanceof Error ? err.message : "error");
+    console.error("outbound summary email failed", call.callSid, err instanceof Error ? err.message : "error");
   }
 }
 

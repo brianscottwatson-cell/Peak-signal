@@ -1192,7 +1192,7 @@
         <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tighter mb-4">Want a quote or information?</h2>
         <p class="text-zinc-400 leading-relaxed max-w-xl mb-10">Business services only. Request a quote. Every request is reviewed before anything is submitted. Nothing is ordered from this form.</p>
         <div class="max-w-3xl">
-        <form id="quote-form" class="space-y-6" data-inbox="https://formspree.io/f/mgobgrlr" novalidate>
+        <form id="quote-form" class="space-y-6" data-inbox="/api/web-lead" novalidate>
           <input class="hp" type="text" name="_gotcha" id="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <div>
@@ -1652,25 +1652,24 @@
       };
     }
 
-    // Last resort when the API is missing or down: the contact-form inbox.
+    // Last resort when the quote API is missing or down: the website lead store.
     function sendToInbox(body) {
       if (body._gotcha) return Promise.resolve(true);
-      var lines = ["Telecom quote request from /telecom (not queued, API unavailable)", ""];
+      var lead = {};
       Object.keys(body).forEach(function (name) {
         if (name === "_gotcha" || name === "idempotencyKey") return;
-        var v = body[name];
-        if (v == null || v === "") return;
-        lines.push(name + ": " + (typeof v === "object" ? JSON.stringify(v) : String(v)));
+        lead[name] = body[name];
       });
-      var inboxBody = {
-        _subject: "Peak Signal telecom quote request — " + (body.business || "(no business)"),
-        message: lines.join("\n")
-      };
-      if (body.email) inboxBody.email = body.email;
-      return fetch(form.getAttribute("data-inbox"), {
+      lead.form_id = "telecom-quote";
+      lead.page = "/telecom";
+      lead.name = [body.firstName, body.lastName].filter(Boolean).join(" ");
+      lead.business_name = body.business || "";
+      lead.help_with = body.path || "";
+      lead.message = body.notes || "";
+      return fetch(form.getAttribute("data-inbox") || "/api/web-lead", {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify(inboxBody)
+        body: JSON.stringify(lead)
       }).then(function (response) { return response.ok; });
     }
 
@@ -1692,10 +1691,8 @@
         return;
       }
       sendToInbox(body).then(function (ok) {
-        if (ok) {
-          if (window.peakSignalSaveLead) window.peakSignalSaveLead(body);
-          done(RECEIVED, "");
-        } else showErrors([FAILED]);
+        if (ok) done(RECEIVED, "");
+        else showErrors([FAILED]);
       }).catch(function () { showErrors([FAILED]); });
     }
 

@@ -342,18 +342,18 @@ test("clicks, a scheduled booking, and an accepted form emit the three events", 
   form.elements.namedItem("consent").checked = true;
   form.dispatchEvent(event("submit"));
   await new Promise((resolve) => setTimeout(resolve, 0));
-  const inbox = win.fetches.find((call) => call.url === FORM_ACTION);
   const noted = win.fetches.find((call) => call.url === WEB_LEAD_URL);
-  assert.ok(inbox, "formspree");
+  assert.equal(win.fetches.some((call) => String(call.url).includes("formspree.io")), false, "formspree");
   assert.ok(noted, "notion lead");
-  assert.equal(inbox.init.body.get("website"), "https://north.example");
-  assert.equal(inbox.init.body.get("town"), "delta");
-  assert.equal(inbox.init.body.get("page"), "/ai-automation-delta-colorado");
-  assert.equal(inbox.init.body.get("gclid"), "abc");
-  assert.equal(inbox.init.body.get("utm_source"), "google");
-  assert.equal(inbox.init.headers.Accept, "application/json");
-  assert.equal(JSON.parse(noted.init.body).gclid, "abc");
-  assert.equal(JSON.parse(noted.init.body).utm_source, "google");
+  assert.equal(win.fetches.filter((call) => call.url === WEB_LEAD_URL).length, 1);
+  const payload = JSON.parse(noted.init.body);
+  assert.equal(payload.website, "https://north.example");
+  assert.equal(payload.town, "delta");
+  assert.equal(payload.page, "/ai-automation-delta-colorado");
+  assert.equal(payload.gclid, "abc");
+  assert.equal(payload.utm_source, "google");
+  assert.equal(noted.init.headers.Accept, "application/json");
+  assert.equal(noted.init.headers["Content-Type"], "application/json");
   const lead = win.__PEAK_EVENTS.find((row) => row.event === "generate_lead");
   assert.ok(lead, "generate_lead");
   assert.equal(lead.params.form_id, "town-delta");
@@ -502,16 +502,14 @@ test("UTMs in the landing URL reach the Notion payload, and a later page keeps t
   form.dispatchEvent(event("submit"));
   await new Promise((resolve) => setTimeout(resolve, 0));
   const posted = win.fetches.find((call) => call.url === WEB_LEAD_URL);
-  const inbox = win.fetches.find((call) => call.url === FORM_ACTION);
   assert.ok(posted, "web lead");
-  assert.ok(inbox, "formspree");
+  assert.equal(win.fetches.some((call) => String(call.url).includes("formspree.io")), false);
   const fields = JSON.parse(posted.init.body);
   assert.equal(fields.utm_source, "google");
   assert.equal(fields.utm_medium, "cpc");
   assert.equal(fields.utm_campaign, "cre_internet_quote_co");
   assert.equal(fields.utm_content, "adgroup_creative");
   assert.equal(fields.utm_term, "business internet");
-  assert.equal(inbox.init.body.get("utm_term"), "business internet");
   assert.equal(win.__PEAK_EVENTS.find((row) => row.event === "generate_lead").params.form_id, "technology-advisor");
 
   const notionHits = [];
@@ -546,9 +544,8 @@ test("a submission without UTMs still posts and writes a lead", async () => {
   form.dispatchEvent(event("submit"));
   await new Promise((resolve) => setTimeout(resolve, 0));
   const posted = win.fetches.find((call) => call.url === WEB_LEAD_URL);
-  const inbox = win.fetches.find((call) => call.url === FORM_ACTION);
   assert.ok(posted);
-  assert.ok(inbox);
+  assert.equal(win.fetches.some((call) => String(call.url).includes("formspree.io")), false);
   const fields = JSON.parse(posted.init.body);
   for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
     assert.equal(fields[key], "", key);
@@ -659,27 +656,18 @@ test("the internet quote form posts address and email, not a name or phone", asy
   form.elements.namedItem("email").value = "ada@north.example";
   form.dispatchEvent(event("submit"));
   await new Promise((resolve) => setTimeout(resolve, 0));
-  const inbox = win.fetches.find((call) => call.url === FORM_ACTION);
   const noted = win.fetches.find((call) => call.url === WEB_LEAD_URL);
-  assert.ok(inbox, "formspree");
+  assert.equal(win.fetches.some((call) => String(call.url).includes("formspree.io")), false, "formspree");
   assert.ok(noted, "notion");
-  assert.equal(inbox.init.body.get("_subject"), "Peak Signal — internet quote from /business-internet-quote");
-  assert.equal(inbox.init.body.get("form_id"), "business-internet-quote");
-  assert.equal(inbox.init.body.get("page"), "/business-internet-quote");
-  assert.equal(inbox.init.body.get("business_address"), "1801 California Street, Denver, CO 80202");
-  assert.equal(inbox.init.body.get("email"), "ada@north.example");
-  assert.equal(inbox.init.body.get("utm_source"), "google");
-  assert.equal(inbox.init.body.get("utm_medium"), "cpc");
-  assert.equal(inbox.init.body.get("utm_campaign"), "cre_internet_quote_co");
-  assert.equal(inbox.init.body.get("utm_content"), "ag_ad");
-  assert.equal(inbox.init.body.get("utm_term"), "business internet quote");
-  assert.equal(inbox.init.body.get("gclid"), "GCLID123");
-  assert.equal(inbox.init.body.get("fbclid"), "FB123");
-  assert.equal(inbox.init.body.get("landing_page"), "/business-internet-quote");
-  assert.equal(inbox.init.body.get("referrer"), "https://www.google.com/");
-  assert.equal(inbox.init.body.get("name"), null);
-  assert.equal(inbox.init.body.get("phone"), null);
   const payload = JSON.parse(noted.init.body);
+  assert.equal(payload._subject, "Peak Signal — internet quote from /business-internet-quote");
+  assert.equal(payload.form_id, "business-internet-quote");
+  assert.equal(payload.page, "/business-internet-quote");
+  assert.equal(payload.utm_source, "google");
+  assert.equal(payload.utm_medium, "cpc");
+  assert.equal(payload.utm_campaign, "cre_internet_quote_co");
+  assert.equal(payload.utm_content, "ag_ad");
+  assert.equal(payload.utm_term, "business internet quote");
   assert.equal(payload.business_address, "1801 California Street, Denver, CO 80202");
   assert.equal(payload.email, "ada@north.example");
   assert.equal(payload.form_id, "business-internet-quote");
@@ -737,7 +725,7 @@ async function sendContact({ answer }) {
   const form = contactForm(doc);
   win.fetch = async (url, init) => {
     win.fetches.push({ url, init });
-    if (url === FORM_ACTION) return answer();
+    if (url === WEB_LEAD_URL) return answer();
     return { ok: true, status: 200 };
   };
   install(doc, win);
@@ -754,34 +742,36 @@ test("/contact is an ajax form with the same success and error UI as the other l
   assert.match(html, /<form id="ps-lead-contact"[^>]*data-ps-lead="ajax"[^>]*data-ps-form-id="contact"/);
   for (const part of ["invalid", "success", "error"]) assert.match(html, new RegExp('id="ps-lead-contact-' + part + '"'));
   for (const file of walkHtml(join(root, "static-site")).concat(walkHtml(join(root, "seo")))) {
-    assert.doesNotMatch(readFileSync(file, "utf8"), /data-ps-lead="native"/, file + " must not use the native form path, which fires leads before Formspree confirms");
+    assert.doesNotMatch(readFileSync(file, "utf8"), /data-ps-lead="native"/, file + " must not use the native form path, which fires leads before /api/web-lead confirms");
   }
 });
 
-test("/contact fires nothing when Formspree rejects or the send fails", async () => {
-  for (const answer of [() => ({ ok: false, status: 422 }), () => { throw new Error("network"); }]) {
+test("/contact fires nothing when /api/web-lead rejects or the send fails", async () => {
+  for (const answer of [() => ({ ok: false, status: 502 }), () => { throw new Error("network"); }]) {
     const { doc, win, form } = await sendContact({ answer });
     assert.equal(leadEvents(win).length, 0, "no generate_lead");
     assert.equal(gtagLeads(win).length, 0, "no GA4 generate_lead");
     assert.equal(win.fbqCalls.length, 0, "no Meta Lead");
-    assert.equal(win.fetches.some((call) => call.url === WEB_LEAD_URL), false, "no Notion write");
+    assert.equal(win.fetches.some((call) => String(call.url).includes("formspree.io")), false, "no Formspree");
     assert.equal(doc.getElementById("ps-lead-contact-error").hidden, false);
     assert.equal(doc.getElementById("ps-lead-contact-success").hidden, true);
     assert.equal(form.hidden, false, "form stays on screen so the visitor can retry");
   }
 });
 
-test("/contact fires generate_lead and Meta Lead exactly once, after Formspree says OK", async () => {
+test("/contact fires generate_lead and Meta Lead exactly once, after /api/web-lead says OK", async () => {
   const { doc, win } = await sendContact({ answer: () => ({ ok: true, status: 200 }) });
   assert.equal(leadEvents(win).length, 1);
   assert.equal(gtagLeads(win).length, 1);
   assert.deepEqual(win.fbqCalls, [["track", "Lead"]]);
   assert.equal(leadEvents(win)[0].params.form_id, "contact");
   assert.equal(doc.getElementById("ps-lead-contact-success").hidden, false);
-  const inbox = win.fetches.find((call) => call.url === FORM_ACTION);
-  assert.equal(inbox.init.body.get("timeline"), "ASAP");
-  assert.equal(inbox.init.body.get("team_size"), "Just me");
-  assert.equal(inbox.init.body.get("sms_consent"), "yes");
+  const posted = win.fetches.find((call) => call.url === WEB_LEAD_URL);
+  const fields = JSON.parse(posted.init.body);
+  assert.equal(fields.timeline, "ASAP");
+  assert.equal(fields.team_size, "Just me");
+  assert.equal(fields.sms_consent, "yes");
+  assert.equal(win.fetches.some((call) => String(call.url).includes("formspree.io")), false);
 });
 
 test("/contact fires nothing on a validation error or a honeypot hit", async () => {
@@ -806,7 +796,7 @@ test("/pricing hero has one scoping button, the quote page Zayo logo has the sha
   const hero = pricing.slice(pricing.indexOf("<h1"), pricing.indexOf("</section>", pricing.indexOf("<h1")));
   assert.equal((hero.match(/Book a free scoping call/g) || []).length, 1);
   assert.match(read("static-site/rebuild/business-internet-quote.html"), /alt="Zayo logo"/);
-  assert.match(read("static-site/privacy.html"), /Last updated December 15, 2026/);
+  assert.match(read("static-site/privacy.html"), /Last updated December 22, 2026/);
 });
 
 function biqHtmlFiles(dir) {

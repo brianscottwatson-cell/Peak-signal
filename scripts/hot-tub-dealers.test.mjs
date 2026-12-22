@@ -29,8 +29,8 @@ test("route, hero images, and 301 .html redirect are wired across router and ver
   );
 });
 
-test("booking flow wires both Formspree/lead.js UTM capture and direct Calendly link", () => {
-  assert.match(html, /action="https:\/\/formspree\.io\/f\/mgobgrlr"/);
+test("booking flow wires both /api/web-lead lead.js UTM capture and direct Calendly link", () => {
+  assert.match(html, /action="\/api\/web-lead"/);
   assert.match(html, /data-ps-lead="ajax"/);
   assert.match(html, /data-ps-form-id="hot-tub-dealers"/);
   assert.match(html, /<script type="module" src="\/lead\.js"><\/script>/);

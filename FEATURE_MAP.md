@@ -25,7 +25,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - coloradohottubllc.com → https://coloradohottubllc.com/
   - AI Deployments → /ai-deployments
   - privacy policy → /privacy
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
   - Method: POST
   - Submit: Send
 - JSON-LD @types: ProfessionalService, Person, FAQPage
@@ -68,7 +68,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - Privacy Policy → /privacy
   - Terms → /terms
   - hello.peaksignal@gmail.com → mailto:hello.peaksignal@gmail.com
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
   - Method: POST
   - Submit: Request my assessment
 - JSON-LD @types: none
@@ -91,7 +91,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /grok
 - Source file: static-site/grok.html
-- Purpose: Launch-hold landing page for Grok Bot setup. noindex,nofollow; not in the sitemap, llms.txt or any nav until SpaceXSI approves in writing. The partner line and the SpaceXSI Transformation Partner badge are removed and get added back after that written approval. A small inline script copies utm_source, utm_medium, utm_campaign, utm_content and utm_term from the page URL onto every booking link. GA4 and the LinkedIn Insight Tag load site-wide (see above). Each booking click sends GA4 event book_setup_call_click (town grok, cta_position hero/pricing/closing, utm_source, utm_campaign, utm_content). A short Formspree form above the closing CTA sends generate_lead with town grok. peak-linkedin-conversion-id is 30849396. /privacy discloses Google Analytics and the Insight Tag.
+- Purpose: Launch-hold landing page for Grok Bot setup. noindex,nofollow; not in the sitemap, llms.txt or any nav until SpaceXSI approves in writing. The partner line and the SpaceXSI Transformation Partner badge are removed and get added back after that written approval. A small inline script copies utm_source, utm_medium, utm_campaign, utm_content and utm_term from the page URL onto every booking link. GA4 and the LinkedIn Insight Tag load site-wide (see above). Each booking click sends GA4 event book_setup_call_click (town grok, cta_position hero/pricing/closing, utm_source, utm_campaign, utm_content). A short /api/web-lead form above the closing CTA sends generate_lead with town grok. peak-linkedin-conversion-id is 30849396. /privacy discloses Google Analytics and the Insight Tag.
 - H1: Your team's new crew.
 - Key sections:
   - Hero
@@ -109,7 +109,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - Send us a note → /contact
   - Privacy → /privacy
   - Terms → /terms
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 - JSON-LD @types: ProfessionalService, LocalBusiness
 
 ## /about
@@ -194,7 +194,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /telecom
 - Source file: static-site/telecom.html
-- Purpose: Catalog of business phone, UCaaS, and connectivity vendors, with the telecom quote form on the page (#quote). Business services only. Every "Request a quote" control (hero, vendor cards) scrolls to that form, with every flag value; vendor cards prefill the vendor. The form posts to POST /api/telecom/quote-request. With PEAK_TELECOM_INTAKE_ENABLED=1 the request is queued, gets a loc8 draft when the partner env is set, and Peak gets the intake notice. With the intake flag off the same validation runs and Peak gets one notice; nothing is queued and no draft is built. If that API cannot be reached, the page sends the fields to the contact-form Formspree inbox instead. The visitor sees the same success message either way. /telecom/quote 301s to /telecom#quote and keeps the query. With PEAK_TELECOM_CHAT=1 the in-page chat also mounts, above the form; the form stays. The two flags are independent and default off. No customer quote email is sent. The form has no action attribute (it posts with fetch), so Forms below reads none.
+- Purpose: Catalog of business phone, UCaaS, and connectivity vendors, with the telecom quote form on the page (#quote). Business services only. Every "Request a quote" control (hero, vendor cards) scrolls to that form, with every flag value; vendor cards prefill the vendor. The form posts to POST /api/telecom/quote-request. With PEAK_TELECOM_INTAKE_ENABLED=1 the request is queued, gets a loc8 draft when the partner env is set, and Peak gets the intake notice. With the intake flag off the same validation runs and Peak gets one notice; nothing is queued and no draft is built. If that API cannot be reached, the page sends the fields to POST /api/web-lead instead. The visitor sees the same success message either way. /telecom/quote 301s to /telecom#quote and keeps the query. With PEAK_TELECOM_CHAT=1 the in-page chat also mounts, above the form; the form stays. The two flags are independent and default off. No customer quote email is sent. The form has no action attribute (it posts with fetch), so Forms below reads none.
 - H1: Telecom & Connectivity
 - Key sections:
   - How this catalog works
@@ -372,7 +372,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - AI automation Evergreen → /ai-automation-evergreen-colorado
   - AI agents Evergreen → /ai-agents-small-business-evergreen
   - AI Deployments → /ai-deployments
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
   - Method: POST
   - Submit: Send
 - JSON-LD @types: ProfessionalService, Person
@@ -410,7 +410,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - In-page links:
   - AI services in Silverthorne → /ai-automation-silverthorne-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
   - Method: POST
   - Submit: Send
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
@@ -454,7 +454,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - In-page links:
   - AI services in Idaho Springs → /ai-automation-idaho-springs-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
   - Method: POST
   - Submit: Send
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
@@ -498,7 +498,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - In-page links:
   - AI services in Rifle → /ai-automation-rifle-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
   - Method: POST
   - Submit: Send
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
@@ -542,7 +542,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - In-page links:
   - AI services in Glenwood Springs → /ai-automation-glenwood-springs-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
   - Method: POST
   - Submit: Send
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
@@ -586,7 +586,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - In-page links:
   - AI services in Delta → /ai-automation-delta-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
   - Method: POST
   - Submit: Send
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
@@ -630,7 +630,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - In-page links:
   - AI services in Grand Junction → /ai-automation-grand-junction-colorado
   - Areas we serve → each town page and /ai-automation-evergreen-colorado
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
   - Method: POST
   - Submit: Send
 - JSON-LD @types: ProfessionalService, LocalBusiness, Service, FAQPage
@@ -849,7 +849,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/ai-services.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: AI services for Colorado businesses
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /ai-services/ai-receptionist
 
@@ -857,7 +857,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/ai-services/ai-receptionist.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: A voice agent for business calls
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /ai-services/workflow-automation
 
@@ -865,7 +865,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/ai-services/workflow-automation.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Workflow automation for service businesses
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /ai-services/website-builds
 
@@ -873,7 +873,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/ai-services/website-builds.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Website builds for service businesses
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /ai-services/enterprise
 
@@ -881,7 +881,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/ai-services/enterprise.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Enterprise projects
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /business-internet-quote
 
@@ -889,7 +889,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/business-internet-quote.html
 - Purpose: Landing page for the business internet quote ad. Address and email only. Not in the main nav.
 - H1: Get a Business Internet Quote
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /technology-advisor
 
@@ -897,7 +897,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/technology-advisor.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87). A logo strip under the hero uses the placeholder heading "Providers we can help you with".
 - H1: Technology advice for internet, phone, and cloud
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /technology-advisor/business-internet
 
@@ -905,7 +905,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/technology-advisor/business-internet.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Business internet
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /technology-advisor/business-phone
 
@@ -913,7 +913,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/technology-advisor/business-phone.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Business phone
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /technology-advisor/cloud
 
@@ -921,7 +921,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/technology-advisor/cloud.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Cloud software for a business
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /pricing
 
@@ -929,7 +929,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/pricing.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Pricing
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /free-scoping-call
 
@@ -937,7 +937,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/free-scoping-call.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: A free scoping call
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /thank-you
 
@@ -945,7 +945,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/thank-you.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Thanks, we will call or email you
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /colorado
 
@@ -953,7 +953,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/colorado.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Colorado towns we serve
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /proof
 
@@ -961,7 +961,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/proof.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Work we can show
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /proof/colorado-hot-tub
 
@@ -969,7 +969,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/proof/colorado-hot-tub.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Colorado Hot Tub, one month of results
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /guides
 
@@ -977,7 +977,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 - Source file: static-site/rebuild/guides.html
 - Purpose: Phase 2 page. Wording approved (Approve ship87).
 - H1: Guides for businesses
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
 
 ## /sitemap.xml
 
@@ -1025,7 +1025,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - Book a Free Scoping Call → #scoping-call
   - Pick a Time on Calendly → https://calendly.com/hello-peaksignal/30min
   - Schedule on Calendly → https://calendly.com/hello-peaksignal/30min
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
   - Method: POST
   - Submit: Request Free Scoping Call
 - JSON-LD @types: Service, FAQPage
@@ -1058,7 +1058,7 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - Schedule a Free Scoping Call → #book-call
   - Pick a Time on Calendly → https://calendly.com/hello-peaksignal/30min
   - Book Directly on Calendly → https://calendly.com/hello-peaksignal/30min
-- Forms: https://formspree.io/f/mgobgrlr
+- Forms: /api/web-lead
   - Method: POST
   - Submit: Request Free Scoping Call
 - JSON-LD @types: Service

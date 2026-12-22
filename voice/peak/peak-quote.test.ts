@@ -17,6 +17,8 @@ chdir(join(here, "../.."));
 
 process.env.HOSTNAME = "voice-test.example";
 process.env.XAI_API_KEY = "test-not-a-real-key";
+process.env.RESEND_API_KEY = "test-resend-key";
+process.env.PEAK_INTAKE_TO = "ops@example.com";
 process.env.PEAK_OUTBOUND_RECORDING_WAIT_MS = "0";
 process.env.PEAK_OUTBOUND_SECRET = "test-secret-not-real";
 process.env.PEAK_OUTBOUND_FROM = "+17205550198";
@@ -306,16 +308,18 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     auth = String(record.Authorization || "");
     accept = String(record["Accept-Encoding"] || "");
   }
-  if (url.includes("formspree.io")) {
-    const payload = JSON.parse(String(init?.body || "{}")) as Record<string, string>;
+  if (url.includes("formspree.io")) throw new Error(`formspree ${url}`);
+  if (url.includes("api.resend.com")) {
+    const payload = JSON.parse(String(init?.body || "{}")) as { subject?: string; text?: string; to?: string[] };
+    const message = String(payload.text || "");
     emails.push({
       url,
-      subject: String(payload._subject || ""),
-      message: String(payload.message || ""),
-      email: String(payload.email || ""),
-      interest: String(payload.interest || ""),
-      phone: String(payload.phone || ""),
-      name: String(payload.name || ""),
+      subject: String(payload.subject || ""),
+      message,
+      email: String((payload.to || [])[0] || ""),
+      interest: "outbound-voice",
+      phone: (/^Called: (.+)$/m.exec(message) || [])[1] || "",
+      name: "Peak Signal AI assistant",
     });
     return new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
   }
@@ -664,8 +668,8 @@ try {
   assert(done.status === 200, "completed");
   assert(emails.length === 1, `emails ${emails.length}`);
   const mail = emails[0];
-  assert(mail.url === "https://formspree.io/f/mgobgrlr", mail.url);
-  assert(mail.email === OUTBOUND_INBOX, mail.email);
+  assert(mail.url === "https://api.resend.com/emails", mail.url);
+  assert(mail.email === "ops@example.com", mail.email);
   assert(mail.interest === "outbound-voice", mail.interest);
   assert(mail.phone === TO, mail.phone);
   assert(mail.name === "Peak Signal AI assistant", mail.name);

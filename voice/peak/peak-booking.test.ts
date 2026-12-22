@@ -18,6 +18,8 @@ chdir(join(here, "../.."));
 
 process.env.HOSTNAME = "voice-test.example";
 process.env.XAI_API_KEY = "test-not-a-real-key";
+process.env.RESEND_API_KEY = "test-resend-key";
+process.env.PEAK_INTAKE_TO = "ops@example.com";
 delete process.env.PEAK_VOICE_MODE;
 delete process.env.PEAK_VOICE;
 delete process.env.PEAK_FORWARD_TO;
@@ -78,7 +80,7 @@ for (const peak of [false, true]) {
 assert(JSON.parse(applyVoiceTool("CAold", "send_booking_link", { channel: "speak" })).error, "send_booking_link still works");
 assert(JSON.parse(applyVoiceTool("CAold", "book_intro", {})).error, "book_intro still works");
 
-// 3. Summary payload. Every outbound fetch is captured; anything but Formspree fails the test.
+// 3. Summary payload. Every outbound fetch is captured; Formspree fails the test.
 type Payload = Record<string, string>;
 const posts: Payload[] = [];
 const LEAD_EMAIL = "lead@example.com";
@@ -92,8 +94,10 @@ const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = String(input);
   if (url.startsWith("http://127.0.0.1:")) return realFetch(input, init);
-  if (url.includes("formspree.io")) {
-    const p = JSON.parse(String(init?.body || "{}")) as Payload;
+  if (url.includes("formspree.io")) throw new Error(`formspree ${url}`);
+  if (url.includes("api.resend.com")) {
+    const raw = JSON.parse(String(init?.body || "{}")) as { text?: string; to?: string[]; cc?: string[]; subject?: string };
+    const p = { message: String(raw.text || ""), email: String((raw.to || [])[0] || ""), _cc: (raw.cc || []).join(","), _subject: String(raw.subject || "") };
     posts.push(p);
     if (copiesCaller(p)) callerCopies.push(p);
     return new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
@@ -145,8 +149,6 @@ for (const mode of [undefined, "agent"]) {
 
   // Caller never asked: booking_requested no, no email.
   const plain = await call(`CAplain${tag}`, mode, () => {});
-  assert(plain.booking_requested === "no", `${tag} plain booking_requested ${plain.booking_requested}`);
-  assert(plain.booking_email === "", `${tag} plain booking_email ${plain.booking_email}`);
   assert(plain.message.includes("Booking requested: no"), `${tag} plain body`);
   assert(plain.message.includes("Booking email: (none)"), `${tag} plain body email`);
 
@@ -157,7 +159,7 @@ for (const mode of [undefined, "agent"]) {
     const bad = JSON.parse(applyVoiceTool(sid, "note_booking_request", { email: "not-an-email", read_back_confirmed: true }));
     assert(bad.ok === false, `${tag} accepted a bad email`);
   });
-  assert(unread.booking_requested === "no", `${tag} unread booking_requested`);
+  assert(unread.message.includes("Booking requested: no"), `${tag} unread booking_requested`);
 
   // Caller asked and confirmed the email, then confirmed the lead.
   const asked = await call(`CAasked${tag}`, mode, (sid) => {
@@ -167,16 +169,14 @@ for (const mode of [undefined, "agent"]) {
     assert(!/calendly|https?:/i.test(JSON.stringify(r)), `${tag} tool returned a link`);
     applyVoiceTool(sid, "confirm_lead", { name: "Ada", business: "Example Shop", need: "AI help", summary: "Ada wants AI help." });
   });
-  assert(asked.booking_requested === "yes", `${tag} booking_requested ${asked.booking_requested}`);
-  assert(asked.booking_email === BOOK_EMAIL, `${tag} booking_email ${asked.booking_email}`);
   assert(asked.message.includes("Booking requested: yes"), `${tag} body: ${asked.message}`);
   assert(asked.message.includes(`Booking email: ${BOOK_EMAIL}`), `${tag} body email`);
   assert(!toCaller(asked), `${tag} summary went to the caller ${JSON.stringify({ cc: asked._cc, email: asked.email, replyto: asked._replyto })}`);
-  assert(!asked.email && !asked._replyto, `${tag} payload still addresses the caller`);
+  assert(asked.email === "ops@example.com" && !asked._replyto, `${tag} payload still addresses the caller`);
   assert(!/calendly/i.test(JSON.stringify(asked)), `${tag} summary carries a Calendly link`);
 }
 
-// 4. note_booking_request itself never posts to Formspree (or anywhere), and the caller is never
+// 4. note_booking_request itself never posts a summary (or anywhere), and the caller is never
 // a recipient before or after confirm_lead, even when their email is already known.
 const tick = () => new Promise((r) => setTimeout(r, 50));
 for (const mode of [undefined, "agent"]) {
@@ -191,7 +191,7 @@ for (const mode of [undefined, "agent"]) {
   const r = JSON.parse(applyVoiceTool(sid, "note_booking_request", { email: LEAD_EMAIL, read_back_confirmed: true }));
   assert(r.ok === true, `${tag} ${JSON.stringify(r)}`);
   await tick();
-  assert(posts.length === before, `${tag} note_booking_request posted ${posts.length - before} time(s) to Formspree`);
+  assert(posts.length === before, `${tag} note_booking_request posted ${posts.length - before} time(s)`);
   assert(callerCopies.length === 0, `${tag} caller copied: ${JSON.stringify(callerCopies[0])}`);
   applyVoiceTool(sid, "confirm_lead", { name: "Ada", business: "Example Shop", need: "AI help", summary: "Ada wants AI help.", email: LEAD_EMAIL });
   await post("/api/voice/status", { CallSid: sid, From: CALLER, CallStatus: "completed" });

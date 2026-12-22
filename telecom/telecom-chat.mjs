@@ -138,8 +138,7 @@ export function readTelecomAsset(name) {
 }
 
 export function brianFormspreeUrl(env = process.env) {
-  const raw = String(env.PEAK_FORMSPREE || "").trim();
-  return raw || "https://formspree.io/f/mgobgrlr";
+  return String(env.PEAK_FORMSPREE || "").trim();
 }
 
 function catalogPath() {
@@ -337,9 +336,10 @@ export function createTelecomChat(options = {}) {
 
   async function rememberQuoteLead(body, record) {
     try {
-      await createWebNotionLead(quoteLeadFields(body, record), { env, fetch: fetchImpl });
+      return await createWebNotionLead(quoteLeadFields(body, record), { env, fetch: fetchImpl });
     } catch (err) {
       console.error("notion web lead failed", err?.name === "AbortError" || err?.name === "TimeoutError" ? "timeout" : "error");
+      return false;
     }
   }
 
@@ -379,6 +379,10 @@ export function createTelecomChat(options = {}) {
       return { ok: sent.ok, urls, channel: sent.channel };
     }
     const url = brianFormspreeUrl(env);
+    if (!url) {
+      console.log("telecom notify skipped — PEAK_FORMSPREE not set", record.id);
+      return { ok: false, urls: [], channel: "" };
+    }
     const payload = notifyPayload(record);
     const response = await fetchImpl(url, {
       method: "POST",
@@ -803,8 +807,8 @@ export function createTelecomChat(options = {}) {
     } catch (err) {
       console.error("telecom notice-only send failed", record.id, err?.message || err);
     }
-    if (!sent.ok) return { status: 503, body: { ok: false, error: "notify_failed", errors: [INTAKE_FIELDS.save] } };
-    await rememberQuoteLead(body, record);
+    const stored = await rememberQuoteLead(body, record);
+    if (!sent.ok && !stored) return { status: 503, body: { ok: false, error: "notify_failed", errors: [INTAKE_FIELDS.save] } };
     if (key) {
       noticeKeys.set(key, record.id);
       if (noticeKeys.size > 500) noticeKeys.delete(noticeKeys.keys().next().value);

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const FORM = "https://formspree.io/f/mgobgrlr";
+const FORM = "/api/web-lead";
 // Every data file is a town; a new town is covered by every test below.
 const towns = readdirSync(join(root, "scripts/town-pages/data"))
   .filter((n) => n.endsWith(".json"))
