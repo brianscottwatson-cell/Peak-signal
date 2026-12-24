@@ -48,7 +48,7 @@ Shared-file edits in flight. Cap 5.
 - 2026-12-24 ~10:00 AM MT: Referee soft-ping — prior CoS log (2026-12-24 ~9:07 AM) noted; Current State and Board unchanged.
 - 2026-12-24 ~9:07 AM MT: Test run complete — spine coherent, no drift detected.
 - 2026-12-24 ~8:17 AM MT: Referee soft-ping — prior CoS log (2026-12-24 ~7:24 AM) noted; Current State and Board unchanged.
-- 2026-12-24 ~7:24 AM MT: Referee soft-ping — prior CoS log (2026-12-24 ~7:24 AM) noted; Current State and Board unchanged.
+- 2026-12-24 ~7:24 AM MT: Referee soft-ping — prior CoS log (2026-12-23 ~6:00 PM) noted; Current State and Board unchanged.
 - 2026-12-23 ~6:00 PM MT: Referee soft-ping — prior CoS log (5:06) noted; Current State and Board unchanged.
 - 2026-12-23 ~5:06 PM MT: Test run complete — spine coherent, no drift detected.
 - 2026-12-23 ~5:00 PM MT: Referee soft-ping — prior CoS log (4:04) noted; Current State and Board unchanged.
