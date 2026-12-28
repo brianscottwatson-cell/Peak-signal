@@ -20,6 +20,15 @@
     // Guide title is the approved frontmatter title, which adds the "which fits" question the h1 leaves off.
     "static-site/guides/ucaas-vs-traditional-business-phone-line.html": "UCaaS vs. a traditional business phone line: which fits a small business? | Peak Signal",
 
+    // Homepage title names the Evergreen offer. The H1 stays the call-and-follow-up line.
+    "static-site/index.html": "AI Consultant & Web Design in Evergreen, CO | Peak Signal",
+
+    // Lander title names the automation offer. The H1 stays the voice-and-email heading.
+    "seo/landers/ai-agents-small-business-evergreen.html": "AI Automation for Small Businesses in Evergreen, CO | Peak Signal",
+
+    // Lander title names web design. The H1 stays the website-and-SEO heading.
+    "seo/landers/ai-websites-evergreen-co.html": "Web Design in Evergreen, CO | Peak Signal",
+
     // Short title. The H1 names both lanes and stays longer than 60 characters.
     "seo/landers/ai-automation-evergreen-colorado.html": "AI services in Evergreen, CO | Peak Signal",
 
