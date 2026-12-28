@@ -163,3 +163,55 @@ ${CSS}
 <p id="${prefix}-error" class="ps-lead-error" hidden role="alert">We could not send that. Try again.</p>
 </section>`;
 }
+
+/**
+ * Variant B quote form for /business-internet-quote?utm_content=qp-b-compare.
+ * Same endpoint, form_id, spam trap, and hidden attribution as the Control form.
+ * Move-in date is optional and posts as move_in_date.
+ */
+export function internetQuoteFormVariantB({ formId, page }) {
+  const id = token(formId, FORM_ID, "form id");
+  const path = token(page, PAGE, "page");
+  const prefix = `ps-lead-${id}-b`;
+  return `<section class="ps-lead" id="ps-lead-b" aria-label="Quote form">
+<style>
+${CSS}
+.ps-lead-note, .ps-lead-trust { margin: 0; font-size: 0.875rem; line-height: 1.4; color: #d4d4d8; }
+.ps-lead-trust { color: #a1a1aa; }
+</style>
+<form id="${prefix}" class="ps-lead-form" action="${FORM_ACTION}" method="POST" data-ps-lead="ajax" data-ps-form-id="${id}">
+<input type="hidden" name="_subject" value="Peak Signal — internet quote from ${path}">
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<input type="hidden" name="form_id" value="${id}">
+<input type="hidden" name="page" value="${path}">
+<input type="hidden" name="town" value="">
+<input type="hidden" name="utm_source" value="">
+<input type="hidden" name="utm_medium" value="">
+<input type="hidden" name="utm_campaign" value="">
+<input type="hidden" name="utm_content" value="">
+<input type="hidden" name="utm_term" value="">
+<input type="hidden" name="gclid" value="">
+<input type="hidden" name="fbclid" value="">
+<input type="hidden" name="landing_page" value="">
+<input type="hidden" name="referrer" value="">
+<div>
+<label for="${prefix}-address">New business address</label>
+<input id="${prefix}-address" type="text" name="business_address" required autocomplete="street-address" maxlength="300" placeholder="Street, suite, city, ZIP">
+</div>
+<div>
+<label for="${prefix}-email">Work email</label>
+<input id="${prefix}-email" type="email" name="email" required autocomplete="email" maxlength="120" inputmode="email">
+</div>
+<div>
+<label for="${prefix}-move-in">Move-in date (optional)</label>
+<input id="${prefix}-move-in" type="date" name="move_in_date" autocomplete="off">
+</div>
+<p id="${prefix}-invalid" class="ps-lead-invalid" hidden role="alert"></p>
+<button type="submit">Email me my quote</button>
+<p class="ps-lead-note">We'll email a quick quote for that address. No obligation.</p>
+<p class="ps-lead-trust">Based in Evergreen, Colorado. We quote business internet for businesses across Colorado.</p>
+</form>
+<p id="${prefix}-success" class="ps-lead-success" hidden role="status" tabindex="-1">Thanks. Peak Signal has your request.</p>
+<p id="${prefix}-error" class="ps-lead-error" hidden role="alert">We could not send that. Try again.</p>
+</section>`;
+}

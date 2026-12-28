@@ -319,6 +319,7 @@ function prepareFields(form) {
     ["message", 2000],
     ["help_with", 80],
     ["business_address", 300],
+    ["move_in_date", 80],
   ]) {
     const input = named(form, name);
     if (input && input.type !== "checkbox") input.value = clip(input.value, max);
@@ -339,7 +340,7 @@ function townOf(form, win) {
 const RECORD_FIELDS = [
   "_subject", "_gotcha", "form_id", "page", "town", "source",
   ...TRACK_KEYS,
-  "name", "business_name", "business", "business_address", "email", "phone", "website",
+  "name", "business_name", "business", "business_address", "move_in_date", "email", "phone", "website",
   "help_with", "help", "message", "problem", "interest", "notes", "consent",
   "timeline", "team_size", "sms_consent",
 ];

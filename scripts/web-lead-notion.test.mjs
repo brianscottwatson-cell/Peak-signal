@@ -173,6 +173,56 @@ test("an internet quote without a name or phone still saves the address", async 
   assert.equal(propText(props, "Referrer"), "https://www.google.com/");
 });
 
+test("an internet quote stores move-in date and utm_content on the Peak Leads summary", async () => {
+  const hits = [];
+  const saved = await createWebNotionLead({
+    form_id: "business-internet-quote",
+    page: "/business-internet-quote",
+    email: "ada@north.example",
+    business_address: "1801 California Street, Denver, CO 80202",
+    move_in_date: "2027-03-15",
+    utm_source: "meta",
+    utm_medium: "paid_social",
+    utm_campaign: "cre_internet_quote_co",
+    utm_content: "qp-b-compare",
+    landing_page: "/business-internet-quote",
+  }, {
+    env: ENV,
+    fetch: async (_url, init) => {
+      hits.push(JSON.parse(String(init.body)));
+      return new Response(JSON.stringify({ id: "page-quote-b" }), { status: 200 });
+    },
+  });
+  assert.equal(saved, true);
+  const props = hits[0].properties;
+  assert.equal(propText(props, "UTM content"), "qp-b-compare");
+  assert.match(propText(props, "Summary"), /Move-in date: 2027-03-15/);
+  assert.match(propText(props, "Summary"), /Service address: 1801 California Street, Denver, CO 80202/);
+  assert.equal(propText(props, "Need"), "Business internet quote");
+});
+
+test("a control quote without a move-in date still saves, and qp-control is stored", async () => {
+  const hits = [];
+  const saved = await createWebNotionLead({
+    form_id: "business-internet-quote",
+    page: "/business-internet-quote",
+    email: "ada@north.example",
+    business_address: "1801 California Street, Denver, CO 80202",
+    utm_content: "qp-control",
+  }, {
+    env: ENV,
+    fetch: async (_url, init) => {
+      hits.push(JSON.parse(String(init.body)));
+      return new Response(JSON.stringify({ id: "page-quote-control" }), { status: 200 });
+    },
+  });
+  assert.equal(saved, true);
+  const props = hits[0].properties;
+  assert.equal(propText(props, "UTM content"), "qp-control");
+  assert.doesNotMatch(propText(props, "Summary"), /Move-in date:/);
+  assert.match(propText(props, "Summary"), /Service address: 1801 California Street, Denver, CO 80202/);
+});
+
 test("an internet quote missing the address or email is not sent, and a named lead still is", async () => {
   const hits = [];
   const fetch = async (_url, init) => {
