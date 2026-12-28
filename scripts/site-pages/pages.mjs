@@ -124,7 +124,9 @@ const homeMain = `
     </section>
     <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800">
       ${h2("", "Businesses across Colorado")}
-      <div class="flex flex-wrap gap-3">${townLinks}</div>
+      <div class="flex flex-wrap gap-3">${townLinks}
+          <a href="/ai-agents-small-business-evergreen" class="px-4 py-2 rounded-xl border border-zinc-700 text-zinc-200 hover:text-white">AI automation and voice agents in Evergreen, CO</a>
+          <a href="/ai-websites-evergreen-co" class="px-4 py-2 rounded-xl border border-zinc-700 text-zinc-200 hover:text-white">Web design and local SEO in Evergreen, CO</a></div>
       <p class="text-zinc-300 mt-4"><a href="/colorado" class="underline text-zinc-100">All seven towns</a></p>
     </section>
     <section class="max-w-screen-xl mx-auto px-4 sm:px-6 py-16 border-t border-zinc-800">
@@ -189,7 +191,8 @@ add({
   path: "/",
   file: "static-site/index.html",
   h1: "Every call answered. Every lead followed up.",
-  description: "Peak Signal helps Colorado businesses with a voice agent, follow-up, websites, and advice on business internet, phone, and cloud. The scoping call is free.",
+  title: "AI Consultant & Web Design in Evergreen, CO | Peak Signal",
+  description: "Peak Signal helps Evergreen and Colorado small businesses with AI consulting, websites, voice agents, follow-up, and business internet. Free scoping call.",
   main: homeMain,
   faqs: homeFaqs,
   crumbs: [{ name: "Home", item: "https://getpeaksignal.com/" }],

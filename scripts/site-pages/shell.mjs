@@ -188,6 +188,21 @@ export function businessLd({ path, description, serviceName, serviceType, areaSe
     email: "hello.peaksignal@gmail.com",
     description,
     areaServed,
+    ...(path === "/"
+      ? {
+          sameAs: [
+            "https://share.google/tvRWiu740mnfh2UmQ",
+            "https://clutch.co/profile/peak-signal",
+          ],
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Evergreen",
+            addressRegion: "CO",
+            addressCountry: "US",
+          },
+          openingHours: "Mo-Fr 09:00-17:00",
+        }
+      : {}),
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+1-970-660-5088",
@@ -286,6 +301,7 @@ export function ctaBand() {
 export function renderPage({
   path,
   h1,
+  title: customTitle,
   description,
   main,
   faqs,
@@ -297,7 +313,7 @@ export function renderPage({
   serviceType,
   areaServed,
 }) {
-  const title = `${h1} | Peak Signal`;
+  const title = customTitle || `${h1} | Peak Signal`;
   const canonical = `${SITE}${path === "/" ? "/" : path}`;
   const blocks = [
     businessLd({ path: path === "/" ? "/" : path, description, serviceName: serviceName || h1, serviceType, areaServed }),

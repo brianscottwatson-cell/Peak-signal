@@ -25,6 +25,8 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
   - coloradohottubllc.com → https://coloradohottubllc.com/
   - AI Deployments → /ai-deployments
   - privacy policy → /privacy
+  - AI automation and voice agents in Evergreen, CO → /ai-agents-small-business-evergreen
+  - Web design and local SEO in Evergreen, CO → /ai-websites-evergreen-co
 - Forms: /api/web-lead
   - Method: POST
   - Submit: Send

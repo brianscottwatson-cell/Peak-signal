@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -285,4 +285,81 @@ test("a sitemap URL that does not map to a file fails", () => {
 test("committed town pages match the shared town template and data", () => {
   const res = spawnSync(process.execPath, [join(scriptsDir, "town-pages", "build.mjs"), "--check"], { encoding: "utf8" });
   assert.equal(res.status, 0, res.stderr + res.stdout);
+});
+
+const repoRoot = join(scriptsDir, "..");
+
+function pageHtml(rel) {
+  return readFileSync(join(repoRoot, rel), "utf8");
+}
+
+function jsonLdBlocks(html) {
+  return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
+}
+
+function metaContent(html, attr, name) {
+  const re = new RegExp(`<meta\\s+${attr}="${name}"\\s+content="([^"]*)"`, "i");
+  const match = re.exec(html);
+  return match ? match[1] : null;
+}
+
+test("homepage, Evergreen agents, and Evergreen websites publish the approved titles and descriptions", () => {
+  const pages = [
+    {
+      file: "static-site/index.html",
+      title: "AI Consultant &amp; Web Design in Evergreen, CO | Peak Signal",
+      description: "Peak Signal helps Evergreen and Colorado small businesses with AI consulting, websites, voice agents, follow-up, and business internet. Free scoping call.",
+    },
+    {
+      file: "seo/landers/ai-agents-small-business-evergreen.html",
+      title: "AI Automation for Small Businesses in Evergreen, CO | Peak Signal",
+      description: "Hands-on AI automation, voice agents, and email follow-up for small businesses in Evergreen, CO and across Colorado. Start with a free scoping call.",
+    },
+    {
+      file: "seo/landers/ai-websites-evergreen-co.html",
+      title: "Web Design in Evergreen, CO | Peak Signal",
+      description: "Web design and local SEO for Evergreen, CO and Colorado small businesses. Fast updates, clear structure, and ongoing search optimization. Free scoping call.",
+    },
+  ];
+
+  for (const page of pages) {
+    const html = pageHtml(page.file);
+    assert.match(html, new RegExp(`<title>${page.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</title>`), page.file);
+    assert.equal(metaContent(html, "name", "description"), page.description, page.file);
+    assert.equal(metaContent(html, "property", "og:title"), page.title, page.file);
+    assert.equal(metaContent(html, "property", "og:description"), page.description, page.file);
+    assert.equal(metaContent(html, "name", "twitter:title"), page.title, page.file);
+    assert.equal(metaContent(html, "name", "twitter:description"), page.description, page.file);
+  }
+});
+
+test("homepage Businesses across Colorado section links to the Evergreen agents and websites pages", () => {
+  const html = pageHtml("static-site/index.html");
+  const start = html.indexOf("Businesses across Colorado");
+  const end = html.indexOf("</section>", start);
+  assert.ok(start >= 0 && end > start, "homepage is missing the Businesses across Colorado section");
+  const section = html.slice(start, end);
+  assert.match(section, /<a href="\/ai-automation-evergreen-colorado"[^>]*>Evergreen<\/a>/);
+  assert.match(section, /<a href="\/ai-agents-small-business-evergreen"[^>]*>AI automation and voice agents in Evergreen, CO<\/a>/);
+  assert.match(section, /<a href="\/ai-websites-evergreen-co"[^>]*>Web design and local SEO in Evergreen, CO<\/a>/);
+});
+
+test("homepage business JSON-LD lists sameAs, a locality-only address, and weekday hours", () => {
+  const html = pageHtml("static-site/index.html");
+  const business = jsonLdBlocks(html).find((block) => block["@id"] === "https://getpeaksignal.com/#business" && block.name === "Peak Signal");
+  assert.ok(business, "homepage is missing the Peak Signal business JSON-LD");
+  assert.deepEqual(business.sameAs, [
+    "https://share.google/tvRWiu740mnfh2UmQ",
+    "https://clutch.co/profile/peak-signal",
+  ]);
+  assert.deepEqual(business.address, {
+    "@type": "PostalAddress",
+    addressLocality: "Evergreen",
+    addressRegion: "CO",
+    addressCountry: "US",
+  });
+  assert.equal(business.openingHours, "Mo-Fr 09:00-17:00");
+  assert.equal(Object.hasOwn(business.address, "streetAddress"), false);
+  assert.equal(Object.hasOwn(business.address, "postalCode"), false);
+  assert.doesNotMatch(html, /"streetAddress"|"postalCode"/);
 });
