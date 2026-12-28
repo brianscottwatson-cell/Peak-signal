@@ -1,4 +1,12 @@
-import { internetQuoteForm, leadFormSection } from "../lead-form.mjs";
+import { internetQuoteForm, internetQuoteFormVariantB, leadFormSection } from "../lead-form.mjs";
+import {
+  CONTROL_H1,
+  CONTROL_SUBHEAD,
+  VARIANT_B_LOGO_CAPTION,
+  VARIANT_B_SUBHEAD,
+  quoteVariantHead,
+  quoteVariantH1Script,
+} from "../quote-variant.mjs";
 import { ADVISOR_PAY_FAQ, SHARED_FAQ } from "./shared-faq.mjs";
 import { crumbNav, ctaBand, esc, faqHtml } from "./shell.mjs";
 
@@ -849,8 +857,9 @@ function quoteLogoStrip() {
   const items = QUOTE_LOGOS.map(([file, alt, width, height]) =>
     `<li><img src="/assets/logos/${file}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async"></li>`,
   ).join("\n        ");
-  return `<section class="max-w-screen-xl mx-auto px-4 sm:px-6 pb-10" aria-labelledby="providers-heading">
-      <h2 id="providers-heading" class="text-sm font-medium text-zinc-400 mb-4">Business internet providers</h2>
+  return `<section class="ps-quote-logos max-w-screen-xl mx-auto px-4 sm:px-6 pb-10" aria-labelledby="providers-heading" aria-label="Business internet providers">
+      <h2 id="providers-heading" class="ps-quote-control-only text-sm font-medium text-zinc-400 mb-4">Business internet providers</h2>
+      <p class="ps-quote-b-only text-sm font-medium text-zinc-400 mb-4">${VARIANT_B_LOGO_CAPTION}</p>
       <ul class="ps-logos">
         ${items}
       </ul>
@@ -874,7 +883,7 @@ const quoteFaqs = [
 add({
   path: "/business-internet-quote",
   file: "static-site/rebuild/business-internet-quote.html",
-  h1: "Get a Business Internet Quote",
+  h1: CONTROL_H1,
   description: "Send a business address and an email. Peak Signal emails a business internet quote for that address.",
   formId: null,
   serviceName: "Business internet quote",
@@ -885,19 +894,27 @@ add({
     { name: "Home", href: "/", item: "https://getpeaksignal.com/" },
     { name: "Business internet quote", item: "https://getpeaksignal.com/business-internet-quote" },
   ],
+  headExtra: quoteVariantHead(),
   main: `
-    <section class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 pb-12">
-      <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter leading-tight max-w-3xl">Get a Business Internet Quote</h1>
-      <p class="max-w-2xl text-lg text-zinc-300 mt-6">Enter the business address and an email. We email a quote for business internet at that address. The price depends on the address.</p>
+    <section class="ps-quote-hero max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 pb-12">
+      <h1 id="quote-h1" class="font-display text-4xl sm:text-5xl font-semibold tracking-tighter leading-tight max-w-3xl">${CONTROL_H1}</h1>
+      ${quoteVariantH1Script()}
+      <p class="ps-quote-control-only max-w-2xl text-lg text-zinc-300 mt-6">${CONTROL_SUBHEAD}</p>
+      <p class="ps-quote-b-only max-w-2xl text-lg text-zinc-300 mt-6">${VARIANT_B_SUBHEAD}</p>
     </section>
     ${quoteLogoStrip()}
-    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 py-4">
+    <div class="ps-quote-crumb max-w-screen-xl mx-auto px-4 sm:px-6 py-4">
       ${crumbNav([{ name: "Home", href: "/" }, { name: "Business internet quote" }])}
     </div>
-    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 pb-16" id="request">
+    <div class="ps-quote-form max-w-screen-xl mx-auto px-4 sm:px-6 pt-10 pb-16" id="request">
+      <div class="ps-quote-control-only">
       ${internetQuoteForm({ formId: "business-internet-quote", page: "/business-internet-quote" })}
+      </div>
+      <div class="ps-quote-b-only">
+      ${internetQuoteFormVariantB({ formId: "business-internet-quote", page: "/business-internet-quote" })}
+      </div>
     </div>
-    ${section("", "Questions", faqs(quoteFaqs))}
+    ${section("", "Questions", faqs(quoteFaqs), "ps-quote-faq")}
   `,
 });
 

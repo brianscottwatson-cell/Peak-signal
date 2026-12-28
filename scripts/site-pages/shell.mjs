@@ -312,6 +312,7 @@ export function renderPage({
   serviceName,
   serviceType,
   areaServed,
+  headExtra = "",
 }) {
   const title = customTitle || `${h1} | Peak Signal`;
   const canonical = `${SITE}${path === "/" ? "/" : path}`;
@@ -356,7 +357,7 @@ export function renderPage({
     ${NAV_CSS}
   </style>
   <noscript><style>@media (max-width:767px){#ps-mobile-nav[hidden]{display:block !important}}</style></noscript>
-  ${GTAG}
+  ${headExtra ? `${headExtra}\n  ` : ""}${GTAG}
   <link rel="icon" href="/images/peak-signal-logo.svg" type="image/svg+xml" />
 ${blocks.map(jsonLd).join("\n")}
 </head>

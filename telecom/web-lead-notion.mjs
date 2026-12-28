@@ -103,6 +103,7 @@ export function normalizeLead(fields) {
   if (!need && formId === "business-internet-quote") need = "Business internet quote";
   const note = clip(src.message || src.notes || src.problem || src.help, 1800);
   const address = serviceAddress(src);
+  const moveInDate = clip(src.move_in_date, 80);
   const attribution = {};
   for (const [key] of ATTRIBUTION_PROPERTIES) {
     attribution[key] = clip(src[key], ATTR_LIMIT[key] || 200);
@@ -116,6 +117,7 @@ export function normalizeLead(fields) {
     need,
     note,
     address,
+    moveInDate,
     formId,
     page: clip(src.page, 200),
     town: clip(src.town, 80),
@@ -136,6 +138,7 @@ function summaryText(lead, includeAttribution) {
   if (lead.page) lines.push(`Page: ${lead.page}`);
   if (lead.town) lines.push(`Town: ${lead.town}`);
   if (lead.address) lines.push(`Service address: ${lead.address}`);
+  if (lead.moveInDate) lines.push(`Move-in date: ${lead.moveInDate}`);
   if (lead.note) lines.push(lead.note);
   if (includeAttribution) lines.push(...attributionLines(lead));
   return clip(lines.join("\n"), TEXT_LIMIT);

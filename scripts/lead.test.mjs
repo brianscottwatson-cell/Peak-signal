@@ -602,11 +602,13 @@ test("the internet quote form posts address and email, not a name or phone", asy
   assert.ok(page.includes(formHtml), "quote form drifted");
   assert.match(page, /<h1[^>]*>Get a Business Internet Quote<\/h1>/);
   assert.match(page, /<meta name="robots" content="index, follow">/);
-  const inputs = [...page.matchAll(/<input\b[^>]*>/g)].map((match) => match[0]);
+  const controlForm = page.slice(page.indexOf('id="ps-lead-business-internet-quote"'), page.indexOf("</form>", page.indexOf('id="ps-lead-business-internet-quote"')));
+  const inputs = [...controlForm.matchAll(/<input\b[^>]*>/g)].map((match) => match[0]);
   const visible = inputs.filter((tag) => !/type="hidden"/.test(tag) && !/name="_gotcha"/.test(tag));
   assert.deepEqual(visible.map((tag) => /name="([^"]+)"/.exec(tag)[1]), ["business_address", "email"]);
-  assert.equal((page.match(/<button type="submit">/g) || []).length, 1);
-  assert.doesNotMatch(page, /name="(name|phone|business_name|help_with|consent)"/);
+  assert.equal((controlForm.match(/<button type="submit">/g) || []).length, 1);
+  assert.match(controlForm, /<button type="submit">Get quote<\/button>/);
+  assert.doesNotMatch(controlForm, /name="(name|phone|business_name|help_with|consent|move_in_date)"/);
 
   const search = "?utm_source=google&utm_medium=cpc&utm_campaign=cre_internet_quote_co&utm_content=ag_ad&utm_term=business%20internet%20quote&gclid=GCLID123&fbclid=FB123";
   const { doc, win } = mount({
