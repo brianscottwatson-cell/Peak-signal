@@ -176,6 +176,13 @@ export function faqLd(items) {
   };
 }
 
+export const BUSINESS_ADDRESS = Object.freeze({
+  "@type": "PostalAddress",
+  addressLocality: "Evergreen",
+  addressRegion: "CO",
+  addressCountry: "US",
+});
+
 export function businessLd({ path, description, serviceName, serviceType, areaServed }) {
   const url = `${SITE}${path === "/" ? "/" : path}`;
   return {
@@ -186,6 +193,8 @@ export function businessLd({ path, description, serviceName, serviceType, areaSe
     url: `${SITE}/`,
     telephone: "+1-970-660-5088",
     email: "hello.peaksignal@gmail.com",
+    logo: `${SITE}/images/peak-signal-logo.svg`,
+    address: { ...BUSINESS_ADDRESS },
     description,
     areaServed,
     contactPoint: {
@@ -296,6 +305,7 @@ export function renderPage({
   serviceName,
   serviceType,
   areaServed,
+  robots = "index, follow",
 }) {
   const title = `${h1} | Peak Signal`;
   const canonical = `${SITE}${path === "/" ? "/" : path}`;
@@ -316,7 +326,7 @@ export function renderPage({
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="${esc(robots)}">
   <link rel="canonical" href="${canonical}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(title)}">

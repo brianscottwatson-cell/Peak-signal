@@ -68,7 +68,7 @@ Agent notes as markdown: https://getpeaksignal.com/agents.md
 - [Peak Signal • Modernize your business](https://getpeaksignal.com/)
 - [About Peak Signal • Evergreen, Colorado](https://getpeaksignal.com/about)
 - [Book a call • Peak Signal](https://getpeaksignal.com/contact)
-- [AI Deployments | Forward Deployed Engineer for Your Business | Peak Signal](https://getpeaksignal.com/ai-deployments)
+- [AI Deployments | Forward Deployed Engineer for Your Business | Peak Signal](https://getpeaksignal.com/ai-services/enterprise)
 - [What does an AI deployment look like for a small or mid-size business? | Peak Signal](https://getpeaksignal.com/guides/what-an-ai-deployment-looks-like)
 - [Telecom & Connectivity | Peak Signal](https://getpeaksignal.com/telecom)
 - [Business internet options for rural and mountain Colorado | Peak Signal](https://getpeaksignal.com/guides/rural-mountain-business-internet-colorado)

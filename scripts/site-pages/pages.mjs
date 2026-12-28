@@ -1,6 +1,6 @@
 import { internetQuoteForm, leadFormSection } from "../lead-form.mjs";
 import { ADVISOR_PAY_FAQ, SHARED_FAQ } from "./shared-faq.mjs";
-import { crumbNav, ctaBand, esc, faqHtml } from "./shell.mjs";
+import { BUSINESS_ADDRESS, crumbNav, ctaBand, esc, faqHtml } from "./shell.mjs";
 
 const CO = ["Colorado", "Evergreen, CO", "the Colorado foothills", "the I-70 mountain towns", "the Western Slope"];
 const TOWNS = [
@@ -668,6 +668,7 @@ add({
 add({
   path: "/thank-you",
   file: "static-site/rebuild/thank-you.html",
+  robots: "noindex, follow",
   h1: "Thanks, we will call or email you",
   description: "Peak Signal has the request. We will call or email. You can also call 970-660-5088 or pick a time.",
   formId: "thank-you",
@@ -739,8 +740,8 @@ add({
     "@type": "Article",
     headline: "Colorado Hot Tub, one month of results",
     datePublished: "2026-12-09",
-    author: { "@type": "Organization", name: "Peak Signal", url: "https://getpeaksignal.com/" },
-    publisher: { "@type": "Organization", name: "Peak Signal", url: "https://getpeaksignal.com/" },
+    author: { "@type": "Organization", "@id": "https://getpeaksignal.com/#business", name: "Peak Signal", url: "https://getpeaksignal.com/", logo: "https://getpeaksignal.com/images/peak-signal-logo.svg", address: { ...BUSINESS_ADDRESS } },
+    publisher: { "@type": "Organization", "@id": "https://getpeaksignal.com/#business", name: "Peak Signal", url: "https://getpeaksignal.com/", logo: "https://getpeaksignal.com/images/peak-signal-logo.svg", address: { ...BUSINESS_ADDRESS } },
     description: "Calls +633% and website visits +272% for Colorado Hot Tub, August 2026 compared with July 2026.",
     mainEntityOfPage: "https://getpeaksignal.com/proof/colorado-hot-tub",
   }],

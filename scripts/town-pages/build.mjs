@@ -107,6 +107,13 @@ const jsonld = (obj) => `  <script type="application/ld+json">\n${JSON.stringify
 
 function enrichBusiness(t, url, service) {
   const business = { ...t.jsonld.business };
+  business.logo = "https://getpeaksignal.com/images/peak-signal-logo.svg";
+  business.address = {
+    "@type": "PostalAddress",
+    addressLocality: "Evergreen",
+    addressRegion: "CO",
+    addressCountry: "US",
+  };
   const svc = { ...service, "@id": `${url}#service`, url };
   business.contactPoint = {
     "@type": "ContactPoint",

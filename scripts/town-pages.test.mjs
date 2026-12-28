@@ -165,7 +165,7 @@ test("llms agent section lists the towns and omits /grok", () => {
   assert.match(agents, /## Key pages/);
   assert.match(agents, /\*\*AI deployments for teams:\*\*/);
   assert.doesNotMatch(agents, /Grok setup/);
-  assert.match(agents, /https:\/\/getpeaksignal.com\/ai-deployments/);
+  assert.match(agents, /https:\/\/getpeaksignal.com\/ai-services\/enterprise/);
   assert.match(agents, /https:\/\/getpeaksignal.com\/telecom/);
   assert.doesNotMatch(agents, /getpeaksignal.com\/grok/);
   const about = markdownSection(agents, "About the owner");

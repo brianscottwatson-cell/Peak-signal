@@ -6,7 +6,7 @@ Peak Signal is an AI services company and reseller in Evergreen, Colorado, servi
 
 - **AI consulting and implementation:** AI set up inside the tools a business already uses (email, drive, CRM, phone), including an AI voice agent that answers when the owner can't, an inbox assistant that drafts replies for approval, quoting help, and ongoing monthly support. The owner approves what goes out under their name.
 - **Websites and local search:** site builds, search, and Google Business Profile tuning.
-- **AI deployments for teams:** a forward deployed engineer works remotely with your team and sets up an AI operating system as the backbone of your business. https://getpeaksignal.com/ai-deployments
+- **AI deployments for teams:** a forward deployed engineer works remotely with your team and sets up an AI operating system as the backbone of your business. https://getpeaksignal.com/ai-services/enterprise
 - **Business telecom, internet, voice, and cloud sourcing:** business phone, UCaaS, and connectivity, sourced for you, then kept running. https://getpeaksignal.com/telecom
 - **Public lanes:** AI services at https://getpeaksignal.com/ai-services and technology advice at https://getpeaksignal.com/technology-advisor. Pricing is at https://getpeaksignal.com/pricing. The old AI deployments address redirects to https://getpeaksignal.com/ai-services/enterprise.
 
@@ -34,7 +34,7 @@ At Pax8 since May 2022, he is Director of Platform Business, AI Adoption & Opera
 - [Peak Signal • Modernize your business](https://getpeaksignal.com/)
 - [About Peak Signal • Evergreen, Colorado](https://getpeaksignal.com/about)
 - [Book a call • Peak Signal](https://getpeaksignal.com/contact)
-- [AI Deployments | Forward Deployed Engineer for Your Business | Peak Signal](https://getpeaksignal.com/ai-deployments)
+- [AI Deployments | Forward Deployed Engineer for Your Business | Peak Signal](https://getpeaksignal.com/ai-services/enterprise)
 - [What does an AI deployment look like for a small or mid-size business? | Peak Signal](https://getpeaksignal.com/guides/what-an-ai-deployment-looks-like)
 - [Telecom & Connectivity | Peak Signal](https://getpeaksignal.com/telecom)
 - [Business internet options for rural and mountain Colorado | Peak Signal](https://getpeaksignal.com/guides/rural-mountain-business-internet-colorado)
