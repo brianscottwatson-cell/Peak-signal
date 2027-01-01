@@ -15,6 +15,10 @@ export const TRACK_KEYS = [...ATTR_KEYS, ...CONTEXT_KEYS];
 export const WEB_LEAD_URL = "/api/web-lead";
 const STORE = "ps_attr";
 const ATTR_LIMIT = { gclid: 500, fbclid: 500, referrer: 500 };
+const QUOTE_PAGE = "/business-internet-quote";
+const QUOTE_VARIANT_CONTENT = new Set(["qp-b-compare", "qp-c-compare"]);
+const QUOTE_C_BUTTON = "Email me a quick quote";
+const QUOTE_C_SENDING = "Sending…";
 
 export const MESSAGES = {
   name: "Enter your name.",
@@ -129,6 +133,33 @@ export function readAttribution(search, storedJson, context) {
   const saved = { _touch: "1" };
   for (const key of TRACK_KEYS) if (values[key]) saved[key] = values[key];
   return { values, changed: changed || !touched, json: JSON.stringify(saved) };
+}
+
+/**
+ * On /business-internet-quote the page shown is keyed by the current URL.
+ * A utm_content already stored in the tab must not hide that variant.
+ * Other attribution keys stay first-touch.
+ */
+export function shownQuoteUtmContent(pathname, search, storedContent) {
+  if (pagePath(pathname) !== QUOTE_PAGE) return storedContent || "";
+  const params = new URLSearchParams(String(search || "").replace(/^\?/, ""));
+  const incoming = clipAttr("utm_content", params.get("utm_content") || "");
+  if (incoming) return incoming;
+  const kept = String(storedContent || "");
+  if (QUOTE_VARIANT_CONTENT.has(kept)) return "";
+  return kept;
+}
+
+function applyShownQuoteContent(win, values) {
+  const next = { ...values };
+  const shown = shownQuoteUtmContent(
+    win.location && win.location.pathname,
+    win.location && win.location.search,
+    next.utm_content || "",
+  );
+  if (shown) next.utm_content = shown;
+  else delete next.utm_content;
+  return next;
 }
 
 export function calendlyScheduled(origin, data) {
@@ -258,7 +289,7 @@ function loadAttribution(win) {
       /* the hidden fields still get this page's URL params */
     }
   }
-  return attr.values;
+  return applyShownQuoteContent(win, attr.values);
 }
 
 function ensureHidden(doc, form) {
@@ -281,7 +312,12 @@ function fillHidden(form, win, values) {
   if (town && !String(town.value || "").trim()) town.value = townFromPath(path);
   for (const key of TRACK_KEYS) {
     const input = named(form, key);
-    if (input && !String(input.value || "").trim() && values[key]) input.value = values[key];
+    if (!input) continue;
+    if (key === "utm_content" && pagePath(win.location && win.location.pathname) === QUOTE_PAGE) {
+      input.value = values[key] || "";
+      continue;
+    }
+    if (!String(input.value || "").trim() && values[key]) input.value = values[key];
   }
 }
 
@@ -306,6 +342,79 @@ function show(el, on) {
     if (on) el.removeAttribute("hidden");
     else el.setAttribute("hidden", "");
   }
+}
+
+function isQuoteCForm(form) {
+  return Boolean(form && form.getAttribute && form.getAttribute("data-ps-quote-variant") === "c");
+}
+
+function setFieldState(field, errorEl, invalid) {
+  if (!field) return;
+  if (invalid) {
+    if (field.setAttribute) {
+      field.setAttribute("aria-invalid", "true");
+      if (errorEl && errorEl.id) field.setAttribute("aria-describedby", errorEl.id);
+    }
+  } else if (field.removeAttribute) {
+    field.removeAttribute("aria-invalid");
+    field.removeAttribute("aria-describedby");
+  }
+  show(errorEl, invalid);
+}
+
+function quoteCFieldErrors(form) {
+  const address = named(form, "business_address");
+  const email = named(form, "email");
+  const addressBad = !clip(address && address.value, 300);
+  const emailBad = !validEmail(clip(email && email.value, 120));
+  return { address, email, addressBad, emailBad };
+}
+
+function handleQuoteCSubmit(doc, form, win, event) {
+  event.preventDefault();
+  const trap = named(form, "_gotcha");
+  const success = doc.getElementById(`${form.id}-success`);
+  const failed = doc.getElementById(`${form.id}-error`);
+  if (trap && String(trap.value || "").trim()) {
+    show(form, false);
+    show(success, true);
+    return;
+  }
+  const addressError = doc.getElementById(`${form.id}-address-error`);
+  const emailError = doc.getElementById(`${form.id}-email-error`);
+  const { address, email, addressBad, emailBad } = quoteCFieldErrors(form);
+  setFieldState(address, addressError, addressBad);
+  setFieldState(email, emailError, emailBad);
+  if (addressBad || emailBad) {
+    show(failed, false);
+    const first = addressBad ? address : email;
+    if (first && first.focus) first.focus();
+    return;
+  }
+  show(failed, false);
+  const button = form.querySelector ? form.querySelector('[type="submit"]') : null;
+  if (button) {
+    button.disabled = true;
+    button.textContent = QUOTE_C_SENDING;
+  }
+  const id = formIdOf(form);
+  const town = townOf(form, win);
+  const record = leadRecord(doc, form, win);
+  postWebLead(win, record)
+    .then((ok) => {
+      if (!ok) throw new Error("form");
+      send(win, doc, "generate_lead", { form_id: id, town });
+      show(form, false);
+      show(success, true);
+      if (success && success.focus) success.focus();
+    })
+    .catch(() => {
+      show(failed, true);
+      if (button) {
+        button.disabled = false;
+        button.textContent = QUOTE_C_BUTTON;
+      }
+    });
 }
 
 function prepareFields(form) {
@@ -475,7 +584,7 @@ export function install(doc, win) {
     const form = event.target;
     if (!form || !form.getAttribute || form.getAttribute("data-ps-lead") == null) return;
     const mode = form.getAttribute("data-ps-lead");
-    fillHidden(form, win, attribution);
+    fillHidden(form, win, loadAttribution(win));
     prepareFields(form);
     const trap = named(form, "_gotcha");
     if (trap && String(trap.value || "").trim()) {
@@ -495,6 +604,10 @@ export function install(doc, win) {
       return;
     }
     event.preventDefault();
+    if (isQuoteCForm(form)) {
+      handleQuoteCSubmit(doc, form, win, event);
+      return;
+    }
     const invalid = doc.getElementById(`${form.id}-invalid`);
     const failed = doc.getElementById(`${form.id}-error`);
     const success = doc.getElementById(`${form.id}-success`);

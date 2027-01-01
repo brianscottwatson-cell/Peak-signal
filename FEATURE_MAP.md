@@ -889,9 +889,9 @@ Analytics (GA4, LinkedIn Insight, Cloudflare) load for every visitor, with no Do
 
 - Route: /business-internet-quote
 - Source file: static-site/rebuild/business-internet-quote.html
-- Purpose: Landing page for the business internet quote ad. Control is the default page and utm_content=qp-control: address and email only. Variant B (utm_content=qp-b-compare) uses a move-focused headline, three fields including optional move-in date, and puts the form above the provider logos. Not in the main nav.
+- Purpose: Landing page for the business internet quote ad. Control is the default page and utm_content=qp-control: address and email only. Variant B (utm_content=qp-b-compare) uses a move-focused headline, three fields including optional move-in date, and puts the form above the provider logos. Variant C (utm_content=qp-c-compare) uses the approved Colorado quote headline, two fields, and a compact mobile layout. Not in the main nav.
 - H1: Get a Business Internet Quote
-- Forms: /api/web-lead, /api/web-lead
+- Forms: /api/web-lead, /api/web-lead, /api/web-lead
 
 ## /technology-advisor
 

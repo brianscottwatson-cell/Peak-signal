@@ -215,3 +215,56 @@ ${CSS}
 <p id="${prefix}-error" class="ps-lead-error" hidden role="alert">We could not send that. Try again.</p>
 </section>`;
 }
+
+/**
+ * Variant C quote form for /business-internet-quote?utm_content=qp-c-compare.
+ * Same endpoint, form_id, spam trap, and hidden attribution as the Control form.
+ * Two visible fields only. No move-in date.
+ */
+export function internetQuoteFormVariantC({ formId, page }) {
+  const id = token(formId, FORM_ID, "form id");
+  const path = token(page, PAGE, "page");
+  const prefix = `ps-lead-${id}-c`;
+  return `<section class="ps-lead" id="ps-lead-c" aria-label="Quote form">
+<style>
+${CSS}
+.ps-lead-c.ps-lead-form { gap: 12px; padding: 16px; border-radius: 16px; }
+.ps-lead-c label { margin: 0 0 6px; }
+.ps-lead-c .ps-lead-note, .ps-lead-c .ps-lead-trust { margin: 0; font-size: 14px; line-height: 1.4; color: #d4d4d8; }
+.ps-lead-c .ps-lead-trust { color: #a1a1aa; }
+.ps-lead-c .ps-lead-trust a { color: #e4e4e7; text-decoration: underline; }
+.ps-lead-c .ps-lead-field-error { margin: 6px 0 0; }
+</style>
+<form id="${prefix}" class="ps-lead-form ps-lead-c" action="${FORM_ACTION}" method="POST" data-ps-lead="ajax" data-ps-form-id="${id}" data-ps-quote-variant="c">
+<input type="hidden" name="_subject" value="Peak Signal — internet quote from ${path}">
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<input type="hidden" name="form_id" value="${id}">
+<input type="hidden" name="page" value="${path}">
+<input type="hidden" name="town" value="">
+<input type="hidden" name="utm_source" value="">
+<input type="hidden" name="utm_medium" value="">
+<input type="hidden" name="utm_campaign" value="">
+<input type="hidden" name="utm_content" value="">
+<input type="hidden" name="utm_term" value="">
+<input type="hidden" name="gclid" value="">
+<input type="hidden" name="fbclid" value="">
+<input type="hidden" name="landing_page" value="">
+<input type="hidden" name="referrer" value="">
+<div>
+<label for="${prefix}-address">Business address</label>
+<input id="${prefix}-address" type="text" name="business_address" required autocomplete="street-address" autocapitalize="words" enterkeyhint="next" maxlength="300" placeholder="Street, suite, city, state, ZIP">
+<p id="${prefix}-address-error" class="ps-lead-invalid ps-lead-field-error" hidden role="alert">Enter the business address.</p>
+</div>
+<div>
+<label for="${prefix}-email">Email</label>
+<input id="${prefix}-email" type="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="120">
+<p id="${prefix}-email-error" class="ps-lead-invalid ps-lead-field-error" hidden role="alert">Enter an email address.</p>
+</div>
+<button type="submit">Email me a quick quote</button>
+<p class="ps-lead-note">No obligation. Your quote goes to your email.</p>
+<p class="ps-lead-trust">Based in Evergreen, Colorado. We quote business internet across Colorado. <a href="/privacy">Privacy Policy</a></p>
+</form>
+<p id="${prefix}-success" class="ps-lead-success" hidden role="status" tabindex="-1">Thanks. Peak Signal has your request. We'll email a quick quote for that address.</p>
+<p id="${prefix}-error" class="ps-lead-error" hidden role="alert">We could not send that. Try again or call <a href="tel:+19706605088">970-660-5088</a>.</p>
+</section>`;
+}

@@ -10,6 +10,7 @@ import assert from "node:assert/strict";
 import "./town-pages.test.mjs";
 import "./lead.test.mjs";
 import "./quote-variant.test.mjs";
+import "./quote-variant-c.test.mjs";
 import "./web-lead-notion.test.mjs";
 import "./replit-publish-manifest.test.mjs";
 import "./openapi-route.test.mjs";

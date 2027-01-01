@@ -45,6 +45,7 @@ test("quote variant key is the current URL, and Control stays the default", () =
   assert.equal(quoteVariantFromSearch("?utm_source=meta&utm_content=" + QUOTE_CONTROL), "control");
   assert.equal(quoteVariantFromSearch("?utm_content=" + QUOTE_VARIANT_B), "b");
   assert.equal(quoteVariantFromSearch("?utm_source=meta&utm_medium=paid_social&utm_content=" + QUOTE_VARIANT_B), "b");
+  assert.equal(quoteVariantFromSearch("?utm_content=qp-c-compare"), "c");
   assert.equal(quoteVariantFromSearch("?utm_content=other"), "control");
 });
 

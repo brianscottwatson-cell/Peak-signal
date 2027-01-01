@@ -1,9 +1,14 @@
-import { internetQuoteForm, internetQuoteFormVariantB, leadFormSection } from "../lead-form.mjs";
+import { internetQuoteForm, internetQuoteFormVariantB, internetQuoteFormVariantC, leadFormSection } from "../lead-form.mjs";
 import {
   CONTROL_H1,
   CONTROL_SUBHEAD,
   VARIANT_B_LOGO_CAPTION,
   VARIANT_B_SUBHEAD,
+  VARIANT_C_FAQ,
+  VARIANT_C_LOGO_CAPTION,
+  VARIANT_C_SUBHEAD,
+  VARIANT_C_WHATS_HEADING,
+  VARIANT_C_WHATS_ITEMS,
   quoteVariantHead,
   quoteVariantH1Script,
 } from "../quote-variant.mjs";
@@ -860,6 +865,7 @@ function quoteLogoStrip() {
   return `<section class="ps-quote-logos max-w-screen-xl mx-auto px-4 sm:px-6 pb-10" aria-labelledby="providers-heading" aria-label="Business internet providers">
       <h2 id="providers-heading" class="ps-quote-control-only text-sm font-medium text-zinc-400 mb-4">Business internet providers</h2>
       <p class="ps-quote-b-only text-sm font-medium text-zinc-400 mb-4">${VARIANT_B_LOGO_CAPTION}</p>
+      <p class="ps-quote-c-only text-sm font-medium text-zinc-400 mb-4">${VARIANT_C_LOGO_CAPTION}</p>
       <ul class="ps-logos">
         ${items}
       </ul>
@@ -901,8 +907,26 @@ add({
       ${quoteVariantH1Script()}
       <p class="ps-quote-control-only max-w-2xl text-lg text-zinc-300 mt-6">${CONTROL_SUBHEAD}</p>
       <p class="ps-quote-b-only max-w-2xl text-lg text-zinc-300 mt-6">${VARIANT_B_SUBHEAD}</p>
+      <p class="ps-quote-c-only ps-quote-c-subhead">${VARIANT_C_SUBHEAD}</p>
+    </section>
+    <div class="ps-quote-c-only ps-quote-c-form">
+      ${internetQuoteFormVariantC({ formId: "business-internet-quote", page: "/business-internet-quote" })}
+    </div>
+    <section class="ps-quote-c-only ps-quote-c-whats" aria-labelledby="quote-c-whats-heading">
+      <h2 id="quote-c-whats-heading">${VARIANT_C_WHATS_HEADING}</h2>
+      <ul>
+        ${VARIANT_C_WHATS_ITEMS.map((item) => `<li>${item}</li>`).join("\n        ")}
+      </ul>
     </section>
     ${quoteLogoStrip()}
+    <section class="ps-quote-c-only ps-quote-c-faq" aria-labelledby="quote-c-faq-heading">
+      <h2 id="quote-c-faq-heading">Questions</h2>
+      ${VARIANT_C_FAQ.map((item) => `<article>
+        <h3>${item.q}</h3>
+        <p>${item.a}</p>
+      </article>`).join("\n      ")}
+      <a class="ps-quote-c-call" href="tel:+19706605088">Prefer to call? 970-660-5088</a>
+    </section>
     <div class="ps-quote-crumb max-w-screen-xl mx-auto px-4 sm:px-6 py-4">
       ${crumbNav([{ name: "Home", href: "/" }, { name: "Business internet quote" }])}
     </div>
