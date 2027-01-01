@@ -1,5 +1,5 @@
 # Peak Signal Spine (board)
-Last updated: 2027-01-01 ~10:05 AM MT by Chief of Staff. Stale if > 7 days (drift checker flags).
+Last updated: 2027-01-01 ~11:00 AM MT by Referee. Stale if > 7 days (drift checker flags).
 History: spine-log.md. Store rules: Brian_OS/SOURCES_OF_TRUTH.md.
 
 ## Current State
@@ -44,6 +44,7 @@ Shared-file edits in flight. Cap 5.
 | (none) | — | — | — |
 
 ## Log
+- 2027-01-01 ~11:00 AM MT: Referee soft-ping — prior CoS log (10:05) noted; Current State and Board unchanged.
 - 2027-01-01 ~10:05 AM MT: Test run complete — spine coherent, no drift detected.
 - 2027-01-01 ~9:19 AM MT: Referee soft-ping — prior CoS log (9:07) noted; Current State and Board unchanged.
 - 2027-01-01 ~9:07 AM MT: Test run complete — spine coherent, no drift detected.
